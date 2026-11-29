@@ -142,7 +142,6 @@
       overflow: hidden;
     }
 
-    /* Silueta decorativa de palmeras estilo Vice City */
     .palm-silhouette {
       position: absolute;
       right: 12px;
@@ -202,6 +201,12 @@
       color: #FFFFFF;
     }
 
+    /* Selección de días en lote */
+    .day-batch-card.is-batch-selected {
+      border-color: var(--accent-cyan) !important;
+      box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25);
+    }
+
     @media (max-width: 768px) {
       body {
         padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
@@ -213,7 +218,6 @@
       }
     }
 
-    /* Scrollbar sutil */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(236, 72, 153, 0.35); border-radius: 9999px; }
@@ -242,8 +246,8 @@
             <h1 class="font-gta text-2xl sm:text-3xl leading-none tracking-wide" style="color: var(--text-primary);">
               VICE LANGS
             </h1>
-            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md" style="background: rgba(255,46,147,0.16); color: var(--accent-pink); border: 1px solid var(--border-subtle);">
-              PASO 1 · CORE
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md" style="background: rgba(34,211,238,0.16); color: var(--accent-cyan); border: 1px solid var(--border-subtle);">
+              PASO 2 · RUTINA &amp; RESCATE
             </span>
           </div>
           <p class="text-[11px] truncate" style="color: var(--text-muted);">
@@ -254,6 +258,11 @@
 
       <!-- Acciones Rápidas Header -->
       <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openRescueModal()" class="px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition" style="background: rgba(255,46,147,0.16); border-color: var(--accent-pink); color: var(--accent-pink);" title="Avisar evento de último momento que choca con tu rutina">
+          <span>🚨</span>
+          <span class="hidden sm:inline">Imprevisto</span>
+        </button>
+
         <button type="button" onclick="openLanguagesModal()" class="px-3 py-2 rounded-xl vice-elevated text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition">
           <span>🌐</span>
           <span class="hidden sm:inline">Idiomas</span>
@@ -274,8 +283,7 @@
           <span>✅</span> Hoy · Checklist &amp; Cronómetro
         </button>
         <button type="button" onclick="switchTab('rutina')" id="desk-tab-rutina" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
-          <span>🗓️</span> Plantilla &amp; Modo Rescate
-          <span class="text-[10px] font-mono opacity-70">(Paso 2)</span>
+          <span>🗓️</span> Plantilla Semanal &amp; Modo Rescate
         </button>
         <button type="button" onclick="switchTab('reportes')" id="desk-tab-reportes" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
           <span>📊</span> Reportes, Mini-Objetivos &amp; IA
@@ -299,7 +307,6 @@
 
       <!-- BANNER HERO ESTILO GTA VI + INSIGNIA DE CONSTANCIA -->
       <div class="sunset-banner rounded-3xl p-5 sm:p-6 text-white shadow-lg border border-white/15">
-        <!-- Palmeras SVG decorativas -->
         <svg class="palm-silhouette w-44 h-44" viewBox="0 0 200 200" fill="currentColor">
           <path d="M95 195 C92 140, 85 95, 72 55 C55 62, 38 75, 25 92 C35 65, 52 50, 70 46 C50 38, 30 40, 12 48 C32 32, 55 30, 74 40 C65 22, 50 12, 35 8 C55 8, 72 18, 80 36 C86 18, 102 8, 122 8 C106 14, 94 24, 86 39 C105 30, 128 32, 146 48 C128 40, 108 38, 88 47 C106 52, 122 66, 132 90 C118 74, 102 62, 85 56 C96 95, 103 140, 106 195 Z"/>
         </svg>
@@ -318,13 +325,12 @@
               DOMINGO · DÍA DE PRÁCTICA
             </h2>
             <p id="hero-day-subtitle" class="text-xs sm:text-sm text-white/90 max-w-xl">
-              Marca cada ítem como <strong>Hecho</strong>, <strong>A medias</strong> o <strong>No llegó a hacerse</strong>, y suma tu tiempo con el cronómetro libre o por horario.
+              Marca cada ítem como <strong>Hecho</strong>, <strong>A medias</strong> o <strong>No llegó a hacerse</strong>, o activa el <strong>Modo Rescate</strong> si hoy surge un imprevisto.
             </p>
           </div>
 
           <!-- Insignia GTA VI + Resumen Numérico Rápido -->
           <div class="flex items-center gap-3 bg-black/35 backdrop-blur-md p-3.5 rounded-2xl border border-white/20 shrink-0">
-            <!-- Insignia SVG Estilo Escudo / Estrella Leonida -->
             <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 via-pink-500 to-purple-700 p-0.5 shadow-md shrink-0">
               <div class="w-full h-full rounded-[14px] bg-slate-950/85 flex flex-col items-center justify-center text-center">
                 <span class="text-lg leading-none">⭐</span>
@@ -344,8 +350,8 @@
         </div>
       </div>
 
-      <!-- BARRA DE CONTROL DE FECHA + INTERRUPTOR DÍA LIGERO -->
-      <div class="vice-card rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <!-- BARRA DE CONTROL DE FECHA + DÍA LIGERO + AVISAR IMPREVISTO -->
+      <div class="vice-card rounded-2xl p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <!-- Navegación de Día -->
         <div class="flex items-center gap-2">
           <button type="button" onclick="shiftSelectedDate(-1)" class="w-10 h-10 rounded-xl vice-elevated flex items-center justify-center font-bold hover:opacity-80 transition" title="Día anterior">
@@ -360,13 +366,32 @@
           </button>
         </div>
 
-        <!-- Interruptor Día Ligero / Descanso Planeado -->
+        <!-- Interruptor Día Ligero + Botón Rescate Imprevisto -->
         <div class="flex flex-wrap items-center gap-2">
-          <button type="button" id="light-day-toggle-btn" onclick="toggleLightDayForSelectedDate()" class="px-3.5 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-2 transition">
+          <button type="button" id="light-day-toggle-btn" onclick="toggleLightDayForSelectedDate()" class="px-3.5 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition">
             <span id="light-day-icon">🌴</span>
-            <span id="light-day-label">Activar Día Ligero / Descanso</span>
+            <span id="light-day-label">Activar Día Ligero</span>
+          </button>
+
+          <button type="button" onclick="openRescueModal()" class="px-3.5 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition" style="background: rgba(255,46,147,0.14); border-color: var(--accent-pink); color: var(--accent-pink);">
+            <span>🚨</span>
+            <span>Avisar Imprevisto / Rescate</span>
           </button>
         </div>
+      </div>
+
+      <!-- AVISO VISIBLE CUANDO HAY UN RESCATE POR IMPREVISTO APLICADO ESTE DÍA -->
+      <div id="rescue-active-banner" class="hidden rounded-2xl p-3.5 border flex flex-col sm:flex-row sm:items-center justify-between gap-3" style="background: rgba(255,46,147,0.12); border-color: var(--accent-pink);">
+        <div class="flex items-start gap-2.5 text-xs">
+          <span class="text-lg">🚨</span>
+          <div>
+            <strong style="color: var(--accent-pink);" id="rescue-banner-title">Modo Rescate Aplicado:</strong>
+            <span style="color: var(--text-secondary);" id="rescue-banner-desc">Se ajustó la carga de este día por un evento imprevisto.</span>
+          </div>
+        </div>
+        <button type="button" onclick="undoRescueForSelectedDate()" class="px-3 py-1.5 rounded-xl vice-elevated text-xs font-bold shrink-0 hover:opacity-80">
+          ↩ Deshacer rescate
+        </button>
       </div>
 
       <!-- AVISO VISIBLE CUANDO EL DÍA ESTÁ EN MODO LIGERO / DESCANSO -->
@@ -395,6 +420,10 @@
               </div>
 
               <div class="flex items-center gap-2">
+                <button type="button" onclick="syncSelectedDateFromTemplate(true)" class="px-2.5 py-2 rounded-xl vice-elevated text-xs font-bold flex items-center gap-1 hover:opacity-90 transition" title="Cargar bloques de tu plantilla semanal en esta fecha">
+                  <span>🗓️</span>
+                  <span class="hidden sm:inline">Cargar plantilla</span>
+                </button>
                 <button type="button" onclick="openManualTimeModal()" class="px-3 py-2 rounded-xl vice-elevated text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition" title="Registrar de qué hora a qué hora">
                   <span>🕒</span>
                   <span>De hora a hora</span>
@@ -451,7 +480,6 @@
               </span>
             </div>
 
-            <!-- Display Digital Gigante -->
             <div class="vice-elevated rounded-2xl py-6 px-4 text-center border" style="border-color: var(--border-subtle);">
               <div id="sw-display" class="font-mono text-5xl sm:text-6xl font-bold tracking-tight" style="color: var(--text-primary);">
                 00:00
@@ -461,7 +489,6 @@
               </p>
             </div>
 
-            <!-- Controles del Cronómetro -->
             <div class="grid grid-cols-3 gap-2">
               <button type="button" onclick="resetStopwatch()" class="py-3 rounded-xl vice-elevated text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-85 transition">
                 <span>↺</span>
@@ -479,7 +506,6 @@
               </button>
             </div>
 
-            <!-- Atajo rápido de horario manual -->
             <div class="pt-3 border-t flex items-center justify-between gap-2 text-xs" style="border-color: var(--border-subtle);">
               <span style="color: var(--text-secondary);">¿Ya estudiaste sin cronómetro?</span>
               <button type="button" onclick="openManualTimeModal()" class="font-bold underline" style="color: var(--accent-orange);">
@@ -504,19 +530,110 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VISTA 2: PLANTILLA & MODO RESCATE (LISTA PARA PASO 2)                 -->
+    <!-- VISTA 2: PLANTILLA SEMANAL EN LOTE & MODO RESCATE (PASO 2 COMPLETO)    -->
     <!-- ===================================================================== -->
-    <section id="view-rutina" class="hidden space-y-4">
-      <div class="vice-card rounded-3xl p-6 text-center space-y-3">
-        <span class="text-4xl">🗓️</span>
-        <h2 class="font-gta text-3xl">PLANTILLA SEMANAL &amp; MODO RESCATE ANTE IMPREVISTOS</h2>
-        <p class="text-xs sm:text-sm max-w-xl mx-auto" style="color: var(--text-secondary);">
-          Este módulo se construirá en el <strong>Paso 2</strong>: incluirá tu plantilla semanal con edición en lote (<em>"cambiar varios días a la vez"</em>) y el asistente de rescate con 3 rutas automáticas cuando te salga un evento de último momento.
-        </p>
-        <button type="button" onclick="switchTab('hoy')" class="btn-neon-primary px-5 py-2.5 rounded-xl text-xs">
-          ← Volver al Checklist de Hoy
-        </button>
+    <section id="view-rutina" class="hidden space-y-5">
+
+      <!-- CABECERA PLANTILLA SEMANAL + BOTÓN RESCATE -->
+      <div class="vice-card rounded-3xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(34,211,238,0.16); color: var(--accent-cyan);">
+              ARQUITECTURA SEMANAL
+            </span>
+          </div>
+          <h2 class="font-gta text-3xl tracking-wide">PLANTILLA SEMANAL &amp; CAMBIOS EN LOTE</h2>
+          <p class="text-xs max-w-2xl" style="color: var(--text-secondary);">
+            Define tus bloques base de Lunes a Domingo. Marca varios días a la vez para aplicar cambios en lote (<em>"cambiar varios"</em>) o pulsa <strong>Modo Rescate</strong> si hoy te salió un evento imprevisto.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="openRescueModal()" class="btn-neon-primary px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5">
+            <span>🚨</span>
+            <span>Modo Rescate (Imprevisto)</span>
+          </button>
+          <button type="button" onclick="applyTemplateToUpcomingWeek()" class="btn-neon-cyan px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5" title="Sincronizar días futuros sin progreso aún">
+            <span>⚡</span>
+            <span>Aplicar a esta semana</span>
+          </button>
+        </div>
       </div>
+
+      <!-- PANEL DE EDICIÓN EN LOTE ("CAMBIAR VARIOS DÍAS A LA VEZ") -->
+      <div class="vice-card rounded-3xl p-4 sm:p-5 space-y-4 border-2" style="border-color: var(--border-strong);">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🎛️</span>
+            <div>
+              <h3 class="font-gta text-2xl leading-none">CAMBIOS EN LOTE ("CAMBIAR VARIOS")</h3>
+              <p class="text-[11px] mt-0.5" style="color: var(--text-muted);">
+                Selecciona 2 o más días abajo y aplica un cambio masivo en un clic.
+              </p>
+            </div>
+          </div>
+
+          <!-- Atajos de selección rápida -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="selectBatchDaysPreset('weekdays')" class="px-2.5 py-1.5 rounded-lg vice-elevated text-[11px] font-bold hover:opacity-80">Lun–Vie</button>
+            <button type="button" onclick="selectBatchDaysPreset('mon_sat')" class="px-2.5 py-1.5 rounded-lg vice-elevated text-[11px] font-bold hover:opacity-80">Lun–Sáb</button>
+            <button type="button" onclick="selectBatchDaysPreset('all')" class="px-2.5 py-1.5 rounded-lg vice-elevated text-[11px] font-bold hover:opacity-80">Todos</button>
+            <button type="button" onclick="selectBatchDaysPreset('none')" class="px-2.5 py-1.5 rounded-lg vice-elevated text-[11px] font-bold hover:opacity-80" style="color: var(--accent-pink);">Limpiar</button>
+          </div>
+        </div>
+
+        <!-- Píldoras seleccionables de los 7 días -->
+        <div id="batch-days-pills" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
+
+        <!-- Controles de acción en lote (activos cuando hay días marcados) -->
+        <div id="batch-actions-panel" class="vice-elevated rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="batch-selected-summary" class="text-xs font-mono font-bold" style="color: var(--accent-cyan);">
+              0 días seleccionados
+            </span>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="batchToggleLightDay(true)" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition" style="background: rgba(34,211,238,0.14); border-color: var(--accent-cyan); color: var(--accent-cyan);">
+                🌴 Marcar Días Ligeros
+              </button>
+              <button type="button" onclick="batchToggleLightDay(false)" class="px-3 py-1.5 rounded-xl vice-input text-xs font-bold hover:opacity-80">
+                ⚡ Quitar Día Ligero
+              </button>
+            </div>
+          </div>
+
+          <!-- Formulario rápido para añadir o actualizar un bloque en todos los días seleccionados -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
+            <select id="batch-lang-select" class="sm:col-span-3 vice-input rounded-xl px-3 py-2 text-xs font-bold"></select>
+            <input type="text" id="batch-title-input" placeholder="Actividad (ej. Anki Vocabulario, Shadowing...)" class="sm:col-span-4 vice-input rounded-xl px-3 py-2 text-xs font-semibold" />
+            <input type="time" id="batch-start-input" value="10:45" class="sm:col-span-2 vice-input rounded-xl px-2.5 py-2 font-mono text-xs font-bold" />
+            <input type="time" id="batch-end-input" value="11:00" class="sm:col-span-2 vice-input rounded-xl px-2.5 py-2 font-mono text-xs font-bold" />
+            <button type="button" onclick="batchAddOrUpdateBlock()" class="sm:col-span-1 btn-neon-primary rounded-xl py-2 px-2 text-xs" title="Aplicar bloque a todos los días seleccionados">
+              + Aplicar
+            </button>
+          </div>
+          <p class="text-[11px]" style="color: var(--text-muted);">
+            💡 Si en alguno de los días seleccionados ya existe un bloque con el mismo nombre e idioma, actualizará su horario automáticamente sin duplicarlo.
+          </p>
+        </div>
+      </div>
+
+      <!-- TARJETAS DE LOS 7 DÍAS DE LA PLANTILLA SEMANAL -->
+      <div id="weekly-template-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- HISTORIAL DE RESCATES APLICADOS -->
+      <div class="vice-card rounded-3xl p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="font-gta text-2xl">HISTORIAL DE RESCATES &amp; IMPREVISTOS</h3>
+            <p class="text-xs" style="color: var(--text-muted);">
+              Registro automático de imprevistos que chocaron con tu rutina y cómo los resolviste (se incluirá en tu reporte semanal).
+            </p>
+          </div>
+        </div>
+        <div id="rescues-history-list" class="space-y-2"></div>
+      </div>
+
     </section>
 
     <!-- ===================================================================== -->
@@ -601,7 +718,6 @@
         <button type="button" onclick="closeTimeLogModal()" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold">✕</button>
       </div>
 
-      <!-- Selector de Modo dentro del Modal: Cronómetro vs De hora a hora -->
       <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl vice-elevated">
         <button type="button" id="tmode-stopwatch-btn" onclick="switchTimeModalMode('stopwatch')" class="py-2 rounded-lg text-xs font-bold transition">
           ⏱️ Minutos / Cronómetro
@@ -611,13 +727,11 @@
         </button>
       </div>
 
-      <!-- Panel A: Minutos directos (desde cronómetro o manual) -->
       <div id="tpanel-stopwatch" class="space-y-2">
         <label class="block text-xs font-bold" style="color: var(--text-secondary);">Minutos invertidos</label>
         <input type="number" id="tl-minutes-input" min="1" max="600" value="15" class="vice-input w-full rounded-xl px-3.5 py-2.5 font-mono text-lg font-bold" />
       </div>
 
-      <!-- Panel B: De qué hora a qué hora -->
       <div id="tpanel-range" class="hidden space-y-2">
         <div class="grid grid-cols-2 gap-3">
           <div>
@@ -634,13 +748,11 @@
         </div>
       </div>
 
-      <!-- 1. Idioma -->
       <div>
         <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">1. Idioma</label>
         <select id="tl-lang-select" onchange="populateTimeModalItems()" class="vice-input w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold"></select>
       </div>
 
-      <!-- 2. Ítem del Checkbox (o crear uno nuevo rápido) -->
       <div class="space-y-2">
         <div class="flex items-center justify-between">
           <label class="block text-xs font-bold" style="color: var(--text-secondary);">2. Ítem del Checklist</label>
@@ -652,7 +764,6 @@
         <input type="text" id="tl-new-item-title" placeholder="Nombre del nuevo ítem (ej. Lectura con audio)..." class="hidden vice-input w-full rounded-xl px-3 py-2 text-xs" />
       </div>
 
-      <!-- 3. Estado resultante -->
       <div>
         <label class="block text-xs font-bold mb-1.5" style="color: var(--text-secondary);">3. ¿Cómo quedó este ítem?</label>
         <div class="grid grid-cols-2 gap-2">
@@ -735,7 +846,6 @@
         <button type="button" onclick="closeLanguagesModal()" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold">✕</button>
       </div>
 
-      <!-- Formulario para agregar un idioma nuevo -->
       <div class="vice-elevated rounded-2xl p-4 space-y-3">
         <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-cyan);">+ Agregar Nuevo Idioma</div>
         <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
@@ -753,13 +863,164 @@
         <input type="text" id="new-lang-role" placeholder="Rol / Enfoque (opcional, ej. Adquisición diaria con input comprensible)" class="vice-input w-full rounded-xl px-3 py-2 text-xs" />
       </div>
 
-      <!-- Lista de idiomas configurados -->
       <div id="languages-manager-list" class="space-y-3"></div>
     </div>
   </div>
 
   <!-- ======================================================================= -->
-  <!-- JAVASCRIPT DEL SISTEMA (PASO 1: ESTADO, CHECKLIST, CRONÓMETRO, TEMAS)   -->
+  <!-- MODAL 4: AÑADIR BLOQUE A UN DÍA DE LA PLANTILLA SEMANAL                 -->
+  <!-- ======================================================================= -->
+  <div id="template-block-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="vice-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 border-2" style="border-color: var(--border-strong);">
+      <div class="flex items-center justify-between">
+        <div>
+          <span id="tbm-day-badge" class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(255,46,147,0.16); color: var(--accent-pink);">
+            LUNES
+          </span>
+          <h3 class="font-gta text-2xl mt-1">BLOQUE EN PLANTILLA SEMANAL</h3>
+        </div>
+        <button type="button" onclick="closeTemplateBlockModal()" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <input type="hidden" id="tbm-dow" value="1" />
+      <input type="hidden" id="tbm-block-id" value="" />
+
+      <div>
+        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Idioma</label>
+        <select id="tbm-lang-select" class="vice-input w-full rounded-xl px-3 py-2.5 text-xs font-bold"></select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Actividad del Bloque</label>
+        <input type="text" id="tbm-title-input" placeholder="Ej. Anki Vocabulario + Lectura en voz alta" class="vice-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Hora inicio</label>
+          <input type="time" id="tbm-start-input" value="10:45" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Hora fin</label>
+          <input type="time" id="tbm-end-input" value="11:15" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs font-bold" />
+        </div>
+      </div>
+
+      <button type="button" onclick="saveTemplateBlock()" class="btn-neon-primary w-full py-3 rounded-2xl text-sm">
+        Guardar en Plantilla
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 5: MODO RESCATE / EVENTO IMPREVISTO DE ÚLTIMO MOMENTO             -->
+  <!-- ======================================================================= -->
+  <div id="rescue-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="vice-card w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto border-2" style="border-color: var(--accent-pink);">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(255,46,147,0.2); color: var(--accent-pink);">
+            🚨 MODO RESCATE · SALVAVIDAS DE RUTINA
+          </span>
+          <h3 class="font-gta text-2xl sm:text-3xl mt-1">AVISAR EVENTO DE ÚLTIMO MOMENTO</h3>
+        </div>
+        <button type="button" onclick="closeRescueModal()" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <p class="text-xs" style="color: var(--text-secondary);">
+        Indica la fecha, el horario en el que estás ocupado y qué surgió. El sistema detectará qué bloques de tu rutina chocan y te dará <strong>3 salidas por orden de prioridad</strong>.
+      </p>
+
+      <!-- Formulario del imprevisto -->
+      <div class="vice-elevated rounded-2xl p-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Fecha</label>
+            <input type="date" id="rsc-date-input" onchange="analyzeRescueClash()" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Desde (hora)</label>
+            <input type="time" id="rsc-start-input" value="18:00" onchange="analyzeRescueClash()" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Hasta (hora)</label>
+            <input type="time" id="rsc-end-input" value="22:00" onchange="analyzeRescueClash()" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs font-bold" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="inline-flex items-center gap-2 text-xs font-bold cursor-pointer">
+            <input type="checkbox" id="rsc-all-day-check" onchange="toggleRescueAllDay()" class="rounded accent-pink-500 w-4 h-4" />
+            <span>Ocupa todo el día / sin hueco fijo</span>
+          </label>
+          <input type="text" id="rsc-reason-input" placeholder="Evento (ej. Cena, compromiso, imprevisto...)" class="vice-input rounded-xl px-3 py-1.5 text-xs flex-1 min-w-[180px]" />
+        </div>
+      </div>
+
+      <!-- Diagnóstico de Choque Detectado -->
+      <div id="rsc-clash-box" class="rounded-2xl p-3.5 border space-y-2" style="background: rgba(251,191,36,0.10); border-color: var(--accent-gold);">
+        <div class="text-xs font-bold" style="color: var(--accent-gold);" id="rsc-clash-headline">
+          Analizando bloques del día...
+        </div>
+        <div id="rsc-clash-items-list" class="space-y-1 text-xs"></div>
+      </div>
+
+      <!-- Las 3 Opciones de Rescate en Orden de Prioridad -->
+      <div class="space-y-2.5">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">
+          Elige una salida para aplicar al instante:
+        </div>
+
+        <!-- Opción 1: Núcleo Mínimo 10-15 min -->
+        <button type="button" onclick="applyRescueStrategy('minimum')" class="w-full text-left p-4 rounded-2xl vice-elevated border-2 hover:opacity-95 transition space-y-1" style="border-color: var(--accent-cyan);">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wide" style="color: var(--accent-cyan);">
+              1º · Núcleo Mínimo (10–15 min) · Recomendada
+            </span>
+            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded" style="background: rgba(34,211,238,0.18); color: var(--accent-cyan);">
+              Mantiene racha
+            </span>
+          </div>
+          <p class="text-xs" style="color: var(--text-secondary);" id="rsc-opt1-desc">
+            Deja solo 1 micro-bloque de 15 min de tu idioma de mayor prioridad y libera el resto sin culpa.
+          </p>
+        </button>
+
+        <!-- Opción 2: Reubicar a hueco libre de la semana -->
+        <button type="button" onclick="applyRescueStrategy('relocate')" class="w-full text-left p-4 rounded-2xl vice-elevated border hover:opacity-95 transition space-y-1" style="border-color: var(--accent-gold);">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wide" style="color: var(--accent-gold);">
+              2º · Reubicar bloques chocados en la semana
+            </span>
+            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded" style="background: rgba(251,191,36,0.18); color: var(--accent-gold);" id="rsc-opt2-target-badge">
+              Próximo hueco
+            </span>
+          </div>
+          <p class="text-xs" style="color: var(--text-secondary);" id="rsc-opt2-desc">
+            Mueve los bloques pendientes afectados al día más despejado de esta semana.
+          </p>
+        </button>
+
+        <!-- Opción 3: Dejarlo pasar sin culpa -->
+        <button type="button" onclick="applyRescueStrategy('waive')" class="w-full text-left p-4 rounded-2xl vice-elevated border hover:opacity-95 transition space-y-1" style="border-color: var(--accent-pink);">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wide" style="color: var(--accent-pink);">
+              3º · Dejarlo pasar sin culpa (Día Ligero / Pausa)
+            </span>
+            <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded" style="background: rgba(255,46,147,0.18); color: var(--accent-pink);">
+              Cero estrés
+            </span>
+          </div>
+          <p class="text-xs" style="color: var(--text-secondary);">
+            Marca el día como Día Ligero protegido por imprevisto y deja constancia en el reporte semanal sin penalizarte.
+          </p>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT DEL SISTEMA (PASO 1 + PASO 2: PLANTILLA EN LOTE & RESCATE)   -->
   <!-- ======================================================================= -->
   <script>
     const STORAGE_KEY = 'vice_langs_tracker_v1';
@@ -771,6 +1032,7 @@
     };
 
     const DAY_NAMES_ES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+    const WEEK_ORDER_DOW = [1, 2, 3, 4, 5, 6, 0]; // Lunes a Domingo
 
     function getTodayISO() {
       const d = new Date();
@@ -788,6 +1050,21 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
+    function timeToMins(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return null;
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function calcSlotDurationMins(start, end) {
+      const s = timeToMins(start);
+      const e = timeToMins(end);
+      if (s === null || e === null) return 15;
+      let diff = e - s;
+      if (diff <= 0) diff += 24 * 60;
+      return diff;
+    }
+
     function esc(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -797,11 +1074,49 @@
         .replace(/'/g, '&#39;');
     }
 
+    function buildDefaultWeeklyTemplate() {
+      const tpl = {};
+      WEEK_ORDER_DOW.forEach(dow => {
+        if (dow === 0) {
+          // Domingo ligero por defecto
+          tpl[dow] = {
+            isLight: true,
+            blocks: [
+              { id: `tpl_${dow}_1`, langId: 'lang_en', title: 'Repaso ligero Anki (10-15m)', startTime: '11:00', endTime: '11:15' }
+            ]
+          };
+        } else {
+          const blocks = [
+            { id: `tpl_${dow}_1`, langId: 'lang_en', title: 'Anki Vocabulario (15m)', startTime: '10:45', endTime: '11:00' },
+            { id: `tpl_${dow}_2`, langId: 'lang_en', title: 'Lectura con audio + Inmersión', startTime: '20:15', endTime: '21:00' },
+            { id: `tpl_${dow}_3`, langId: 'lang_it', title: 'Léxico culto / Shadowing / Freestyle', startTime: '18:30', endTime: '19:00' }
+          ];
+          if (dow === 2 || dow === 4 || dow === 6) {
+            blocks.push({ id: `tpl_${dow}_4`, langId: 'lang_es', title: 'Contenido cultural colto / Freestyle', startTime: '15:30', endTime: '16:15' });
+          }
+          tpl[dow] = { isLight: false, blocks };
+        }
+      });
+      return tpl;
+    }
+
     function buildInitialSeedState() {
       const today = getTodayISO();
-      const isSun = parseISO(today).getDay() === 0;
+      const dow = parseISO(today).getDay();
+      const defaultTpl = buildDefaultWeeklyTemplate();
+      const todayBlocks = (defaultTpl[dow]?.blocks || []).map((b, i) => ({
+        id: `itm_seed_${i}_${Date.now()}`,
+        langId: b.langId,
+        title: b.title,
+        slot: b.startTime && b.endTime ? `${b.startTime} - ${b.endTime}` : '',
+        status: 'pending',
+        minutes: 0,
+        fromTemplate: true,
+        isDemo: true
+      }));
+
       return {
-        schemaVersion: 1,
+        schemaVersion: 2,
         theme: 'dark',
         hasDemoData: true,
         languages: [
@@ -831,17 +1146,13 @@
           }
         ],
         itemsByDate: {
-          [today]: [
-            { id: 'itm_1', langId: 'lang_en', title: 'Anki Vocabulario (15m)', slot: '10:45 - 11:00', status: 'pending', minutes: 0, isDemo: true },
-            { id: 'itm_2', langId: 'lang_en', title: 'Lectura en voz alta con audio + Inmersión', slot: '20:15 - 21:00', status: 'pending', minutes: 0, isDemo: true },
-            { id: 'itm_3', langId: 'lang_it', title: 'Anki Léxico + Lectura culta / Dizione', slot: '09:15 / 18:45', status: 'pending', minutes: 0, isDemo: true },
-            { id: 'itm_4', langId: 'lang_es', title: 'Freestyle / Contenido cultural colto', slot: '15:00 - 17:00', status: 'pending', minutes: 0, isDemo: true }
-          ]
+          [today]: todayBlocks
         },
-        lightDays: isSun ? { [today]: true } : {},
-        // Estructuras preparadas para Pasos 2, 3 y 4:
-        weeklyTemplate: {},
-        rescues: [],
+        lightDays: {},
+        weeklyTemplate: defaultTpl,
+        rescuesByDate: {},
+        rescuesHistory: [],
+        // Estructuras preparadas para Pasos 3 y 4:
         quarterlyGoals: [],
         reports: [],
         personalReminders: [],
@@ -854,6 +1165,7 @@
     let activeTab = 'hoy';
     let filterStatus = 'ALL';
     let filterLang = 'ALL';
+    let selectedBatchDows = new Set();
 
     function loadAppState() {
       try {
@@ -864,7 +1176,13 @@
           return seed;
         }
         const parsed = JSON.parse(raw);
-        return Object.assign(buildInitialSeedState(), parsed);
+        const merged = Object.assign(buildInitialSeedState(), parsed);
+        if (!merged.weeklyTemplate || Object.keys(merged.weeklyTemplate).length === 0) {
+          merged.weeklyTemplate = buildDefaultWeeklyTemplate();
+        }
+        if (!merged.rescuesByDate) merged.rescuesByDate = {};
+        if (!Array.isArray(merged.rescuesHistory)) merged.rescuesHistory = [];
+        return merged;
       } catch (e) {
         return buildInitialSeedState();
       }
@@ -886,7 +1204,7 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add('translate-y-24', 'opacity-0');
-      }, 3200);
+      }, 3400);
     }
 
     /* =========================================================================
@@ -936,17 +1254,24 @@
           mBtn.style.color = t === tab ? 'var(--accent-pink)' : 'var(--text-muted)';
         }
       });
+
+      if (tab === 'rutina') {
+        renderWeeklyTemplateView();
+      }
     }
 
     /* =========================================================================
-       FECHA Y DÍA LIGERO / DESCANSO PLANEADO
+       FECHA, SINCRONIZACIÓN CON PLANTILLA Y DÍA LIGERO
        ========================================================================= */
     function isDateLightDay(iso) {
       if (state.lightDays && Object.prototype.hasOwnProperty.call(state.lightDays, iso)) {
         return Boolean(state.lightDays[iso]);
       }
-      // Domingos vienen preconfigurados como Día Ligero por defecto
-      return parseISO(iso).getDay() === 0;
+      const dow = parseISO(iso).getDay();
+      if (state.weeklyTemplate && state.weeklyTemplate[dow]) {
+        return Boolean(state.weeklyTemplate[dow].isLight);
+      }
+      return dow === 0;
     }
 
     function toggleLightDayForSelectedDate() {
@@ -958,19 +1283,75 @@
       showToast(!current ? '🌴 Día Ligero / Descanso activado para esta fecha.' : '⚡ Día estándar activado.', !current ? '🌴' : '⚡');
     }
 
+    function ensureDateInitializedFromTemplate(iso) {
+      if (!state.itemsByDate) state.itemsByDate = {};
+      // Si el día nunca ha sido inicializado (undefined), precargamos su plantilla semanal
+      if (state.itemsByDate[iso] === undefined) {
+        const dow = parseISO(iso).getDay();
+        const tplDay = state.weeklyTemplate?.[dow];
+        if (tplDay && Array.isArray(tplDay.blocks)) {
+          state.itemsByDate[iso] = tplDay.blocks.map((b, idx) => ({
+            id: `itm_${iso}_${idx}_${Math.random().toString(36).slice(2, 5)}`,
+            langId: b.langId,
+            title: b.title,
+            slot: b.startTime && b.endTime ? `${b.startTime} - ${b.endTime}` : '',
+            status: 'pending',
+            minutes: 0,
+            fromTemplate: true,
+            isDemo: false
+          }));
+          saveState();
+        } else {
+          state.itemsByDate[iso] = [];
+        }
+      }
+    }
+
+    function syncSelectedDateFromTemplate(notify = true) {
+      const dow = parseISO(selectedDate).getDay();
+      const tplDay = state.weeklyTemplate?.[dow];
+      if (!tplDay) return;
+
+      const existing = getItemsForDate(selectedDate);
+      // Conservar los ítems que ya tengan progreso (done/partial/minutes > 0) o creados manualmente
+      const preserved = existing.filter(it => !it.fromTemplate || it.status !== 'pending' || (it.minutes || 0) > 0);
+      const preservedKeys = new Set(preserved.map(it => `${it.langId}::${it.title.toLowerCase()}`));
+
+      const freshFromTpl = (tplDay.blocks || [])
+        .filter(b => !preservedKeys.has(`${b.langId}::${b.title.toLowerCase()}`))
+        .map((b, idx) => ({
+          id: `itm_${selectedDate}_${idx}_${Math.random().toString(36).slice(2, 5)}`,
+          langId: b.langId,
+          title: b.title,
+          slot: b.startTime && b.endTime ? `${b.startTime} - ${b.endTime}` : '',
+          status: 'pending',
+          minutes: 0,
+          fromTemplate: true,
+          isDemo: false
+        }));
+
+      state.itemsByDate[selectedDate] = [...preserved, ...freshFromTpl];
+      saveState();
+      renderAll();
+      if (notify) showToast(`Plantilla de ${DAY_NAMES_ES[dow]} cargada en esta fecha.`, '🗓️');
+    }
+
     function shiftSelectedDate(delta) {
       selectedDate = addDaysISO(selectedDate, delta);
+      ensureDateInitializedFromTemplate(selectedDate);
       renderAll();
     }
 
     function onDatePickerChange(val) {
       if (!val) return;
       selectedDate = val;
+      ensureDateInitializedFromTemplate(selectedDate);
       renderAll();
     }
 
     function jumpToToday() {
       selectedDate = getTodayISO();
+      ensureDateInitializedFromTemplate(selectedDate);
       renderAll();
     }
 
@@ -1035,7 +1416,6 @@
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          // Redimensionar suavemente para no saturar localStorage
           const canvas = document.createElement('canvas');
           const maxW = 640;
           const scale = Math.min(1, maxW / img.width);
@@ -1057,7 +1437,7 @@
         showToast('Debes mantener al menos un idioma activo.', '⚠️');
         return;
       }
-      if (!confirm('¿Eliminar este idioma? Sus ítems de hoy dejarán de mostrarse bajo este grupo.')) return;
+      if (!confirm('¿Eliminar este idioma?')) return;
       state.languages = state.languages.filter(l => l.id !== langId);
       saveState();
       renderLanguagesManager();
@@ -1109,6 +1489,494 @@
     }
 
     /* =========================================================================
+       PLANTILLA SEMANAL & EDICIÓN EN LOTE ("CAMBIAR VARIOS") (PASO 2)
+       ========================================================================= */
+    function toggleBatchDow(dow) {
+      if (selectedBatchDows.has(dow)) selectedBatchDows.delete(dow);
+      else selectedBatchDows.add(dow);
+      renderWeeklyTemplateView();
+    }
+
+    function selectBatchDaysPreset(preset) {
+      selectedBatchDows.clear();
+      if (preset === 'weekdays') [1, 2, 3, 4, 5].forEach(d => selectedBatchDows.add(d));
+      else if (preset === 'mon_sat') [1, 2, 3, 4, 5, 6].forEach(d => selectedBatchDows.add(d));
+      else if (preset === 'all') WEEK_ORDER_DOW.forEach(d => selectedBatchDows.add(d));
+      renderWeeklyTemplateView();
+    }
+
+    function batchToggleLightDay(makeLight) {
+      if (selectedBatchDows.size === 0) {
+        showToast('Selecciona al menos un día arriba primero.', '⚠️');
+        return;
+      }
+      selectedBatchDows.forEach(dow => {
+        if (!state.weeklyTemplate[dow]) state.weeklyTemplate[dow] = { isLight: false, blocks: [] };
+        state.weeklyTemplate[dow].isLight = makeLight;
+      });
+      saveState();
+      renderWeeklyTemplateView();
+      renderAll();
+      showToast(`${selectedBatchDows.size} día(s) actualizados como ${makeLight ? 'Día Ligero 🌴' : 'Día Estándar ⚡'}.`, '🎛️');
+    }
+
+    function batchAddOrUpdateBlock() {
+      if (selectedBatchDows.size === 0) {
+        showToast('Selecciona al menos un día de la semana para aplicar el cambio.', '⚠️');
+        return;
+      }
+      const langId = document.getElementById('batch-lang-select').value;
+      const title = document.getElementById('batch-title-input').value.trim();
+      const startTime = document.getElementById('batch-start-input').value;
+      const endTime = document.getElementById('batch-end-input').value;
+
+      if (!title) {
+        showToast('Escribe el nombre de la actividad (ej. Anki Vocabulario).', '⚠️');
+        return;
+      }
+
+      let updatedCount = 0;
+      let addedCount = 0;
+
+      selectedBatchDows.forEach(dow => {
+        if (!state.weeklyTemplate[dow]) state.weeklyTemplate[dow] = { isLight: false, blocks: [] };
+        const blocks = state.weeklyTemplate[dow].blocks;
+        const existing = blocks.find(b => b.langId === langId && b.title.toLowerCase() === title.toLowerCase());
+        if (existing) {
+          existing.startTime = startTime;
+          existing.endTime = endTime;
+          updatedCount++;
+        } else {
+          blocks.push({
+            id: `tpl_${dow}_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+            langId,
+            title,
+            startTime,
+            endTime
+          });
+          addedCount++;
+        }
+      });
+
+      document.getElementById('batch-title-input').value = '';
+      saveState();
+      renderWeeklyTemplateView();
+      showToast(`Lote aplicado: +${addedCount} nuevos, ${updatedCount} actualizados en ${selectedBatchDows.size} día(s).`, '🎛️');
+    }
+
+    function toggleTemplateDayLight(dow) {
+      if (!state.weeklyTemplate[dow]) state.weeklyTemplate[dow] = { isLight: false, blocks: [] };
+      state.weeklyTemplate[dow].isLight = !state.weeklyTemplate[dow].isLight;
+      saveState();
+      renderWeeklyTemplateView();
+      renderAll();
+    }
+
+    function openTemplateBlockModal(dow, blockId = null) {
+      document.getElementById('tbm-dow').value = dow;
+      document.getElementById('tbm-day-badge').textContent = DAY_NAMES_ES[dow].toUpperCase();
+      const blocks = state.weeklyTemplate[dow]?.blocks || [];
+      const existing = blockId ? blocks.find(b => b.id === blockId) : null;
+
+      document.getElementById('tbm-block-id').value = existing ? existing.id : '';
+      populateLanguageDropdown('tbm-lang-select', existing ? existing.langId : getSortedLanguages()[0]?.id);
+      document.getElementById('tbm-title-input').value = existing ? existing.title : '';
+      document.getElementById('tbm-start-input').value = existing?.startTime || '10:45';
+      document.getElementById('tbm-end-input').value = existing?.endTime || '11:15';
+      document.getElementById('template-block-modal').classList.remove('hidden');
+    }
+
+    function closeTemplateBlockModal() {
+      document.getElementById('template-block-modal').classList.add('hidden');
+    }
+
+    function saveTemplateBlock() {
+      const dow = Number(document.getElementById('tbm-dow').value);
+      const blockId = document.getElementById('tbm-block-id').value;
+      const langId = document.getElementById('tbm-lang-select').value;
+      const title = document.getElementById('tbm-title-input').value.trim();
+      const startTime = document.getElementById('tbm-start-input').value;
+      const endTime = document.getElementById('tbm-end-input').value;
+
+      if (!title) {
+        showToast('Escribe la actividad del bloque.', '⚠️');
+        return;
+      }
+
+      if (!state.weeklyTemplate[dow]) state.weeklyTemplate[dow] = { isLight: false, blocks: [] };
+      const blocks = state.weeklyTemplate[dow].blocks;
+
+      if (blockId) {
+        const target = blocks.find(b => b.id === blockId);
+        if (target) {
+          target.langId = langId;
+          target.title = title;
+          target.startTime = startTime;
+          target.endTime = endTime;
+        }
+      } else {
+        blocks.push({
+          id: `tpl_${dow}_${Date.now()}`,
+          langId,
+          title,
+          startTime,
+          endTime
+        });
+      }
+
+      saveState();
+      closeTemplateBlockModal();
+      renderWeeklyTemplateView();
+      showToast('Bloque guardado en tu plantilla semanal.', '🗓️');
+    }
+
+    function deleteTemplateBlock(dow, blockId) {
+      if (!state.weeklyTemplate[dow]) return;
+      state.weeklyTemplate[dow].blocks = state.weeklyTemplate[dow].blocks.filter(b => b.id !== blockId);
+      saveState();
+      renderWeeklyTemplateView();
+      showToast('Bloque quitado de la plantilla.', '🗑️');
+    }
+
+    function applyTemplateToUpcomingWeek() {
+      const today = getTodayISO();
+      let updatedDays = 0;
+      for (let i = 0; i < 7; i++) {
+        const iso = addDaysISO(today, i);
+        const dow = parseISO(iso).getDay();
+        const tplDay = state.weeklyTemplate?.[dow];
+        if (!tplDay) continue;
+
+        const existing = getItemsForDate(iso);
+        const preserved = existing.filter(it => !it.fromTemplate || it.status !== 'pending' || (it.minutes || 0) > 0);
+        const preservedKeys = new Set(preserved.map(it => `${it.langId}::${it.title.toLowerCase()}`));
+
+        const fresh = (tplDay.blocks || [])
+          .filter(b => !preservedKeys.has(`${b.langId}::${b.title.toLowerCase()}`))
+          .map((b, idx) => ({
+            id: `itm_${iso}_${idx}_${Math.random().toString(36).slice(2, 5)}`,
+            langId: b.langId,
+            title: b.title,
+            slot: b.startTime && b.endTime ? `${b.startTime} - ${b.endTime}` : '',
+            status: 'pending',
+            minutes: 0,
+            fromTemplate: true,
+            isDemo: false
+          }));
+
+        state.itemsByDate[iso] = [...preserved, ...fresh];
+        updatedDays++;
+      }
+      saveState();
+      renderAll();
+      showToast(`⚡ Plantilla aplicada a los próximos ${updatedDays} días.`, '⚡');
+    }
+
+    function renderWeeklyTemplateView() {
+      populateLanguageDropdown('batch-lang-select');
+
+      // Renderizar píldoras seleccionables para cambios en lote
+      const pillsBox = document.getElementById('batch-days-pills');
+      pillsBox.innerHTML = WEEK_ORDER_DOW.map(dow => {
+        const isSel = selectedBatchDows.has(dow);
+        const isLight = Boolean(state.weeklyTemplate?.[dow]?.isLight);
+        return `
+          <button type="button" onclick="toggleBatchDow(${dow})" class="py-2.5 px-2 rounded-xl border text-xs font-bold flex flex-col items-center justify-center gap-0.5 transition" style="background: ${isSel ? 'rgba(34,211,238,0.2)' : 'var(--bg-elevated)'}; border-color: ${isSel ? 'var(--accent-cyan)' : 'var(--border-subtle)'}; color: ${isSel ? 'var(--accent-cyan)' : 'var(--text-primary)'};">
+            <span>${DAY_NAMES_ES[dow].slice(0, 3).toUpperCase()}</span>
+            <span class="text-[10px] font-mono opacity-80">${isLight ? '🌴 Ligero' : (isSel ? '✓ Sel.' : 'Normal')}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('batch-selected-summary').textContent = selectedBatchDows.size === 0
+        ? 'Ningún día seleccionado (toca los días arriba para editar en lote)'
+        : `${selectedBatchDows.size} día(s) seleccionado(s): ${[...selectedBatchDows].map(d => DAY_NAMES_ES[d]).join(', ')}`;
+
+      // Renderizar tarjetas de los 7 días
+      const grid = document.getElementById('weekly-template-grid');
+      const langMap = Object.fromEntries(state.languages.map(l => [l.id, l]));
+
+      grid.innerHTML = WEEK_ORDER_DOW.map(dow => {
+        const dayData = state.weeklyTemplate?.[dow] || { isLight: false, blocks: [] };
+        const isSel = selectedBatchDows.has(dow);
+        const sortedBlocks = [...(dayData.blocks || [])].sort((a, b) => {
+          const pa = langMap[a.langId]?.priority || 2;
+          const pb = langMap[b.langId]?.priority || 2;
+          return pa - pb;
+        });
+
+        const totalTplMins = sortedBlocks.reduce((acc, b) => acc + calcSlotDurationMins(b.startTime, b.endTime), 0);
+
+        const blocksHTML = sortedBlocks.length === 0
+          ? `<div class="text-xs py-4 text-center rounded-xl vice-elevated" style="color: var(--text-muted);">Sin bloques fijos este día</div>`
+          : sortedBlocks.map(b => {
+              const lang = langMap[b.langId] || { flag: '🌐', name: 'Idioma', priority: 2 };
+              const dur = calcSlotDurationMins(b.startTime, b.endTime);
+              return `
+                <div class="vice-elevated rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <div class="font-bold truncate">${esc(lang.flag)} ${esc(b.title)}</div>
+                    <div class="text-[10px] font-mono" style="color: var(--text-muted);">
+                      🕒 ${esc(b.startTime || '--:--')} - ${esc(b.endTime || '--:--')} (${dur}m)
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button type="button" onclick="openTemplateBlockModal(${dow}, '${b.id}')" class="w-7 h-7 rounded-lg vice-input flex items-center justify-center text-[11px]">✏️</button>
+                    <button type="button" onclick="deleteTemplateBlock(${dow}, '${b.id}')" class="w-7 h-7 rounded-lg vice-input flex items-center justify-center text-[11px]" style="color: var(--accent-pink);">✕</button>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+        return `
+          <div class="vice-card day-batch-card ${isSel ? 'is-batch-selected' : ''} rounded-3xl p-4 space-y-3 flex flex-col justify-between">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b" style="border-color: var(--border-subtle);">
+                <label class="flex items-center gap-2 cursor-pointer">
+                  <input type="checkbox" ${isSel ? 'checked' : ''} onchange="toggleBatchDow(${dow})" class="w-4 h-4 rounded accent-cyan-400" />
+                  <span class="font-gta text-2xl tracking-wide">${DAY_NAMES_ES[dow]}</span>
+                </label>
+                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded vice-elevated" style="color: var(--accent-cyan);">
+                  ${totalTplMins}m
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2">
+                <button type="button" onclick="toggleTemplateDayLight(${dow})" class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition" style="background: ${dayData.isLight ? 'rgba(34,211,238,0.16)' : 'var(--bg-input)'}; border-color: ${dayData.isLight ? 'var(--accent-cyan)' : 'var(--border-subtle)'}; color: ${dayData.isLight ? 'var(--accent-cyan)' : 'var(--text-muted)'};">
+                  ${dayData.isLight ? '🌴 Día Ligero Activo' : '⚡ Día Estándar'}
+                </button>
+                <button type="button" onclick="openTemplateBlockModal(${dow})" class="text-[11px] font-bold underline" style="color: var(--accent-pink);">
+                  + Bloque
+                </button>
+              </div>
+
+              <div class="space-y-2">
+                ${blocksHTML}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Renderizar historial de rescates
+      const rscList = document.getElementById('rescues-history-list');
+      if (!state.rescuesHistory || state.rescuesHistory.length === 0) {
+        rscList.innerHTML = `<div class="text-xs py-3 px-4 rounded-xl vice-elevated" style="color: var(--text-muted);">Aún no has registrado imprevistos. Cuando uses el botón <strong>🚨 Imprevisto</strong>, quedará registrado aquí.</div>`;
+      } else {
+        rscList.innerHTML = state.rescuesHistory.slice(0, 8).map(r => `
+          <div class="vice-elevated rounded-xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="font-mono font-bold" style="color: var(--accent-pink);">${esc(r.date)}</span> ·
+              <strong>${esc(r.reason || 'Imprevisto de último momento')}</strong>
+              <span class="opacity-75">(${r.allDay ? 'Todo el día' : `${r.startTime} - ${r.endTime}`})</span>
+            </div>
+            <span class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded" style="background: rgba(34,211,238,0.16); color: var(--accent-cyan);">
+              ${esc(r.strategyLabel)}
+            </span>
+          </div>
+        `).join('');
+      }
+    }
+
+    /* =========================================================================
+       MODO RESCATE ANTE IMPREVISTOS DE ÚLTIMO MOMENTO (PASO 2)
+       ========================================================================= */
+    let currentRescueAnalysis = null;
+
+    function openRescueModal() {
+      document.getElementById('rsc-date-input').value = selectedDate;
+      document.getElementById('rsc-all-day-check').checked = false;
+      document.getElementById('rsc-start-input').disabled = false;
+      document.getElementById('rsc-end-input').disabled = false;
+      document.getElementById('rsc-reason-input').value = '';
+      analyzeRescueClash();
+      document.getElementById('rescue-modal').classList.remove('hidden');
+    }
+
+    function closeRescueModal() {
+      document.getElementById('rescue-modal').classList.add('hidden');
+    }
+
+    function toggleRescueAllDay() {
+      const isAll = document.getElementById('rsc-all-day-check').checked;
+      document.getElementById('rsc-start-input').disabled = isAll;
+      document.getElementById('rsc-end-input').disabled = isAll;
+      analyzeRescueClash();
+    }
+
+    function findBestRelocationDate(fromDateISO) {
+      let bestDate = addDaysISO(fromDateISO, 1);
+      let lowestLoad = Infinity;
+
+      for (let i = 1; i <= 6; i++) {
+        const candidate = addDaysISO(fromDateISO, i);
+        ensureDateInitializedFromTemplate(candidate);
+        const cItems = getItemsForDate(candidate);
+        const load = cItems.filter(it => it.status === 'pending').length;
+        // Preferir días no marcados como ligeros si tienen baja carga, o el de menor carga general
+        const score = load + (isDateLightDay(candidate) ? 1.5 : 0);
+        if (score < lowestLoad) {
+          lowestLoad = score;
+          bestDate = candidate;
+        }
+      }
+      return bestDate;
+    }
+
+    function analyzeRescueClash() {
+      const targetDate = document.getElementById('rsc-date-input').value || selectedDate;
+      ensureDateInitializedFromTemplate(targetDate);
+
+      const allDay = document.getElementById('rsc-all-day-check').checked;
+      const rStart = timeToMins(document.getElementById('rsc-start-input').value);
+      const rEnd = timeToMins(document.getElementById('rsc-end-input').value);
+
+      const items = getItemsForDate(targetDate);
+      const pendingItems = items.filter(it => (it.status || 'pending') === 'pending');
+
+      const clashing = pendingItems.filter(it => {
+        if (allDay) return true;
+        if (!it.slot || !it.slot.includes('-')) return true; // Sin hora fija: susceptible al imprevisto
+        const [sStr, eStr] = it.slot.split('-').map(x => x.trim());
+        const iStart = timeToMins(sStr);
+        const iEnd = timeToMins(eStr);
+        if (iStart === null || iEnd === null || rStart === null || rEnd === null) return true;
+        return Math.max(iStart, rStart) < Math.min(iEnd, rEnd);
+      });
+
+      const langMap = Object.fromEntries(state.languages.map(l => [l.id, l]));
+      clashing.sort((a, b) => (langMap[a.langId]?.priority || 2) - (langMap[b.langId]?.priority || 2));
+
+      const relocateTarget = findBestRelocationDate(targetDate);
+      const relDayName = DAY_NAMES_ES[parseISO(relocateTarget).getDay()];
+      const [, rm, rd] = relocateTarget.split('-');
+
+      currentRescueAnalysis = {
+        targetDate,
+        allDay,
+        startTime: document.getElementById('rsc-start-input').value,
+        endTime: document.getElementById('rsc-end-input').value,
+        clashing,
+        relocateTarget
+      };
+
+      const headline = document.getElementById('rsc-clash-headline');
+      const listEl = document.getElementById('rsc-clash-items-list');
+
+      if (clashing.length === 0) {
+        headline.textContent = '✅ Ningún bloque pendiente choca directamente con ese horario.';
+        listEl.innerHTML = `<div style="color: var(--text-secondary);">Aun así puedes activar una ruta preventiva si el evento te dejará cansado.</div>`;
+      } else {
+        headline.textContent = `⚠️ ${clashing.length} bloque(s) pendiente(s) chocan con tu imprevisto:`;
+        listEl.innerHTML = clashing.map(it => {
+          const l = langMap[it.langId] || { flag: '🌐', name: 'Idioma' };
+          return `<div>• <strong>${esc(l.flag)} ${esc(l.name)}:</strong> ${esc(it.title)} ${it.slot ? `<span class="font-mono opacity-75">(${esc(it.slot)})</span>` : ''}</div>`;
+        }).join('');
+      }
+
+      const topItem = clashing[0] || pendingItems[0];
+      const topLang = topItem ? (langMap[topItem.langId] || getSortedLanguages()[0]) : getSortedLanguages()[0];
+      document.getElementById('rsc-opt1-desc').textContent = topLang
+        ? `Mantiene solo 15 min mínimos de ${topLang.flag} ${topLang.name} y marca el resto como día ligero protegido.`
+        : `Mantiene 15 min mínimos de práctica y marca el resto como día ligero protegido.`;
+
+      document.getElementById('rsc-opt2-target-badge').textContent = `${relDayName} ${rd}/${rm}`;
+      document.getElementById('rsc-opt2-desc').textContent = `Reubica los ${clashing.length || pendingItems.length} bloque(s) afectados al ${relDayName} ${rd}/${rm} (día más despejado de la semana).`;
+    }
+
+    function applyRescueStrategy(strategy) {
+      if (!currentRescueAnalysis) analyzeRescueClash();
+      const { targetDate, allDay, startTime, endTime, clashing, relocateTarget } = currentRescueAnalysis;
+      const reason = document.getElementById('rsc-reason-input').value.trim() || 'Imprevisto de último momento';
+
+      // Guardar backup del estado del día antes del rescate para permitir deshacer
+      const backupItems = JSON.parse(JSON.stringify(getItemsForDate(targetDate)));
+      const backupLight = isDateLightDay(targetDate);
+
+      const items = getItemsForDate(targetDate);
+      const targetIds = new Set((clashing.length > 0 ? clashing : items.filter(i => i.status === 'pending')).map(i => i.id));
+      let strategyLabel = '';
+
+      if (strategy === 'minimum') {
+        strategyLabel = '1º Núcleo Mínimo (15m)';
+        const sortedLangs = getSortedLanguages();
+        const topLang = sortedLangs[0];
+        // Eliminar los bloques pendientes chocados y dejar 1 micro-bloque mínimo de 15m
+        state.itemsByDate[targetDate] = items.filter(it => !targetIds.has(it.id));
+        state.itemsByDate[targetDate].unshift({
+          id: `itm_min_${Date.now()}`,
+          langId: topLang.id,
+          title: `Núcleo mínimo 15m · ${topLang.name} (Rescate)`,
+          slot: '15 min flexibles',
+          status: 'pending',
+          minutes: 0,
+          isRescueMinimum: true
+        });
+        state.lightDays[targetDate] = true;
+      } else if (strategy === 'relocate') {
+        strategyLabel = `2º Movido a ${DAY_NAMES_ES[parseISO(relocateTarget).getDay()]}`;
+        const toMove = items.filter(it => targetIds.has(it.id));
+        state.itemsByDate[targetDate] = items.filter(it => !targetIds.has(it.id));
+        ensureDateInitializedFromTemplate(relocateTarget);
+        const destItems = getItemsForDate(relocateTarget);
+        toMove.forEach(it => {
+          destItems.push({
+            ...it,
+            id: `itm_reloc_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+            title: `${it.title} (Reubicado)`,
+            fromTemplate: false
+          });
+        });
+        state.lightDays[targetDate] = true;
+      } else {
+        strategyLabel = '3º Pausado sin culpa (Día Ligero)';
+        // Marcar los bloques chocados como no realizados por imprevisto protegido o limpiar pendientes
+        state.itemsByDate[targetDate] = items.filter(it => !targetIds.has(it.id));
+        state.lightDays[targetDate] = true;
+      }
+
+      state.rescuesByDate[targetDate] = {
+        date: targetDate,
+        reason,
+        allDay,
+        startTime,
+        endTime,
+        strategy,
+        strategyLabel,
+        backupItems,
+        backupLight
+      };
+
+      state.rescuesHistory.unshift({
+        id: 'rsc_' + Date.now(),
+        date: targetDate,
+        reason,
+        allDay,
+        startTime,
+        endTime,
+        strategyLabel
+      });
+
+      selectedDate = targetDate;
+      saveState();
+      closeRescueModal();
+      switchTab('hoy');
+      renderAll();
+      showToast(`🚨 Rescate aplicado: ${strategyLabel}`, '🛡️');
+    }
+
+    function undoRescueForSelectedDate() {
+      const rsc = state.rescuesByDate?.[selectedDate];
+      if (!rsc) return;
+      state.itemsByDate[selectedDate] = rsc.backupItems || [];
+      state.lightDays[selectedDate] = Boolean(rsc.backupLight);
+      delete state.rescuesByDate[selectedDate];
+      saveState();
+      renderAll();
+      showToast('Rescate deshecho. Rutina original del día restaurada.', '↩');
+    }
+
+    /* =========================================================================
        CHECKLIST DEL DÍA (HECHO / A MEDIAS / NO LLEGÓ A HACERSE)
        ========================================================================= */
     function getItemsForDate(iso) {
@@ -1154,7 +2022,6 @@
       showToast('Ejemplos limpiados. Tu checklist está listo para ti.', '🧹');
     }
 
-    /* Modal Agregar / Editar Ítem */
     let itemEditorStatus = 'pending';
 
     function openAddItemModal(preselectedLangId = null) {
@@ -1317,7 +2184,6 @@
       }
     });
 
-    /* Modal Volcar Tiempo (Cronómetro o De hora a hora) */
     let timeModalMode = 'stopwatch';
     let timeModalStatus = 'done';
 
@@ -1382,10 +2248,7 @@
       const start = document.getElementById('tl-start-time').value;
       const end = document.getElementById('tl-end-time').value;
       if (!start || !end) return 15;
-      const [sh, sm] = start.split(':').map(Number);
-      const [eh, em] = end.split(':').map(Number);
-      let diff = (eh * 60 + em) - (sh * 60 + sm);
-      if (diff <= 0) diff += 24 * 60;
+      const diff = calcSlotDurationMins(start, end);
       document.getElementById('tl-range-calculated').textContent = `${diff} min (${start} → ${end})`;
       return diff;
     }
@@ -1482,7 +2345,6 @@
     function calculateActiveStreak() {
       let streak = 0;
       let cursor = getTodayISO();
-      // Contar días consecutivos con al menos 1 ítem hecho o marcado como día ligero
       for (let i = 0; i < 365; i++) {
         const items = state.itemsByDate?.[cursor] || [];
         const hasProgress = items.some(it => it.status === 'done' || it.status === 'partial');
@@ -1491,7 +2353,6 @@
           streak++;
           cursor = addDaysISO(cursor, -1);
         } else if (i === 0) {
-          // Si hoy aún no termina el día, revisar desde ayer
           cursor = addDaysISO(cursor, -1);
         } else {
           break;
@@ -1505,7 +2366,6 @@
       const allItems = getItemsForDate(selectedDate);
       const sortedLangs = getSortedLanguages();
 
-      // Actualizar estilo de botones de filtro
       ['ALL', 'pending', 'done', 'partial', 'missed'].forEach(st => {
         const btn = document.getElementById(`filter-st-${st}`);
         if (!btn) return;
@@ -1555,7 +2415,6 @@
                       </div>
                     </div>
 
-                    <!-- Acciones rápidas: Horario, Editar, Borrar -->
                     <div class="flex items-center gap-1 shrink-0">
                       <button type="button" onclick="openManualTimeModal('${lang.id}', '${item.id}')" title="Registrar horario (de hora a hora)" class="w-8 h-8 rounded-lg vice-input flex items-center justify-center text-xs hover:opacity-80">
                         🕒
@@ -1569,7 +2428,6 @@
                     </div>
                   </div>
 
-                  <!-- Botones grandes de 3 estados (Hecho / A medias / No llegó a hacerse) -->
                   <div class="flex flex-wrap items-center gap-1.5 pt-1">
                     <button type="button" onclick="setItemStatus('${item.id}', 'done')" class="state-pill ${st === 'done' ? 'active-done' : ''}">
                       ✓ Hecho
@@ -1587,7 +2445,6 @@
 
         return `
           <div class="vice-card rounded-3xl overflow-hidden">
-            <!-- Encabezado del Idioma con Estética GTA VI -->
             <div class="p-4 border-b flex flex-wrap items-center justify-between gap-2" style="${bannerStyle} border-color: var(--border-subtle);">
               <div class="space-y-0.5 min-w-0">
                 <div class="flex items-center gap-2">
@@ -1610,7 +2467,6 @@
               </div>
             </div>
 
-            <!-- Ítems del Idioma -->
             <div class="p-3.5 sm:p-4 space-y-2.5">
               ${itemsHTML}
             </div>
@@ -1629,7 +2485,6 @@
       document.getElementById('checklist-date-badge').textContent = `${dayName} ${formattedDate}`;
       document.getElementById('header-lang-count').textContent = state.languages.length;
 
-      // Hero Banner
       const isToday = selectedDate === getTodayISO();
       const isLight = isDateLightDay(selectedDate);
       document.getElementById('hero-day-title').textContent = `${dayName.toUpperCase()} · ${isToday ? 'MISIÓN DE HOY' : formattedDate}`;
@@ -1649,6 +2504,17 @@
         ? `Prioridad #1: ${topLang.flag} ${topLang.name}`
         : 'Agrega un idioma';
 
+      // Banner de Rescate activo si existe en esta fecha
+      const activeRescue = state.rescuesByDate?.[selectedDate];
+      const rescueBanner = document.getElementById('rescue-active-banner');
+      if (activeRescue) {
+        document.getElementById('rescue-banner-title').textContent = `Modo Rescate Aplicado (${activeRescue.strategyLabel}):`;
+        document.getElementById('rescue-banner-desc').textContent = `Motivo: "${activeRescue.reason}" (${activeRescue.allDay ? 'Todo el día' : `${activeRescue.startTime} - ${activeRescue.endTime}`}).`;
+        rescueBanner.classList.remove('hidden');
+      } else {
+        rescueBanner.classList.add('hidden');
+      }
+
       // Día Ligero UI
       const lightBtn = document.getElementById('light-day-toggle-btn');
       const lightBanner = document.getElementById('light-day-banner');
@@ -1656,13 +2522,13 @@
         lightBtn.style.background = 'rgba(34,211,238,0.18)';
         lightBtn.style.borderColor = 'var(--accent-cyan)';
         lightBtn.style.color = 'var(--accent-cyan)';
-        document.getElementById('light-day-label').textContent = 'Día Ligero Activo (Pulsa para quitar)';
+        document.getElementById('light-day-label').textContent = 'Día Ligero Activo';
         lightBanner.classList.remove('hidden');
       } else {
         lightBtn.style.background = 'var(--bg-elevated)';
         lightBtn.style.borderColor = 'var(--border-subtle)';
         lightBtn.style.color = 'var(--text-secondary)';
-        document.getElementById('light-day-label').textContent = 'Activar Día Ligero / Descanso';
+        document.getElementById('light-day-label').textContent = 'Activar Día Ligero';
         lightBanner.classList.add('hidden');
       }
 
@@ -1693,10 +2559,9 @@
         `;
       }).join('');
 
-      // Barra limpiar demo
       document.getElementById('clear-demo-bar').classList.toggle('hidden', !state.hasDemoData);
-
       renderChecklist();
+      if (activeTab === 'rutina') renderWeeklyTemplateView();
     }
 
     /* =========================================================================
@@ -1739,6 +2604,7 @@
 
     // Boot
     applyTheme(state.theme || 'dark');
+    ensureDateInitializedFromTemplate(selectedDate);
     switchTab('hoy');
     renderAll();
   </script>
