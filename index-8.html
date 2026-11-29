@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VICE LANGS · Command Center de Idiomas</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: ['class', '[data-theme="dark"]'],
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Bebas Neue"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* =========================================================================
+       PALETA GTA VI: MODO CLARO (VICE CITY SUNSET) & MODO OSCURO (LEONIDA NEON)
+       ========================================================================= */
+    :root, [data-theme="light"] {
+      --bg-app: #FDF6EE;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F8ECE0;
+      --bg-input: #FFFBF7;
+      --border-subtle: rgba(124, 58, 102, 0.16);
+      --border-strong: rgba(236, 72, 153, 0.42);
+      --text-primary: #1F122B;
+      --text-secondary: #5B4269;
+      --text-muted: #8C7399;
+
+      /* Acentos Vice City Sunset */
+      --accent-pink: #E11D74;
+      --accent-orange: #F97316;
+      --accent-cyan: #0891B2;
+      --accent-gold: #D97706;
+      --accent-purple: #7C3AED;
+
+      --grad-hero: linear-gradient(135deg, #FF7E5F 0%, #FEB47B 35%, #E11D74 75%, #6D28D9 100%);
+      --grad-card-banner: linear-gradient(90deg, rgba(225,29,116,0.12) 0%, rgba(249,115,22,0.12) 50%, rgba(8,145,178,0.10) 100%);
+      --shadow-card: 0 10px 28px -6px rgba(91, 33, 102, 0.12);
+      --shadow-glow: 0 6px 20px rgba(225, 29, 116, 0.25);
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0C0A18;
+      --bg-surface: #151226;
+      --bg-elevated: #1E1936;
+      --bg-input: #110E20;
+      --border-subtle: rgba(236, 72, 153, 0.22);
+      --border-strong: rgba(34, 211, 238, 0.48);
+      --text-primary: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+
+      /* Acentos Leonida Neon */
+      --accent-pink: #FF2E93;
+      --accent-orange: #FF8A3D;
+      --accent-cyan: #22D3EE;
+      --accent-gold: #FBBF24;
+      --accent-purple: #A855F7;
+
+      --grad-hero: linear-gradient(135deg, #1E1035 0%, #4C1D95 42%, #BE185D 78%, #EA580C 100%);
+      --grad-card-banner: linear-gradient(90deg, rgba(255,46,147,0.16) 0%, rgba(168,85,247,0.14) 55%, rgba(34,211,238,0.12) 100%);
+      --shadow-card: 0 14px 34px -8px rgba(0, 0, 0, 0.65);
+      --shadow-glow: 0 0 24px rgba(255, 46, 147, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-app);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .vice-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.3s ease;
+    }
+
+    .vice-elevated {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .vice-input {
+      background-color: var(--bg-input);
+      color: var(--text-primary);
+      border: 1px solid var(--border-subtle);
+    }
+    .vice-input:focus {
+      outline: none;
+      border-color: var(--accent-pink);
+      box-shadow: 0 0 0 2px rgba(255, 46, 147, 0.2);
+    }
+
+    .btn-neon-primary {
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-orange));
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: var(--shadow-glow);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-neon-primary:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-neon-cyan {
+      background: linear-gradient(135deg, #0891B2, #22D3EE);
+      color: #08121E;
+      font-weight: 800;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .btn-neon-cyan:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .font-gta {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 0.04em;
+    }
+
+    .sunset-banner {
+      background: var(--grad-hero);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Silueta decorativa de palmeras estilo Vice City */
+    .palm-silhouette {
+      position: absolute;
+      right: 12px;
+      bottom: -6px;
+      opacity: 0.22;
+      pointer-events: none;
+    }
+
+    /* Botones de estado de checkbox táctiles */
+    .state-pill {
+      min-height: 38px;
+      padding: 0.35rem 0.7rem;
+      border-radius: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      transition: all 0.15s ease;
+      cursor: pointer;
+    }
+    .state-pill:hover {
+      border-color: var(--accent-pink);
+    }
+    .state-pill.active-done {
+      background: rgba(34, 211, 238, 0.18);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+    [data-theme="light"] .state-pill.active-done {
+      background: #0891B2;
+      border-color: #0891B2;
+      color: #FFFFFF;
+    }
+    .state-pill.active-partial {
+      background: rgba(251, 191, 36, 0.2);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+    [data-theme="light"] .state-pill.active-partial {
+      background: #D97706;
+      border-color: #D97706;
+      color: #FFFFFF;
+    }
+    .state-pill.active-missed {
+      background: rgba(255, 46, 147, 0.2);
+      border-color: var(--accent-pink);
+      color: var(--accent-pink);
+    }
+    [data-theme="light"] .state-pill.active-missed {
+      background: #E11D74;
+      border-color: #E11D74;
+      color: #FFFFFF;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      }
+      .state-pill {
+        min-height: 44px;
+        flex: 1;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(236, 72, 153, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toast" class="fixed bottom-24 md:bottom-6 right-4 left-4 md:left-auto z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="vice-card rounded-2xl px-4 py-3 flex items-center gap-3 border-2" style="border-color: var(--accent-cyan);">
+      <span id="toast-icon" class="text-lg">🌴</span>
+      <span id="toast-msg" class="text-xs sm:text-sm font-semibold">Listo</span>
+    </div>
+  </div>
+
+  <!-- HEADER PRINCIPAL -->
+  <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent); border-color: var(--border-subtle);">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <!-- Marca / Logo GTA VI Style -->
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl sunset-banner flex items-center justify-center text-white font-gta text-2xl shadow-md shrink-0 border border-white/25">
+          VI
+        </div>
+        <div class="truncate">
+          <div class="flex items-center gap-2">
+            <h1 class="font-gta text-2xl sm:text-3xl leading-none tracking-wide" style="color: var(--text-primary);">
+              VICE LANGS
+            </h1>
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md" style="background: rgba(255,46,147,0.16); color: var(--accent-pink); border: 1px solid var(--border-subtle);">
+              PASO 1 · CORE
+            </span>
+          </div>
+          <p class="text-[11px] truncate" style="color: var(--text-muted);">
+            Centro de Entrenamiento &amp; Constancia de Idiomas
+          </p>
+        </div>
+      </div>
+
+      <!-- Acciones Rápidas Header -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="openLanguagesModal()" class="px-3 py-2 rounded-xl vice-elevated text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition">
+          <span>🌐</span>
+          <span class="hidden sm:inline">Idiomas</span>
+          <span id="header-lang-count" class="font-mono text-[11px] px-1.5 py-0.2 rounded" style="background: rgba(34,211,238,0.18); color: var(--accent-cyan);">3</span>
+        </button>
+
+        <button type="button" id="theme-toggle-btn" onclick="toggleTheme()" class="px-3 py-2 rounded-xl vice-elevated text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition" title="Alternar Modo Claro (Sunset) / Oscuro (Neon)">
+          <span id="theme-icon">☀️</span>
+          <span id="theme-label" class="hidden sm:inline">Sunset Claro</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- NAVEGACIÓN DE PESTAÑAS (ESCRITORIO) -->
+    <nav class="hidden md:block border-t" style="border-color: var(--border-subtle);">
+      <div class="max-w-6xl mx-auto px-4 flex items-center gap-2 py-1.5">
+        <button type="button" onclick="switchTab('hoy')" id="desk-tab-hoy" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
+          <span>✅</span> Hoy · Checklist &amp; Cronómetro
+        </button>
+        <button type="button" onclick="switchTab('rutina')" id="desk-tab-rutina" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
+          <span>🗓️</span> Plantilla &amp; Modo Rescate
+          <span class="text-[10px] font-mono opacity-70">(Paso 2)</span>
+        </button>
+        <button type="button" onclick="switchTab('reportes')" id="desk-tab-reportes" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
+          <span>📊</span> Reportes, Mini-Objetivos &amp; IA
+          <span class="text-[10px] font-mono opacity-70">(Paso 3)</span>
+        </button>
+        <button type="button" onclick="switchTab('respaldos')" id="desk-tab-respaldos" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
+          <span>☁️</span> Respaldos &amp; Nube
+          <span class="text-[10px] font-mono opacity-70">(Paso 4)</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 1: HOY (CHECKLIST POR IDIOMA + CRONÓMETRO LIBRE + DÍA LIGERO)   -->
+    <!-- ===================================================================== -->
+    <section id="view-hoy" class="space-y-5">
+
+      <!-- BANNER HERO ESTILO GTA VI + INSIGNIA DE CONSTANCIA -->
+      <div class="sunset-banner rounded-3xl p-5 sm:p-6 text-white shadow-lg border border-white/15">
+        <!-- Palmeras SVG decorativas -->
+        <svg class="palm-silhouette w-44 h-44" viewBox="0 0 200 200" fill="currentColor">
+          <path d="M95 195 C92 140, 85 95, 72 55 C55 62, 38 75, 25 92 C35 65, 52 50, 70 46 C50 38, 30 40, 12 48 C32 32, 55 30, 74 40 C65 22, 50 12, 35 8 C55 8, 72 18, 80 36 C86 18, 102 8, 122 8 C106 14, 94 24, 86 39 C105 30, 128 32, 146 48 C128 40, 108 38, 88 47 C106 52, 122 66, 132 90 C118 74, 102 62, 85 56 C96 95, 103 140, 106 195 Z"/>
+        </svg>
+
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-mono font-bold uppercase tracking-widest bg-black/35 backdrop-blur-xs px-2.5 py-1 rounded-lg border border-white/20">
+                🌴 VICE CITY STUDY SESSION
+              </span>
+              <span id="demo-badge-pill" class="hidden text-[11px] font-mono font-bold bg-amber-400 text-slate-950 px-2.5 py-0.5 rounded-lg">
+                Datos de ejemplo activos
+              </span>
+            </div>
+            <h2 id="hero-day-title" class="font-gta text-3xl sm:text-4xl tracking-wide drop-shadow-xs">
+              DOMINGO · DÍA DE PRÁCTICA
+            </h2>
+            <p id="hero-day-subtitle" class="text-xs sm:text-sm text-white/90 max-w-xl">
+              Marca cada ítem como <strong>Hecho</strong>, <strong>A medias</strong> o <strong>No llegó a hacerse</strong>, y suma tu tiempo con el cronómetro libre o por horario.
+            </p>
+          </div>
+
+          <!-- Insignia GTA VI + Resumen Numérico Rápido -->
+          <div class="flex items-center gap-3 bg-black/35 backdrop-blur-md p-3.5 rounded-2xl border border-white/20 shrink-0">
+            <!-- Insignia SVG Estilo Escudo / Estrella Leonida -->
+            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-300 via-pink-500 to-purple-700 p-0.5 shadow-md shrink-0">
+              <div class="w-full h-full rounded-[14px] bg-slate-950/85 flex flex-col items-center justify-center text-center">
+                <span class="text-lg leading-none">⭐</span>
+                <span id="hero-streak-num" class="font-gta text-xl leading-none text-amber-300 mt-0.5">1D</span>
+              </div>
+            </div>
+            <div class="space-y-0.5">
+              <div class="text-[10px] font-mono uppercase tracking-wider text-white/75">Progreso del Día</div>
+              <div class="font-gta text-2xl leading-none tracking-wide">
+                <span id="hero-done-count">0</span>/<span id="hero-total-count">0</span> ÍTEMS · <span id="hero-total-mins" class="text-cyan-300">0m</span>
+              </div>
+              <div id="hero-priority-hint" class="text-[11px] text-amber-200 font-medium">
+                Prioridad #1: Inglés
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BARRA DE CONTROL DE FECHA + INTERRUPTOR DÍA LIGERO -->
+      <div class="vice-card rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <!-- Navegación de Día -->
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="shiftSelectedDate(-1)" class="w-10 h-10 rounded-xl vice-elevated flex items-center justify-center font-bold hover:opacity-80 transition" title="Día anterior">
+            ‹
+          </button>
+          <input type="date" id="selected-date-input" onchange="onDatePickerChange(this.value)" class="vice-input rounded-xl px-3 py-2 text-xs sm:text-sm font-mono font-bold" />
+          <button type="button" onclick="shiftSelectedDate(1)" class="w-10 h-10 rounded-xl vice-elevated flex items-center justify-center font-bold hover:opacity-80 transition" title="Día siguiente">
+            ›
+          </button>
+          <button type="button" onclick="jumpToToday()" class="px-3 py-2 rounded-xl vice-elevated text-xs font-bold hover:opacity-80 transition">
+            Hoy
+          </button>
+        </div>
+
+        <!-- Interruptor Día Ligero / Descanso Planeado -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="light-day-toggle-btn" onclick="toggleLightDayForSelectedDate()" class="px-3.5 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-2 transition">
+            <span id="light-day-icon">🌴</span>
+            <span id="light-day-label">Activar Día Ligero / Descanso</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- AVISO VISIBLE CUANDO EL DÍA ESTÁ EN MODO LIGERO / DESCANSO -->
+      <div id="light-day-banner" class="hidden rounded-2xl p-3.5 border flex items-center justify-between gap-3" style="background: rgba(34,211,238,0.12); border-color: var(--accent-cyan);">
+        <div class="flex items-center gap-2.5 text-xs">
+          <span class="text-lg">🌴</span>
+          <div>
+            <strong style="color: var(--accent-cyan);">Día Ligero / Descanso Planeado Activo:</strong>
+            <span style="color: var(--text-secondary);">Un cumplimiento mínimo o descanso cuenta como constancia válida y quedará etiquetado en tu reporte semanal sin penalizarte.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRID PRINCIPAL: CHECKLIST POR IDIOMA (IZQ/ARRIBA) + CRONÓMETRO LIBRE (DER/ABAJO) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- COLUMNA CHECKLIST (7 COLS EN PC — PROTAGONISTA EN MÓVIL) -->
+        <div class="lg:col-span-7 space-y-4">
+
+          <!-- Barra de Filtros y Botón Agregar Ítem -->
+          <div class="vice-card rounded-2xl p-3.5 sm:p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <h3 class="font-gta text-2xl tracking-wide">CHECKLIST DEL DÍA</h3>
+                <span id="checklist-date-badge" class="text-[11px] font-mono px-2 py-0.5 rounded-md vice-elevated" style="color: var(--text-secondary);">--</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="openManualTimeModal()" class="px-3 py-2 rounded-xl vice-elevated text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition" title="Registrar de qué hora a qué hora">
+                  <span>🕒</span>
+                  <span>De hora a hora</span>
+                </button>
+                <button type="button" onclick="openAddItemModal()" class="btn-neon-primary px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                  <span>+</span>
+                  <span>Agregar Ítem</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Filtros rápidos por Estado e Idioma -->
+            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t" style="border-color: var(--border-subtle);">
+              <button type="button" onclick="setStatusFilter('ALL')" id="filter-st-ALL" class="filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Todos</button>
+              <button type="button" onclick="setStatusFilter('pending')" id="filter-st-pending" class="filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition">⏳ Pendientes</button>
+              <button type="button" onclick="setStatusFilter('done')" id="filter-st-done" class="filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition">✓ Hechos</button>
+              <button type="button" onclick="setStatusFilter('partial')" id="filter-st-partial" class="filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition">◐ A medias</button>
+              <button type="button" onclick="setStatusFilter('missed')" id="filter-st-missed" class="filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition">✕ No llegó</button>
+
+              <select id="filter-lang-select" onchange="setLangFilter(this.value)" class="ml-auto vice-input rounded-lg px-2.5 py-1 text-[11px] font-bold">
+                <option value="ALL">🌐 Todos los idiomas</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Contenedor de Grupos por Idioma (Ordenados por Prioridad) -->
+          <div id="checklist-groups-container" class="space-y-4"></div>
+
+          <!-- Botón para limpiar ejemplos iniciales si siguen activos -->
+          <div id="clear-demo-bar" class="hidden vice-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs" style="color: var(--text-secondary);">
+              Estás viendo ítems de ejemplo cargados para probar. Puedes editarlos o empezar desde cero.
+            </span>
+            <button type="button" onclick="clearDemoData()" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition" style="border-color: var(--accent-pink); color: var(--accent-pink);">
+              🧹 Limpiar ejemplos
+            </button>
+          </div>
+        </div>
+
+        <!-- COLUMNA CRONÓMETRO LIBRE + ACCESO RÁPIDO A HORARIO (5 COLS EN PC) -->
+        <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-32">
+
+          <!-- CRONÓMETRO LIBRE (00:00 -> ∞) -->
+          <div class="vice-card rounded-3xl p-5 space-y-4 relative overflow-hidden">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span id="sw-live-dot" class="w-2.5 h-2.5 rounded-full" style="background-color: var(--accent-cyan);"></span>
+                <span id="sw-status-label" class="text-[11px] font-mono font-bold uppercase tracking-wider" style="color: var(--accent-cyan);">
+                  CRONÓMETRO LIBRE · LISTO
+                </span>
+              </div>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded vice-elevated" style="color: var(--text-muted);">
+                Sin límites
+              </span>
+            </div>
+
+            <!-- Display Digital Gigante -->
+            <div class="vice-elevated rounded-2xl py-6 px-4 text-center border" style="border-color: var(--border-subtle);">
+              <div id="sw-display" class="font-mono text-5xl sm:text-6xl font-bold tracking-tight" style="color: var(--text-primary);">
+                00:00
+              </div>
+              <p class="text-[11px] mt-2" style="color: var(--text-muted);">
+                Cuenta en segundo plano aunque bloquees el móvil
+              </p>
+            </div>
+
+            <!-- Controles del Cronómetro -->
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="resetStopwatch()" class="py-3 rounded-xl vice-elevated text-xs font-bold flex items-center justify-center gap-1.5 hover:opacity-85 transition">
+                <span>↺</span>
+                <span>Reiniciar</span>
+              </button>
+
+              <button type="button" id="sw-toggle-btn" onclick="toggleStopwatch()" class="btn-neon-primary py-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                <span id="sw-toggle-icon">▶</span>
+                <span id="sw-toggle-text">Iniciar</span>
+              </button>
+
+              <button type="button" onclick="openDumpStopwatchModal()" class="btn-neon-cyan py-3 rounded-xl text-xs flex items-center justify-center gap-1.5" title="Volcar minutos al checklist con un clic">
+                <span>✓</span>
+                <span>Volcar</span>
+              </button>
+            </div>
+
+            <!-- Atajo rápido de horario manual -->
+            <div class="pt-3 border-t flex items-center justify-between gap-2 text-xs" style="border-color: var(--border-subtle);">
+              <span style="color: var(--text-secondary);">¿Ya estudiaste sin cronómetro?</span>
+              <button type="button" onclick="openManualTimeModal()" class="font-bold underline" style="color: var(--accent-orange);">
+                Marcar de hora a hora →
+              </button>
+            </div>
+          </div>
+
+          <!-- TARJETA RESUMEN DE TIEMPO POR IDIOMA HOY -->
+          <div class="vice-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-gta text-xl tracking-wide">TIEMPO INVERTIDO HOY</h4>
+              <button type="button" onclick="openLanguagesModal()" class="text-[11px] font-bold underline" style="color: var(--accent-cyan);">
+                Editar prioridades
+              </button>
+            </div>
+            <div id="today-language-summary" class="space-y-2.5"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 2: PLANTILLA & MODO RESCATE (LISTA PARA PASO 2)                 -->
+    <!-- ===================================================================== -->
+    <section id="view-rutina" class="hidden space-y-4">
+      <div class="vice-card rounded-3xl p-6 text-center space-y-3">
+        <span class="text-4xl">🗓️</span>
+        <h2 class="font-gta text-3xl">PLANTILLA SEMANAL &amp; MODO RESCATE ANTE IMPREVISTOS</h2>
+        <p class="text-xs sm:text-sm max-w-xl mx-auto" style="color: var(--text-secondary);">
+          Este módulo se construirá en el <strong>Paso 2</strong>: incluirá tu plantilla semanal con edición en lote (<em>"cambiar varios días a la vez"</em>) y el asistente de rescate con 3 rutas automáticas cuando te salga un evento de último momento.
+        </p>
+        <button type="button" onclick="switchTab('hoy')" class="btn-neon-primary px-5 py-2.5 rounded-xl text-xs">
+          ← Volver al Checklist de Hoy
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 3: REPORTES, MINI-OBJETIVOS & IA (LISTA PARA PASO 3)            -->
+    <!-- ===================================================================== -->
+    <section id="view-reportes" class="hidden space-y-4">
+      <div class="vice-card rounded-3xl p-6 text-center space-y-3">
+        <span class="text-4xl">📊</span>
+        <h2 class="font-gta text-3xl">HISTORIAL DE ANÁLISIS, MINI-OBJETIVOS &amp; SKILL DUAL</h2>
+        <p class="text-xs sm:text-sm max-w-xl mx-auto" style="color: var(--text-secondary);">
+          Este módulo se construirá en el <strong>Paso 3</strong>: generador de reportes por período (Semanal, Mensual, Bimestral, Trimestral), importador de sugerencias Parte A (automáticas) y Parte B (recordatorios evaluables), comparativa Antes/Después y mapa de mini-objetivos.
+        </p>
+        <button type="button" onclick="switchTab('hoy')" class="btn-neon-primary px-5 py-2.5 rounded-xl text-xs">
+          ← Volver al Checklist de Hoy
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 4: RESPALDOS & NUBE (BASE ACTIVA + PASO 4 FIREBASE)             -->
+    <!-- ===================================================================== -->
+    <section id="view-respaldos" class="hidden space-y-4">
+      <div class="vice-card rounded-3xl p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-gta text-3xl">RESPALDOS LOCALES &amp; SINCRONIZACIÓN</h2>
+            <p class="text-xs" style="color: var(--text-secondary);">
+              Descarga o restaura tu archivo JSON ahora mismo. En el <strong>Paso 4</strong> añadiremos la cronología de los últimos 5 respaldos y la conexión paso a paso con Firebase.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="exportBackupJSON()" class="btn-neon-cyan px-4 py-2.5 rounded-xl text-xs">
+              📥 Descargar Respaldo (.json)
+            </button>
+            <label class="btn-neon-primary px-4 py-2.5 rounded-xl text-xs cursor-pointer">
+              📤 Importar Respaldo (.json)
+              <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- BARRA DE NAVEGACIÓN INFERIOR EN MÓVIL (PULGAR FIRST)                    -->
+  <!-- ======================================================================= -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 border-t backdrop-blur-lg" style="background-color: color-mix(in srgb, var(--bg-surface) 94%, transparent); border-color: var(--border-subtle); padding-bottom: env(safe-area-inset-bottom, 0px);">
+    <div class="grid grid-cols-4 h-16">
+      <button type="button" onclick="switchTab('hoy')" id="mob-tab-hoy" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold">
+        <span class="text-lg leading-none">✅</span>
+        <span>Hoy</span>
+      </button>
+      <button type="button" onclick="switchTab('rutina')" id="mob-tab-rutina" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold">
+        <span class="text-lg leading-none">🗓️</span>
+        <span>Rutina</span>
+      </button>
+      <button type="button" onclick="switchTab('reportes')" id="mob-tab-reportes" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold">
+        <span class="text-lg leading-none">📊</span>
+        <span>Reportes</span>
+      </button>
+      <button type="button" onclick="switchTab('respaldos')" id="mob-tab-respaldos" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold">
+        <span class="text-lg leading-none">☁️</span>
+        <span>Nube</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: VOLCAR CRONÓMETRO O REGISTRAR HORARIO (DE QUÉ HORA A QUÉ HORA)  -->
+  <!-- ======================================================================= -->
+  <div id="time-log-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="vice-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 border-2" style="border-color: var(--border-strong);">
+      <div class="flex items-center justify-between">
+        <div>
+          <span id="time-modal-badge" class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(34,211,238,0.16); color: var(--accent-cyan);">
+            REGISTRO RÁPIDO DE TIEMPO
+          </span>
+          <h3 id="time-modal-title" class="font-gta text-2xl mt-1">VOLCAR TIEMPO AL CHECKLIST</h3>
+        </div>
+        <button type="button" onclick="closeTimeLogModal()" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <!-- Selector de Modo dentro del Modal: Cronómetro vs De hora a hora -->
+      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl vice-elevated">
+        <button type="button" id="tmode-stopwatch-btn" onclick="switchTimeModalMode('stopwatch')" class="py-2 rounded-lg text-xs font-bold transition">
+          ⏱️ Minutos / Cronómetro
+        </button>
+        <button type="button" id="tmode-range-btn" onclick="switchTimeModalMode('range')" class="py-2 rounded-lg text-xs font-bold transition">
+          🕒 De hora a hora
+        </button>
+      </div>
+
+      <!-- Panel A: Minutos directos (desde cronómetro o manual) -->
+      <div id="tpanel-stopwatch" class="space-y-2">
+        <label class="block text-xs font-bold" style="color: var(--text-secondary);">Minutos invertidos</label>
+        <input type="number" id="tl-minutes-input" min="1" max="600" value="15" class="vice-input w-full rounded-xl px-3.5 py-2.5 font-mono text-lg font-bold" />
+      </div>
+
+      <!-- Panel B: De qué hora a qué hora -->
+      <div id="tpanel-range" class="hidden space-y-2">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Hora de inicio</label>
+            <input type="time" id="tl-start-time" value="10:45" onchange="recalcRangeMinutes()" class="vice-input w-full rounded-xl px-3 py-2.5 font-mono text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Hora de fin</label>
+            <input type="time" id="tl-end-time" value="11:00" onchange="recalcRangeMinutes()" class="vice-input w-full rounded-xl px-3 py-2.5 font-mono text-sm font-bold" />
+          </div>
+        </div>
+        <div class="text-xs font-mono font-bold text-right" style="color: var(--accent-cyan);">
+          Total calculado: <span id="tl-range-calculated">15 min</span>
+        </div>
+      </div>
+
+      <!-- 1. Idioma -->
+      <div>
+        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">1. Idioma</label>
+        <select id="tl-lang-select" onchange="populateTimeModalItems()" class="vice-input w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold"></select>
+      </div>
+
+      <!-- 2. Ítem del Checkbox (o crear uno nuevo rápido) -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label class="block text-xs font-bold" style="color: var(--text-secondary);">2. Ítem del Checklist</label>
+          <button type="button" onclick="toggleQuickNewItemInTimeModal()" class="text-[11px] font-bold underline" style="color: var(--accent-pink);">
+            + Crear ítem nuevo
+          </button>
+        </div>
+        <select id="tl-item-select" class="vice-input w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold"></select>
+        <input type="text" id="tl-new-item-title" placeholder="Nombre del nuevo ítem (ej. Lectura con audio)..." class="hidden vice-input w-full rounded-xl px-3 py-2 text-xs" />
+      </div>
+
+      <!-- 3. Estado resultante -->
+      <div>
+        <label class="block text-xs font-bold mb-1.5" style="color: var(--text-secondary);">3. ¿Cómo quedó este ítem?</label>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="tl-status-done" onclick="setTimeModalStatus('done')" class="state-pill active-done py-2.5">
+            ✓ Hecho
+          </button>
+          <button type="button" id="tl-status-partial" onclick="setTimeModalStatus('partial')" class="state-pill py-2.5">
+            ◐ A medias
+          </button>
+        </div>
+      </div>
+
+      <button type="button" onclick="confirmTimeLogSubmit()" class="btn-neon-primary w-full py-3.5 rounded-2xl text-sm">
+        Guardar Tiempo y Actualizar Checklist
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: AGREGAR / EDITAR ÍTEM DEL CHECKBOX AL VUELO                    -->
+  <!-- ======================================================================= -->
+  <div id="item-editor-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="vice-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 border-2" style="border-color: var(--border-strong);">
+      <div class="flex items-center justify-between">
+        <h3 id="item-modal-title" class="font-gta text-2xl">NUEVO ÍTEM EN CHECKLIST</h3>
+        <button type="button" onclick="closeItemEditorModal()" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <input type="hidden" id="ie-item-id" value="" />
+
+      <div>
+        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Idioma</label>
+        <select id="ie-lang-select" class="vice-input w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold"></select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Actividad / Ítem</label>
+        <input type="text" id="ie-title-input" placeholder="Ej. Anki Vocabulario, Lectura en voz alta, Shadowing..." class="vice-input w-full rounded-xl px-3 py-2.5 text-xs sm:text-sm font-semibold" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Franja sugerida (opcional)</label>
+          <input type="text" id="ie-slot-input" placeholder="Ej. 10:45 - 11:00" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Minutos acumulados</label>
+          <input type="number" id="ie-mins-input" min="0" max="600" value="0" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs font-bold" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1.5" style="color: var(--text-secondary);">Estado</label>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button type="button" id="ie-st-pending" onclick="setItemEditorStatus('pending')" class="state-pill text-[11px]">⏳ Pend.</button>
+          <button type="button" id="ie-st-done" onclick="setItemEditorStatus('done')" class="state-pill text-[11px]">✓ Hecho</button>
+          <button type="button" id="ie-st-partial" onclick="setItemEditorStatus('partial')" class="state-pill text-[11px]">◐ Medias</button>
+          <button type="button" id="ie-st-missed" onclick="setItemEditorStatus('missed')" class="state-pill text-[11px]">✕ No llegó</button>
+        </div>
+      </div>
+
+      <button type="button" onclick="saveItemFromEditor()" class="btn-neon-primary w-full py-3 rounded-2xl text-sm">
+        Guardar Ítem
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: GESTOR DE IDIOMAS, PRIORIDADES Y BANNERS PERSONALIZABLES       -->
+  <!-- ======================================================================= -->
+  <div id="languages-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="vice-card w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 max-h-[90vh] overflow-y-auto border-2" style="border-color: var(--border-strong);">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="font-gta text-2xl sm:text-3xl">MIS IDIOMAS &amp; PRIORIDADES</h3>
+          <p class="text-xs" style="color: var(--text-secondary);">
+            Agrega idiomas, cambia su prioridad (las listas se ordenan solas) y personaliza su banner visual.
+          </p>
+        </div>
+        <button type="button" onclick="closeLanguagesModal()" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <!-- Formulario para agregar un idioma nuevo -->
+      <div class="vice-elevated rounded-2xl p-4 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-cyan);">+ Agregar Nuevo Idioma</div>
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+          <input type="text" id="new-lang-flag" maxlength="4" placeholder="🇬🇧" value="🇫🇷" class="sm:col-span-2 vice-input rounded-xl px-3 py-2 text-center text-base" />
+          <input type="text" id="new-lang-name" placeholder="Nombre (ej. Francés, Japonés...)" class="sm:col-span-5 vice-input rounded-xl px-3 py-2 text-xs font-bold" />
+          <select id="new-lang-priority" class="sm:col-span-3 vice-input rounded-xl px-3 py-2 text-xs font-bold">
+            <option value="1">🔥 Alta (P1)</option>
+            <option value="2" selected>⚡ Media (P2)</option>
+            <option value="3">🌴 Baja (P3)</option>
+          </select>
+          <button type="button" onclick="addLanguage()" class="sm:col-span-2 btn-neon-primary rounded-xl py-2 px-3 text-xs">
+            Añadir
+          </button>
+        </div>
+        <input type="text" id="new-lang-role" placeholder="Rol / Enfoque (opcional, ej. Adquisición diaria con input comprensible)" class="vice-input w-full rounded-xl px-3 py-2 text-xs" />
+      </div>
+
+      <!-- Lista de idiomas configurados -->
+      <div id="languages-manager-list" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT DEL SISTEMA (PASO 1: ESTADO, CHECKLIST, CRONÓMETRO, TEMAS)   -->
+  <!-- ======================================================================= -->
+  <script>
+    const STORAGE_KEY = 'vice_langs_tracker_v1';
+
+    const PRIORITY_META = {
+      1: { label: 'Prioridad Alta', short: 'P1 · ALTA', badgeBg: 'rgba(255,46,147,0.18)', badgeColor: 'var(--accent-pink)' },
+      2: { label: 'Prioridad Media', short: 'P2 · MEDIA', badgeBg: 'rgba(251,191,36,0.20)', badgeColor: 'var(--accent-gold)' },
+      3: { label: 'Prioridad Baja', short: 'P3 · BAJA', badgeBg: 'rgba(34,211,238,0.18)', badgeColor: 'var(--accent-cyan)' }
+    };
+
+    const DAY_NAMES_ES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+
+    function getTodayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function parseISO(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDaysISO(iso, delta) {
+      const d = parseISO(iso);
+      d.setDate(d.getDate() + delta);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function buildInitialSeedState() {
+      const today = getTodayISO();
+      const isSun = parseISO(today).getDay() === 0;
+      return {
+        schemaVersion: 1,
+        theme: 'dark',
+        hasDemoData: true,
+        languages: [
+          {
+            id: 'lang_en',
+            name: 'Inglés',
+            flag: '🇬🇧',
+            priority: 1,
+            role: 'Prioridad 1 · Adquisición diaria (Anki + Lectura audio + Inmersión)',
+            bannerImage: ''
+          },
+          {
+            id: 'lang_it',
+            name: 'Italiano',
+            flag: '🇮🇹',
+            priority: 2,
+            role: 'Prioridad 2 · Pulido culto, Dizione/Shadowing y Freestyle',
+            bannerImage: ''
+          },
+          {
+            id: 'lang_es',
+            name: 'Español',
+            flag: '🇪🇸',
+            priority: 3,
+            role: 'Prioridad 3 · Mantenimiento colto y Freestyle creativo',
+            bannerImage: ''
+          }
+        ],
+        itemsByDate: {
+          [today]: [
+            { id: 'itm_1', langId: 'lang_en', title: 'Anki Vocabulario (15m)', slot: '10:45 - 11:00', status: 'pending', minutes: 0, isDemo: true },
+            { id: 'itm_2', langId: 'lang_en', title: 'Lectura en voz alta con audio + Inmersión', slot: '20:15 - 21:00', status: 'pending', minutes: 0, isDemo: true },
+            { id: 'itm_3', langId: 'lang_it', title: 'Anki Léxico + Lectura culta / Dizione', slot: '09:15 / 18:45', status: 'pending', minutes: 0, isDemo: true },
+            { id: 'itm_4', langId: 'lang_es', title: 'Freestyle / Contenido cultural colto', slot: '15:00 - 17:00', status: 'pending', minutes: 0, isDemo: true }
+          ]
+        },
+        lightDays: isSun ? { [today]: true } : {},
+        // Estructuras preparadas para Pasos 2, 3 y 4:
+        weeklyTemplate: {},
+        rescues: [],
+        quarterlyGoals: [],
+        reports: [],
+        personalReminders: [],
+        backups: []
+      };
+    }
+
+    let state = loadAppState();
+    let selectedDate = getTodayISO();
+    let activeTab = 'hoy';
+    let filterStatus = 'ALL';
+    let filterLang = 'ALL';
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const seed = buildInitialSeedState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+          return seed;
+        }
+        const parsed = JSON.parse(raw);
+        return Object.assign(buildInitialSeedState(), parsed);
+      } catch (e) {
+        return buildInitialSeedState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Error guardando en este navegador.', '⚠️');
+      }
+    }
+
+    function showToast(msg, icon = '🌴') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3200);
+    }
+
+    /* =========================================================================
+       TEMA CLARO (VICE CITY SUNSET) / OSCURO (LEONIDA NEON)
+       ========================================================================= */
+    function applyTheme(theme) {
+      state.theme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
+      if (theme === 'dark') {
+        icon.textContent = '☀️';
+        label.textContent = 'Sunset Claro';
+      } else {
+        icon.textContent = '🌙';
+        label.textContent = 'Leonida Neon';
+      }
+      saveState();
+    }
+
+    function toggleTheme() {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    }
+
+    /* =========================================================================
+       NAVEGACIÓN DE PESTAÑAS (PC & MÓVIL)
+       ========================================================================= */
+    function switchTab(tab) {
+      activeTab = tab;
+      ['hoy', 'rutina', 'reportes', 'respaldos'].forEach(t => {
+        const view = document.getElementById(`view-${t}`);
+        if (view) view.classList.toggle('hidden', t !== tab);
+
+        const dBtn = document.getElementById(`desk-tab-${t}`);
+        if (dBtn) {
+          if (t === tab) {
+            dBtn.style.background = 'linear-gradient(135deg, var(--accent-pink), var(--accent-orange))';
+            dBtn.style.color = '#FFFFFF';
+          } else {
+            dBtn.style.background = 'transparent';
+            dBtn.style.color = 'var(--text-secondary)';
+          }
+        }
+
+        const mBtn = document.getElementById(`mob-tab-${t}`);
+        if (mBtn) {
+          mBtn.style.color = t === tab ? 'var(--accent-pink)' : 'var(--text-muted)';
+        }
+      });
+    }
+
+    /* =========================================================================
+       FECHA Y DÍA LIGERO / DESCANSO PLANEADO
+       ========================================================================= */
+    function isDateLightDay(iso) {
+      if (state.lightDays && Object.prototype.hasOwnProperty.call(state.lightDays, iso)) {
+        return Boolean(state.lightDays[iso]);
+      }
+      // Domingos vienen preconfigurados como Día Ligero por defecto
+      return parseISO(iso).getDay() === 0;
+    }
+
+    function toggleLightDayForSelectedDate() {
+      const current = isDateLightDay(selectedDate);
+      if (!state.lightDays) state.lightDays = {};
+      state.lightDays[selectedDate] = !current;
+      saveState();
+      renderAll();
+      showToast(!current ? '🌴 Día Ligero / Descanso activado para esta fecha.' : '⚡ Día estándar activado.', !current ? '🌴' : '⚡');
+    }
+
+    function shiftSelectedDate(delta) {
+      selectedDate = addDaysISO(selectedDate, delta);
+      renderAll();
+    }
+
+    function onDatePickerChange(val) {
+      if (!val) return;
+      selectedDate = val;
+      renderAll();
+    }
+
+    function jumpToToday() {
+      selectedDate = getTodayISO();
+      renderAll();
+    }
+
+    /* =========================================================================
+       GESTIÓN DE IDIOMAS Y PRIORIDADES
+       ========================================================================= */
+    function getSortedLanguages() {
+      return [...state.languages].sort((a, b) => (a.priority || 2) - (b.priority || 2));
+    }
+
+    function openLanguagesModal() {
+      renderLanguagesManager();
+      document.getElementById('languages-modal').classList.remove('hidden');
+    }
+
+    function closeLanguagesModal() {
+      document.getElementById('languages-modal').classList.add('hidden');
+      renderAll();
+    }
+
+    function addLanguage() {
+      const name = document.getElementById('new-lang-name').value.trim();
+      const flag = document.getElementById('new-lang-flag').value.trim() || '🌐';
+      const priority = Number(document.getElementById('new-lang-priority').value) || 2;
+      const role = document.getElementById('new-lang-role').value.trim();
+
+      if (!name) {
+        showToast('Escribe el nombre del idioma.', '⚠️');
+        return;
+      }
+
+      state.languages.push({
+        id: 'lang_' + Date.now(),
+        name,
+        flag,
+        priority,
+        role,
+        bannerImage: ''
+      });
+
+      document.getElementById('new-lang-name').value = '';
+      document.getElementById('new-lang-role').value = '';
+      saveState();
+      renderLanguagesManager();
+      renderAll();
+      showToast(`${flag} ${name} añadido (${PRIORITY_META[priority].short}).`, '🌐');
+    }
+
+    function updateLanguageField(langId, field, value) {
+      const lang = state.languages.find(l => l.id === langId);
+      if (!lang) return;
+      lang[field] = field === 'priority' ? Number(value) : value;
+      saveState();
+      renderLanguagesManager();
+      renderAll();
+    }
+
+    function handleLanguageBannerUpload(langId, event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          // Redimensionar suavemente para no saturar localStorage
+          const canvas = document.createElement('canvas');
+          const maxW = 640;
+          const scale = Math.min(1, maxW / img.width);
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const dataUrl = canvas.toDataURL('image/webp', 0.78);
+          updateLanguageField(langId, 'bannerImage', dataUrl);
+          showToast('🖼️ Banner visual actualizado.', '🎨');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function deleteLanguage(langId) {
+      if (state.languages.length <= 1) {
+        showToast('Debes mantener al menos un idioma activo.', '⚠️');
+        return;
+      }
+      if (!confirm('¿Eliminar este idioma? Sus ítems de hoy dejarán de mostrarse bajo este grupo.')) return;
+      state.languages = state.languages.filter(l => l.id !== langId);
+      saveState();
+      renderLanguagesManager();
+      renderAll();
+      showToast('Idioma eliminado.', '🗑️');
+    }
+
+    function renderLanguagesManager() {
+      const container = document.getElementById('languages-manager-list');
+      const sorted = getSortedLanguages();
+      container.innerHTML = sorted.map(lang => {
+        const pMeta = PRIORITY_META[lang.priority] || PRIORITY_META[2];
+        return `
+          <div class="vice-elevated rounded-2xl p-4 space-y-3 border" style="border-color: var(--border-subtle);">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <input type="text" value="${esc(lang.flag)}" maxlength="4" onchange="updateLanguageField('${lang.id}', 'flag', this.value)" class="vice-input w-12 rounded-lg px-2 py-1 text-center text-base" />
+                <input type="text" value="${esc(lang.name)}" onchange="updateLanguageField('${lang.id}', 'name', this.value)" class="vice-input rounded-lg px-2.5 py-1 text-sm font-bold" />
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded" style="background:${pMeta.badgeBg}; color:${pMeta.badgeColor};">${pMeta.short}</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <select onchange="updateLanguageField('${lang.id}', 'priority', this.value)" class="vice-input rounded-lg px-2.5 py-1.5 text-xs font-bold">
+                  <option value="1" ${lang.priority === 1 ? 'selected' : ''}>🔥 Alta (P1)</option>
+                  <option value="2" ${lang.priority === 2 ? 'selected' : ''}>⚡ Media (P2)</option>
+                  <option value="3" ${lang.priority === 3 ? 'selected' : ''}>🌴 Baja (P3)</option>
+                </select>
+                <button type="button" onclick="deleteLanguage('${lang.id}')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold" style="color: var(--accent-pink);">
+                  🗑️
+                </button>
+              </div>
+            </div>
+
+            <input type="text" value="${esc(lang.role || '')}" placeholder="Rol o enfoque del idioma..." onchange="updateLanguageField('${lang.id}', 'role', this.value)" class="vice-input w-full rounded-xl px-3 py-1.5 text-xs" />
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px]">
+              <span style="color: var(--text-muted);">Banner GTA VI personalizado para este idioma:</span>
+              <div class="flex items-center gap-2">
+                ${lang.bannerImage ? `<button type="button" onclick="updateLanguageField('${lang.id}', 'bannerImage', '')" class="underline text-rose-400">Quitar imagen</button>` : ''}
+                <label class="px-2.5 py-1 rounded-lg vice-input font-bold cursor-pointer hover:opacity-80">
+                  🖼️ Subir imagen
+                  <input type="file" accept="image/*" onchange="handleLanguageBannerUpload('${lang.id}', event)" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       CHECKLIST DEL DÍA (HECHO / A MEDIAS / NO LLEGÓ A HACERSE)
+       ========================================================================= */
+    function getItemsForDate(iso) {
+      if (!state.itemsByDate) state.itemsByDate = {};
+      if (!Array.isArray(state.itemsByDate[iso])) state.itemsByDate[iso] = [];
+      return state.itemsByDate[iso];
+    }
+
+    function setStatusFilter(st) {
+      filterStatus = st;
+      renderChecklist();
+    }
+
+    function setLangFilter(langId) {
+      filterLang = langId;
+      renderChecklist();
+    }
+
+    function setItemStatus(itemId, newStatus) {
+      const items = getItemsForDate(selectedDate);
+      const item = items.find(i => i.id === itemId);
+      if (!item) return;
+      item.status = item.status === newStatus ? 'pending' : newStatus;
+      saveState();
+      renderAll();
+    }
+
+    function deleteChecklistItem(itemId) {
+      const items = getItemsForDate(selectedDate);
+      state.itemsByDate[selectedDate] = items.filter(i => i.id !== itemId);
+      saveState();
+      renderAll();
+      showToast('Ítem eliminado del día.', '🗑️');
+    }
+
+    function clearDemoData() {
+      Object.keys(state.itemsByDate || {}).forEach(iso => {
+        state.itemsByDate[iso] = (state.itemsByDate[iso] || []).filter(i => !i.isDemo);
+      });
+      state.hasDemoData = false;
+      saveState();
+      renderAll();
+      showToast('Ejemplos limpiados. Tu checklist está listo para ti.', '🧹');
+    }
+
+    /* Modal Agregar / Editar Ítem */
+    let itemEditorStatus = 'pending';
+
+    function openAddItemModal(preselectedLangId = null) {
+      document.getElementById('item-modal-title').textContent = 'NUEVO ÍTEM EN CHECKLIST';
+      document.getElementById('ie-item-id').value = '';
+      populateLanguageDropdown('ie-lang-select', preselectedLangId || getSortedLanguages()[0]?.id);
+      document.getElementById('ie-title-input').value = '';
+      document.getElementById('ie-slot-input').value = '';
+      document.getElementById('ie-mins-input').value = 0;
+      setItemEditorStatus('pending');
+      document.getElementById('item-editor-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('ie-title-input').focus(), 80);
+    }
+
+    function openEditItemModal(itemId) {
+      const item = getItemsForDate(selectedDate).find(i => i.id === itemId);
+      if (!item) return;
+      document.getElementById('item-modal-title').textContent = 'EDITAR ÍTEM';
+      document.getElementById('ie-item-id').value = item.id;
+      populateLanguageDropdown('ie-lang-select', item.langId);
+      document.getElementById('ie-title-input').value = item.title;
+      document.getElementById('ie-slot-input').value = item.slot || '';
+      document.getElementById('ie-mins-input').value = item.minutes || 0;
+      setItemEditorStatus(item.status || 'pending');
+      document.getElementById('item-editor-modal').classList.remove('hidden');
+    }
+
+    function closeItemEditorModal() {
+      document.getElementById('item-editor-modal').classList.add('hidden');
+    }
+
+    function setItemEditorStatus(st) {
+      itemEditorStatus = st;
+      ['pending', 'done', 'partial', 'missed'].forEach(k => {
+        const btn = document.getElementById(`ie-st-${k}`);
+        if (!btn) return;
+        btn.className = 'state-pill text-[11px]';
+        if (k === st) {
+          if (k === 'done') btn.classList.add('active-done');
+          else if (k === 'partial') btn.classList.add('active-partial');
+          else if (k === 'missed') btn.classList.add('active-missed');
+          else btn.style.borderColor = 'var(--accent-cyan)';
+        } else {
+          btn.style.borderColor = 'var(--border-subtle)';
+        }
+      });
+    }
+
+    function saveItemFromEditor() {
+      const id = document.getElementById('ie-item-id').value;
+      const langId = document.getElementById('ie-lang-select').value;
+      const title = document.getElementById('ie-title-input').value.trim();
+      const slot = document.getElementById('ie-slot-input').value.trim();
+      const minutes = Math.max(0, Number(document.getElementById('ie-mins-input').value) || 0);
+
+      if (!title) {
+        showToast('Escribe el nombre de la actividad.', '⚠️');
+        return;
+      }
+
+      const items = getItemsForDate(selectedDate);
+      if (id) {
+        const existing = items.find(i => i.id === id);
+        if (existing) {
+          existing.langId = langId;
+          existing.title = title;
+          existing.slot = slot;
+          existing.minutes = minutes;
+          existing.status = itemEditorStatus;
+          existing.isDemo = false;
+        }
+      } else {
+        items.push({
+          id: 'itm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+          langId,
+          title,
+          slot,
+          status: itemEditorStatus,
+          minutes,
+          isDemo: false
+        });
+      }
+
+      saveState();
+      closeItemEditorModal();
+      renderAll();
+      showToast(id ? 'Ítem actualizado.' : 'Ítem añadido al checklist.', '✅');
+    }
+
+    /* =========================================================================
+       CRONÓMETRO LIBRE (00:00 -> ∞) + VOLCADO CON 1 CLIC / DE HORA A HORA
+       ========================================================================= */
+    let swRunning = false;
+    let swAccumulatedMs = 0;
+    let swStartTs = null;
+    let swInterval = null;
+
+    function getStopwatchTotalSeconds() {
+      const live = (swRunning && swStartTs) ? Math.max(0, Date.now() - swStartTs) : 0;
+      return Math.floor((swAccumulatedMs + live) / 1000);
+    }
+
+    function formatStopwatch(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      if (hrs > 0) {
+        return `${String(hrs).padStart(2, '0')}:${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      }
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function updateStopwatchDisplay() {
+      const sec = getStopwatchTotalSeconds();
+      document.getElementById('sw-display').textContent = formatStopwatch(sec);
+    }
+
+    function toggleStopwatch() {
+      const icon = document.getElementById('sw-toggle-icon');
+      const text = document.getElementById('sw-toggle-text');
+      const status = document.getElementById('sw-status-label');
+      const dot = document.getElementById('sw-live-dot');
+
+      if (swRunning) {
+        swAccumulatedMs += Math.max(0, Date.now() - swStartTs);
+        swStartTs = null;
+        swRunning = false;
+        clearInterval(swInterval);
+        icon.textContent = '▶';
+        text.textContent = 'Reanudar';
+        status.textContent = 'CRONÓMETRO EN PAUSA';
+        dot.classList.remove('animate-ping');
+      } else {
+        swStartTs = Date.now();
+        swRunning = true;
+        icon.textContent = '⏸';
+        text.textContent = 'Pausar';
+        status.textContent = 'ENFOCANDO EN VIVO';
+        dot.classList.add('animate-ping');
+        swInterval = setInterval(updateStopwatchDisplay, 250);
+      }
+      updateStopwatchDisplay();
+    }
+
+    function resetStopwatch() {
+      swRunning = false;
+      swAccumulatedMs = 0;
+      swStartTs = null;
+      clearInterval(swInterval);
+      document.getElementById('sw-toggle-icon').textContent = '▶';
+      document.getElementById('sw-toggle-text').textContent = 'Iniciar';
+      document.getElementById('sw-status-label').textContent = 'CRONÓMETRO LIBRE · LISTO';
+      document.getElementById('sw-live-dot').classList.remove('animate-ping');
+      updateStopwatchDisplay();
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible' && swRunning) {
+        updateStopwatchDisplay();
+      }
+    });
+
+    /* Modal Volcar Tiempo (Cronómetro o De hora a hora) */
+    let timeModalMode = 'stopwatch';
+    let timeModalStatus = 'done';
+
+    function openDumpStopwatchModal() {
+      if (swRunning) toggleStopwatch();
+      const sec = getStopwatchTotalSeconds();
+      const mins = Math.max(1, Math.round(sec / 60));
+      document.getElementById('time-modal-title').textContent = 'VOLCAR CRONÓMETRO AL CHECKLIST';
+      document.getElementById('tl-minutes-input').value = sec > 0 ? mins : 15;
+      switchTimeModalMode('stopwatch');
+      setupTimeModalCommon();
+      document.getElementById('time-log-modal').classList.remove('hidden');
+    }
+
+    function openManualTimeModal(preselectedLangId = null, preselectedItemId = null) {
+      document.getElementById('time-modal-title').textContent = 'MARCAR DE HORA A HORA';
+      switchTimeModalMode('range');
+      recalcRangeMinutes();
+      setupTimeModalCommon(preselectedLangId, preselectedItemId);
+      document.getElementById('time-log-modal').classList.remove('hidden');
+    }
+
+    function setupTimeModalCommon(preLangId = null, preItemId = null) {
+      const sortedLangs = getSortedLanguages();
+      const targetLang = preLangId || sortedLangs[0]?.id;
+      populateLanguageDropdown('tl-lang-select', targetLang);
+      populateTimeModalItems(preItemId);
+      document.getElementById('tl-new-item-title').classList.add('hidden');
+      document.getElementById('tl-new-item-title').value = '';
+      setTimeModalStatus('done');
+    }
+
+    function closeTimeLogModal() {
+      document.getElementById('time-log-modal').classList.add('hidden');
+    }
+
+    function switchTimeModalMode(mode) {
+      timeModalMode = mode;
+      const swBtn = document.getElementById('tmode-stopwatch-btn');
+      const rgBtn = document.getElementById('tmode-range-btn');
+      const swPanel = document.getElementById('tpanel-stopwatch');
+      const rgPanel = document.getElementById('tpanel-range');
+
+      if (mode === 'stopwatch') {
+        swBtn.style.background = 'linear-gradient(135deg, var(--accent-pink), var(--accent-orange))';
+        swBtn.style.color = '#FFFFFF';
+        rgBtn.style.background = 'transparent';
+        rgBtn.style.color = 'var(--text-secondary)';
+        swPanel.classList.remove('hidden');
+        rgPanel.classList.add('hidden');
+      } else {
+        rgBtn.style.background = 'linear-gradient(135deg, var(--accent-pink), var(--accent-orange))';
+        rgBtn.style.color = '#FFFFFF';
+        swBtn.style.background = 'transparent';
+        swBtn.style.color = 'var(--text-secondary)';
+        rgPanel.classList.remove('hidden');
+        swPanel.classList.add('hidden');
+      }
+    }
+
+    function recalcRangeMinutes() {
+      const start = document.getElementById('tl-start-time').value;
+      const end = document.getElementById('tl-end-time').value;
+      if (!start || !end) return 15;
+      const [sh, sm] = start.split(':').map(Number);
+      const [eh, em] = end.split(':').map(Number);
+      let diff = (eh * 60 + em) - (sh * 60 + sm);
+      if (diff <= 0) diff += 24 * 60;
+      document.getElementById('tl-range-calculated').textContent = `${diff} min (${start} → ${end})`;
+      return diff;
+    }
+
+    function populateTimeModalItems(preItemId = null) {
+      const langId = document.getElementById('tl-lang-select').value;
+      const sel = document.getElementById('tl-item-select');
+      const items = getItemsForDate(selectedDate).filter(i => i.langId === langId);
+      if (items.length === 0) {
+        sel.innerHTML = `<option value="__NEW__">+ Crear ítem nuevo para este idioma</option>`;
+        document.getElementById('tl-new-item-title').classList.remove('hidden');
+      } else {
+        sel.innerHTML = items.map(i => `<option value="${i.id}" ${i.id === preItemId ? 'selected' : ''}>${esc(i.title)} (${i.minutes || 0}m)</option>`).join('')
+          + `<option value="__NEW__">+ Crear ítem nuevo...</option>`;
+      }
+    }
+
+    function toggleQuickNewItemInTimeModal() {
+      const input = document.getElementById('tl-new-item-title');
+      const sel = document.getElementById('tl-item-select');
+      input.classList.toggle('hidden');
+      if (!input.classList.contains('hidden')) {
+        sel.value = '__NEW__';
+        input.focus();
+      }
+    }
+
+    function setTimeModalStatus(st) {
+      timeModalStatus = st;
+      document.getElementById('tl-status-done').className = st === 'done' ? 'state-pill active-done py-2.5' : 'state-pill py-2.5';
+      document.getElementById('tl-status-partial').className = st === 'partial' ? 'state-pill active-partial py-2.5' : 'state-pill py-2.5';
+    }
+
+    function confirmTimeLogSubmit() {
+      const langId = document.getElementById('tl-lang-select').value;
+      const itemVal = document.getElementById('tl-item-select').value;
+      const newTitle = document.getElementById('tl-new-item-title').value.trim();
+
+      let minsToAdd = 0;
+      let slotText = '';
+      if (timeModalMode === 'stopwatch') {
+        minsToAdd = Math.max(1, Number(document.getElementById('tl-minutes-input').value) || 0);
+      } else {
+        minsToAdd = recalcRangeMinutes();
+        const s = document.getElementById('tl-start-time').value;
+        const e = document.getElementById('tl-end-time').value;
+        slotText = `${s} - ${e}`;
+      }
+
+      const items = getItemsForDate(selectedDate);
+      if (itemVal === '__NEW__' || !itemVal) {
+        const finalTitle = newTitle || 'Sesión de práctica libre';
+        items.push({
+          id: 'itm_' + Date.now(),
+          langId,
+          title: finalTitle,
+          slot: slotText,
+          status: timeModalStatus,
+          minutes: minsToAdd,
+          isDemo: false
+        });
+      } else {
+        const target = items.find(i => i.id === itemVal);
+        if (target) {
+          target.minutes = (Number(target.minutes) || 0) + minsToAdd;
+          target.status = timeModalStatus;
+          if (slotText) target.slot = slotText;
+          target.isDemo = false;
+        }
+      }
+
+      if (timeModalMode === 'stopwatch' && getStopwatchTotalSeconds() > 0) {
+        resetStopwatch();
+      }
+
+      saveState();
+      closeTimeLogModal();
+      renderAll();
+      showToast(`+${minsToAdd} min volcados y marcados como "${timeModalStatus === 'done' ? 'Hecho' : 'A medias'}".`, '⏱️');
+    }
+
+    /* =========================================================================
+       RENDERIZADO GENERAL DE LA INTERFAZ
+       ========================================================================= */
+    function populateLanguageDropdown(selectId, selectedVal = null) {
+      const sel = document.getElementById(selectId);
+      if (!sel) return;
+      const sorted = getSortedLanguages();
+      sel.innerHTML = sorted.map(l =>
+        `<option value="${l.id}" ${l.id === selectedVal ? 'selected' : ''}>${esc(l.flag)} ${esc(l.name)} (${PRIORITY_META[l.priority]?.short || 'P2'})</option>`
+      ).join('');
+    }
+
+    function calculateActiveStreak() {
+      let streak = 0;
+      let cursor = getTodayISO();
+      // Contar días consecutivos con al menos 1 ítem hecho o marcado como día ligero
+      for (let i = 0; i < 365; i++) {
+        const items = state.itemsByDate?.[cursor] || [];
+        const hasProgress = items.some(it => it.status === 'done' || it.status === 'partial');
+        const isLight = isDateLightDay(cursor);
+        if (hasProgress || (i > 0 && isLight)) {
+          streak++;
+          cursor = addDaysISO(cursor, -1);
+        } else if (i === 0) {
+          // Si hoy aún no termina el día, revisar desde ayer
+          cursor = addDaysISO(cursor, -1);
+        } else {
+          break;
+        }
+      }
+      return Math.max(1, streak);
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-groups-container');
+      const allItems = getItemsForDate(selectedDate);
+      const sortedLangs = getSortedLanguages();
+
+      // Actualizar estilo de botones de filtro
+      ['ALL', 'pending', 'done', 'partial', 'missed'].forEach(st => {
+        const btn = document.getElementById(`filter-st-${st}`);
+        if (!btn) return;
+        if (filterStatus === st) {
+          btn.style.background = 'linear-gradient(135deg, var(--accent-pink), var(--accent-orange))';
+          btn.style.color = '#FFFFFF';
+        } else {
+          btn.style.background = 'var(--bg-elevated)';
+          btn.style.color = 'var(--text-secondary)';
+        }
+      });
+
+      const langsToRender = filterLang === 'ALL'
+        ? sortedLangs
+        : sortedLangs.filter(l => l.id === filterLang);
+
+      container.innerHTML = langsToRender.map(lang => {
+        const pMeta = PRIORITY_META[lang.priority] || PRIORITY_META[2];
+        const langItems = allItems.filter(i => i.langId === lang.id);
+        const visibleItems = filterStatus === 'ALL'
+          ? langItems
+          : langItems.filter(i => (i.status || 'pending') === filterStatus);
+
+        const langMins = langItems.reduce((acc, i) => acc + (Number(i.minutes) || 0), 0);
+        const doneCount = langItems.filter(i => i.status === 'done').length;
+
+        const bannerStyle = lang.bannerImage
+          ? `background-image: linear-gradient(90deg, rgba(12,10,24,0.86) 0%, rgba(12,10,24,0.68) 100%), url('${lang.bannerImage}'); background-size: cover; background-position: center; color: #FFFFFF;`
+          : `background: var(--grad-card-banner);`;
+
+        const itemsHTML = visibleItems.length === 0
+          ? `<div class="text-xs py-4 text-center rounded-xl vice-elevated" style="color: var(--text-muted);">
+               No hay ítems en esta vista para ${esc(lang.name)}.
+             </div>`
+          : visibleItems.map(item => {
+              const st = item.status || 'pending';
+              return `
+                <div class="vice-elevated rounded-2xl p-3.5 space-y-2.5 border transition" style="border-color: ${st === 'done' ? 'var(--accent-cyan)' : (st === 'partial' ? 'var(--accent-gold)' : (st === 'missed' ? 'var(--accent-pink)' : 'var(--border-subtle)'))};">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="space-y-1 min-w-0">
+                      <div class="font-bold text-xs sm:text-sm leading-snug ${st === 'done' ? 'line-through opacity-75' : ''}">
+                        ${esc(item.title)}
+                      </div>
+                      <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono" style="color: var(--text-muted);">
+                        ${item.slot ? `<span>🕒 ${esc(item.slot)}</span>` : ''}
+                        <span class="font-bold" style="color: var(--accent-cyan);">⏱️ ${item.minutes || 0} min</span>
+                      </div>
+                    </div>
+
+                    <!-- Acciones rápidas: Horario, Editar, Borrar -->
+                    <div class="flex items-center gap-1 shrink-0">
+                      <button type="button" onclick="openManualTimeModal('${lang.id}', '${item.id}')" title="Registrar horario (de hora a hora)" class="w-8 h-8 rounded-lg vice-input flex items-center justify-center text-xs hover:opacity-80">
+                        🕒
+                      </button>
+                      <button type="button" onclick="openEditItemModal('${item.id}')" title="Editar ítem" class="w-8 h-8 rounded-lg vice-input flex items-center justify-center text-xs hover:opacity-80">
+                        ✏️
+                      </button>
+                      <button type="button" onclick="deleteChecklistItem('${item.id}')" title="Eliminar ítem" class="w-8 h-8 rounded-lg vice-input flex items-center justify-center text-xs hover:opacity-80" style="color: var(--accent-pink);">
+                        🗑️
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Botones grandes de 3 estados (Hecho / A medias / No llegó a hacerse) -->
+                  <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                    <button type="button" onclick="setItemStatus('${item.id}', 'done')" class="state-pill ${st === 'done' ? 'active-done' : ''}">
+                      ✓ Hecho
+                    </button>
+                    <button type="button" onclick="setItemStatus('${item.id}', 'partial')" class="state-pill ${st === 'partial' ? 'active-partial' : ''}">
+                      ◐ A medias
+                    </button>
+                    <button type="button" onclick="setItemStatus('${item.id}', 'missed')" class="state-pill ${st === 'missed' ? 'active-missed' : ''}">
+                      ✕ No llegó a hacerse
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+        return `
+          <div class="vice-card rounded-3xl overflow-hidden">
+            <!-- Encabezado del Idioma con Estética GTA VI -->
+            <div class="p-4 border-b flex flex-wrap items-center justify-between gap-2" style="${bannerStyle} border-color: var(--border-subtle);">
+              <div class="space-y-0.5 min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl">${esc(lang.flag)}</span>
+                  <h4 class="font-gta text-2xl tracking-wide leading-none">${esc(lang.name)}</h4>
+                  <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded" style="background:${pMeta.badgeBg}; color:${pMeta.badgeColor};">
+                    ${pMeta.short}
+                  </span>
+                </div>
+                ${lang.role ? `<p class="text-[11px] opacity-85 truncate">${esc(lang.role)}</p>` : ''}
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-black/25 backdrop-blur-xs">
+                  ${doneCount}/${langItems.length} · ${langMins}m
+                </span>
+                <button type="button" onclick="openAddItemModal('${lang.id}')" class="w-8 h-8 rounded-xl btn-neon-primary flex items-center justify-center text-sm" title="Añadir ítem a ${esc(lang.name)}">
+                  +
+                </button>
+              </div>
+            </div>
+
+            <!-- Ítems del Idioma -->
+            <div class="p-3.5 sm:p-4 space-y-2.5">
+              ${itemsHTML}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      const dateObj = parseISO(selectedDate);
+      const dayName = DAY_NAMES_ES[dateObj.getDay()];
+      const [y, m, d] = selectedDate.split('-');
+      const formattedDate = `${d}/${m}/${y}`;
+
+      document.getElementById('selected-date-input').value = selectedDate;
+      document.getElementById('checklist-date-badge').textContent = `${dayName} ${formattedDate}`;
+      document.getElementById('header-lang-count').textContent = state.languages.length;
+
+      // Hero Banner
+      const isToday = selectedDate === getTodayISO();
+      const isLight = isDateLightDay(selectedDate);
+      document.getElementById('hero-day-title').textContent = `${dayName.toUpperCase()} · ${isToday ? 'MISIÓN DE HOY' : formattedDate}`;
+
+      const items = getItemsForDate(selectedDate);
+      const doneItems = items.filter(i => i.status === 'done').length;
+      const totalMins = items.reduce((a, i) => a + (Number(i.minutes) || 0), 0);
+
+      document.getElementById('hero-done-count').textContent = doneItems;
+      document.getElementById('hero-total-count').textContent = items.length;
+      document.getElementById('hero-total-mins').textContent = `${totalMins}m`;
+      document.getElementById('hero-streak-num').textContent = `${calculateActiveStreak()}D`;
+
+      const sortedLangs = getSortedLanguages();
+      const topLang = sortedLangs[0];
+      document.getElementById('hero-priority-hint').textContent = topLang
+        ? `Prioridad #1: ${topLang.flag} ${topLang.name}`
+        : 'Agrega un idioma';
+
+      // Día Ligero UI
+      const lightBtn = document.getElementById('light-day-toggle-btn');
+      const lightBanner = document.getElementById('light-day-banner');
+      if (isLight) {
+        lightBtn.style.background = 'rgba(34,211,238,0.18)';
+        lightBtn.style.borderColor = 'var(--accent-cyan)';
+        lightBtn.style.color = 'var(--accent-cyan)';
+        document.getElementById('light-day-label').textContent = 'Día Ligero Activo (Pulsa para quitar)';
+        lightBanner.classList.remove('hidden');
+      } else {
+        lightBtn.style.background = 'var(--bg-elevated)';
+        lightBtn.style.borderColor = 'var(--border-subtle)';
+        lightBtn.style.color = 'var(--text-secondary)';
+        document.getElementById('light-day-label').textContent = 'Activar Día Ligero / Descanso';
+        lightBanner.classList.add('hidden');
+      }
+
+      // Filtro de idiomas en barra
+      const filterLangSel = document.getElementById('filter-lang-select');
+      const prevFilterLang = filterLangSel.value || 'ALL';
+      filterLangSel.innerHTML = `<option value="ALL">🌐 Todos los idiomas</option>` +
+        sortedLangs.map(l => `<option value="${l.id}">${esc(l.flag)} ${esc(l.name)}</option>`).join('');
+      filterLangSel.value = sortedLangs.some(l => l.id === prevFilterLang) ? prevFilterLang : 'ALL';
+
+      // Resumen de tiempo por idioma hoy
+      const summaryBox = document.getElementById('today-language-summary');
+      summaryBox.innerHTML = sortedLangs.map(lang => {
+        const lItems = items.filter(i => i.langId === lang.id);
+        const mins = lItems.reduce((a, i) => a + (Number(i.minutes) || 0), 0);
+        const pct = totalMins > 0 ? Math.round((mins / totalMins) * 100) : 0;
+        const pMeta = PRIORITY_META[lang.priority] || PRIORITY_META[2];
+        return `
+          <div class="vice-elevated rounded-xl p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold">${esc(lang.flag)} ${esc(lang.name)} <span class="text-[10px] font-mono opacity-75">(${pMeta.short})</span></span>
+              <span class="font-mono font-bold" style="color: var(--accent-cyan);">${mins} min</span>
+            </div>
+            <div class="w-full h-1.5 rounded-full overflow-hidden" style="background: var(--bg-input);">
+              <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: linear-gradient(90deg, var(--accent-pink), var(--accent-cyan));"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Barra limpiar demo
+      document.getElementById('clear-demo-bar').classList.toggle('hidden', !state.hasDemoData);
+
+      renderChecklist();
+    }
+
+    /* =========================================================================
+       EXPORTACIÓN / IMPORTACIÓN RÁPIDA DE RESPALDO JSON (BASE PARA PASO 4)
+       ========================================================================= */
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ViceLangs_Backup_${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo JSON descargado.', '📥');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.languages)) {
+            showToast('Este archivo JSON no pertenece a Vice Langs.', '⛔');
+            return;
+          }
+          state = Object.assign(buildInitialSeedState(), parsed);
+          saveState();
+          applyTheme(state.theme || 'dark');
+          renderAll();
+          showToast('Respaldo importado con éxito.', '✅');
+        } catch (err) {
+          showToast('Error al leer el archivo JSON.', '⚠️');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // Boot
+    applyTheme(state.theme || 'dark');
+    switchTab('hoy');
+    renderAll();
+  </script>
+</body>
+</html>
