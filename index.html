@@ -201,7 +201,6 @@
       color: #FFFFFF;
     }
 
-    /* Selección de días en lote */
     .day-batch-card.is-batch-selected {
       border-color: var(--accent-cyan) !important;
       box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.25);
@@ -246,8 +245,8 @@
             <h1 class="font-gta text-2xl sm:text-3xl leading-none tracking-wide" style="color: var(--text-primary);">
               VICE LANGS
             </h1>
-            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md" style="background: rgba(34,211,238,0.16); color: var(--accent-cyan); border: 1px solid var(--border-subtle);">
-              PASO 2 · RUTINA &amp; RESCATE
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md" style="background: rgba(251,191,36,0.18); color: var(--accent-gold); border: 1px solid var(--border-subtle);">
+              PASO 3 · REPORTES &amp; IA
             </span>
           </div>
           <p class="text-[11px] truncate" style="color: var(--text-muted);">
@@ -287,7 +286,6 @@
         </button>
         <button type="button" onclick="switchTab('reportes')" id="desk-tab-reportes" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
           <span>📊</span> Reportes, Mini-Objetivos &amp; IA
-          <span class="text-[10px] font-mono opacity-70">(Paso 3)</span>
         </button>
         <button type="button" onclick="switchTab('respaldos')" id="desk-tab-respaldos" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
           <span>☁️</span> Respaldos &amp; Nube
@@ -352,7 +350,6 @@
 
       <!-- BARRA DE CONTROL DE FECHA + DÍA LIGERO + AVISAR IMPREVISTO -->
       <div class="vice-card rounded-2xl p-3.5 sm:p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <!-- Navegación de Día -->
         <div class="flex items-center gap-2">
           <button type="button" onclick="shiftSelectedDate(-1)" class="w-10 h-10 rounded-xl vice-elevated flex items-center justify-center font-bold hover:opacity-80 transition" title="Día anterior">
             ‹
@@ -366,7 +363,6 @@
           </button>
         </div>
 
-        <!-- Interruptor Día Ligero + Botón Rescate Imprevisto -->
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" id="light-day-toggle-btn" onclick="toggleLightDayForSelectedDate()" class="px-3.5 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 transition">
             <span id="light-day-icon">🌴</span>
@@ -405,13 +401,12 @@
         </div>
       </div>
 
-      <!-- GRID PRINCIPAL: CHECKLIST POR IDIOMA (IZQ/ARRIBA) + CRONÓMETRO LIBRE (DER/ABAJO) -->
+      <!-- GRID PRINCIPAL: CHECKLIST POR IDIOMA + CRONÓMETRO LIBRE -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
 
-        <!-- COLUMNA CHECKLIST (7 COLS EN PC — PROTAGONISTA EN MÓVIL) -->
+        <!-- COLUMNA CHECKLIST (7 COLS) -->
         <div class="lg:col-span-7 space-y-4">
 
-          <!-- Barra de Filtros y Botón Agregar Ítem -->
           <div class="vice-card rounded-2xl p-3.5 sm:p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
@@ -435,7 +430,6 @@
               </div>
             </div>
 
-            <!-- Filtros rápidos por Estado e Idioma -->
             <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t" style="border-color: var(--border-subtle);">
               <button type="button" onclick="setStatusFilter('ALL')" id="filter-st-ALL" class="filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition">Todos</button>
               <button type="button" onclick="setStatusFilter('pending')" id="filter-st-pending" class="filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition">⏳ Pendientes</button>
@@ -449,10 +443,8 @@
             </div>
           </div>
 
-          <!-- Contenedor de Grupos por Idioma (Ordenados por Prioridad) -->
           <div id="checklist-groups-container" class="space-y-4"></div>
 
-          <!-- Botón para limpiar ejemplos iniciales si siguen activos -->
           <div id="clear-demo-bar" class="hidden vice-card rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
             <span class="text-xs" style="color: var(--text-secondary);">
               Estás viendo ítems de ejemplo cargados para probar. Puedes editarlos o empezar desde cero.
@@ -463,7 +455,7 @@
           </div>
         </div>
 
-        <!-- COLUMNA CRONÓMETRO LIBRE + ACCESO RÁPIDO A HORARIO (5 COLS EN PC) -->
+        <!-- COLUMNA CRONÓMETRO LIBRE + RECORDATORIOS ACTIVOS (5 COLS) -->
         <div class="lg:col-span-5 space-y-4 lg:sticky lg:top-32">
 
           <!-- CRONÓMETRO LIBRE (00:00 -> ∞) -->
@@ -514,6 +506,19 @@
             </div>
           </div>
 
+          <!-- RECORDATORIOS PERSONALES ACTIVOS (PARTE B DE LA SKILL) -->
+          <div id="hoy-personal-advice-card" class="hidden vice-card rounded-2xl p-4 space-y-2.5 border" style="border-color: var(--accent-gold);">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono font-bold uppercase tracking-wider" style="color: var(--accent-gold);">
+                💡 Recordatorios Activos (Skill Parte B)
+              </span>
+              <button type="button" onclick="switchTab('reportes')" class="text-[11px] font-bold underline" style="color: var(--accent-cyan);">
+                Evaluar →
+              </button>
+            </div>
+            <div id="hoy-personal-advice-list" class="space-y-1.5 text-xs"></div>
+          </div>
+
           <!-- TARJETA RESUMEN DE TIEMPO POR IDIOMA HOY -->
           <div class="vice-card rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
@@ -530,11 +535,10 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VISTA 2: PLANTILLA SEMANAL EN LOTE & MODO RESCATE (PASO 2 COMPLETO)    -->
+    <!-- VISTA 2: PLANTILLA SEMANAL EN LOTE & MODO RESCATE (PASO 2)             -->
     <!-- ===================================================================== -->
     <section id="view-rutina" class="hidden space-y-5">
 
-      <!-- CABECERA PLANTILLA SEMANAL + BOTÓN RESCATE -->
       <div class="vice-card rounded-3xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div class="space-y-1">
           <div class="flex items-center gap-2">
@@ -553,14 +557,14 @@
             <span>🚨</span>
             <span>Modo Rescate (Imprevisto)</span>
           </button>
-          <button type="button" onclick="applyTemplateToUpcomingWeek()" class="btn-neon-cyan px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5" title="Sincronizar días futuros sin progreso aún">
+          <button type="button" onclick="applyTemplateToUpcomingWeek()" class="btn-neon-cyan px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5">
             <span>⚡</span>
             <span>Aplicar a esta semana</span>
           </button>
         </div>
       </div>
 
-      <!-- PANEL DE EDICIÓN EN LOTE ("CAMBIAR VARIOS DÍAS A LA VEZ") -->
+      <!-- PANEL DE EDICIÓN EN LOTE -->
       <div class="vice-card rounded-3xl p-4 sm:p-5 space-y-4 border-2" style="border-color: var(--border-strong);">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2">
@@ -573,7 +577,6 @@
             </div>
           </div>
 
-          <!-- Atajos de selección rápida -->
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" onclick="selectBatchDaysPreset('weekdays')" class="px-2.5 py-1.5 rounded-lg vice-elevated text-[11px] font-bold hover:opacity-80">Lun–Vie</button>
             <button type="button" onclick="selectBatchDaysPreset('mon_sat')" class="px-2.5 py-1.5 rounded-lg vice-elevated text-[11px] font-bold hover:opacity-80">Lun–Sáb</button>
@@ -582,10 +585,8 @@
           </div>
         </div>
 
-        <!-- Píldoras seleccionables de los 7 días -->
         <div id="batch-days-pills" class="grid grid-cols-4 sm:grid-cols-7 gap-2"></div>
 
-        <!-- Controles de acción en lote (activos cuando hay días marcados) -->
         <div id="batch-actions-panel" class="vice-elevated rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span id="batch-selected-summary" class="text-xs font-mono font-bold" style="color: var(--accent-cyan);">
@@ -602,13 +603,12 @@
             </div>
           </div>
 
-          <!-- Formulario rápido para añadir o actualizar un bloque en todos los días seleccionados -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 pt-2 border-t" style="border-color: var(--border-subtle);">
             <select id="batch-lang-select" class="sm:col-span-3 vice-input rounded-xl px-3 py-2 text-xs font-bold"></select>
             <input type="text" id="batch-title-input" placeholder="Actividad (ej. Anki Vocabulario, Shadowing...)" class="sm:col-span-4 vice-input rounded-xl px-3 py-2 text-xs font-semibold" />
             <input type="time" id="batch-start-input" value="10:45" class="sm:col-span-2 vice-input rounded-xl px-2.5 py-2 font-mono text-xs font-bold" />
             <input type="time" id="batch-end-input" value="11:00" class="sm:col-span-2 vice-input rounded-xl px-2.5 py-2 font-mono text-xs font-bold" />
-            <button type="button" onclick="batchAddOrUpdateBlock()" class="sm:col-span-1 btn-neon-primary rounded-xl py-2 px-2 text-xs" title="Aplicar bloque a todos los días seleccionados">
+            <button type="button" onclick="batchAddOrUpdateBlock()" class="sm:col-span-1 btn-neon-primary rounded-xl py-2 px-2 text-xs">
               + Aplicar
             </button>
           </div>
@@ -618,18 +618,14 @@
         </div>
       </div>
 
-      <!-- TARJETAS DE LOS 7 DÍAS DE LA PLANTILLA SEMANAL -->
       <div id="weekly-template-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
 
-      <!-- HISTORIAL DE RESCATES APLICADOS -->
       <div class="vice-card rounded-3xl p-5 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="font-gta text-2xl">HISTORIAL DE RESCATES &amp; IMPREVISTOS</h3>
-            <p class="text-xs" style="color: var(--text-muted);">
-              Registro automático de imprevistos que chocaron con tu rutina y cómo los resolviste (se incluirá en tu reporte semanal).
-            </p>
-          </div>
+        <div>
+          <h3 class="font-gta text-2xl">HISTORIAL DE RESCATES &amp; IMPREVISTOS</h3>
+          <p class="text-xs" style="color: var(--text-muted);">
+            Registro automático de imprevistos que chocaron con tu rutina y cómo los resolviste (se incluirá en tu reporte semanal).
+          </p>
         </div>
         <div id="rescues-history-list" class="space-y-2"></div>
       </div>
@@ -637,19 +633,146 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VISTA 3: REPORTES, MINI-OBJETIVOS & IA (LISTA PARA PASO 3)            -->
+    <!-- VISTA 3: REPORTES, MAPA TRIMESTRAL DE MINI-OBJETIVOS & SKILL DUAL     -->
     <!-- ===================================================================== -->
-    <section id="view-reportes" class="hidden space-y-4">
-      <div class="vice-card rounded-3xl p-6 text-center space-y-3">
-        <span class="text-4xl">📊</span>
-        <h2 class="font-gta text-3xl">HISTORIAL DE ANÁLISIS, MINI-OBJETIVOS &amp; SKILL DUAL</h2>
-        <p class="text-xs sm:text-sm max-w-xl mx-auto" style="color: var(--text-secondary);">
-          Este módulo se construirá en el <strong>Paso 3</strong>: generador de reportes por período (Semanal, Mensual, Bimestral, Trimestral), importador de sugerencias Parte A (automáticas) y Parte B (recordatorios evaluables), comparativa Antes/Después y mapa de mini-objetivos.
-        </p>
-        <button type="button" onclick="switchTab('hoy')" class="btn-neon-primary px-5 py-2.5 rounded-xl text-xs">
-          ← Volver al Checklist de Hoy
-        </button>
+    <section id="view-reportes" class="hidden space-y-5">
+
+      <!-- 1. MAPA TRIMESTRAL DE MINI-OBJETIVOS POR IDIOMA -->
+      <div class="vice-card rounded-3xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(255,46,147,0.16); color: var(--accent-pink);">
+              RUTA TRIMESTRAL · CONSTANCIA FLEXIBLE
+            </span>
+            <h2 class="font-gta text-3xl mt-1">MAPA DE OBJETIVOS &amp; MINI-OBJETIVOS</h2>
+            <p class="text-xs" style="color: var(--text-secondary);">
+              Estructura visual de tu camino trimestral por idioma (cargada desde tu skill o editada aquí). Marca avances de cada mini-objetivo sin caer en rigidez.
+            </p>
+          </div>
+          <button type="button" onclick="openGoalEditorModal()" class="btn-neon-primary px-4 py-2.5 rounded-xl text-xs flex items-center gap-1.5">
+            <span>+</span>
+            <span>Nuevo Objetivo Trimestral</span>
+          </button>
+        </div>
+
+        <div id="quarterly-goals-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
+
+      <!-- 2. COMPARATIVA ANTES / DESPUÉS ENTRE REPORTES -->
+      <div class="vice-card rounded-3xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-gta text-2xl">COMPARATIVA ANTES / DESPUÉS &amp; CORRECCIÓN DE ERRORES</h3>
+            <p class="text-xs" style="color: var(--text-muted);">
+              Compara tu período actual contra el último análisis guardado para verificar si los ajustes funcionaron.
+            </p>
+          </div>
+          <span id="before-after-badge" class="text-[11px] font-mono font-bold px-2.5 py-1 rounded vice-elevated" style="color: var(--accent-cyan);">
+            Actual vs. Anterior
+          </span>
+        </div>
+
+        <div id="before-after-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+      </div>
+
+      <!-- 3. GENERADOR DE REPORTE POR PERÍODO + IMPORTADOR DUAL (PARTE A / PARTE B) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- IZQUIERDA: EXPORTAR REPORTE A GEMINI (6 COLS) -->
+        <div class="lg:col-span-6 vice-card rounded-3xl p-5 space-y-4">
+          <div class="space-y-1">
+            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(34,211,238,0.16); color: var(--accent-cyan);">
+              1 · EXPORTAR A SKILL @vice-langs-coach
+            </span>
+            <h3 class="font-gta text-2xl">GENERADOR DE REPORTE POR PERÍODO</h3>
+            <p class="text-xs" style="color: var(--text-secondary);">
+              Elige el rango de fechas, copia el reporte con 1 clic y pégalo en el chat con tu skill <strong>vice-langs-coach</strong>.
+            </p>
+          </div>
+
+          <!-- Selector de Período -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" onclick="setReportRange('week')" id="rep-rng-week" class="rep-rng-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Semanal (7d)</button>
+            <button type="button" onclick="setReportRange('month')" id="rep-rng-month" class="rep-rng-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Mensual (30d)</button>
+            <button type="button" onclick="setReportRange('bimonth')" id="rep-rng-bimonth" class="rep-rng-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Bimestral (60d)</button>
+            <button type="button" onclick="setReportRange('quarter')" id="rep-rng-quarter" class="rep-rng-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Trimestral (90d)</button>
+            <button type="button" onclick="setReportRange('custom')" id="rep-rng-custom" class="rep-rng-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Personalizado</button>
+          </div>
+
+          <div id="rep-custom-dates-row" class="hidden grid grid-cols-2 gap-2 p-3 rounded-xl vice-elevated">
+            <div>
+              <label class="block text-[10px] font-bold mb-1" style="color: var(--text-muted);">Desde</label>
+              <input type="date" id="rep-start-input" onchange="refreshReportPrompt()" class="vice-input w-full rounded-lg px-2.5 py-1.5 font-mono text-xs" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold mb-1" style="color: var(--text-muted);">Hasta</label>
+              <input type="date" id="rep-end-input" onchange="refreshReportPrompt()" class="vice-input w-full rounded-lg px-2.5 py-1.5 font-mono text-xs" />
+            </div>
+          </div>
+
+          <textarea id="report-prompt-textarea" rows="10" readonly class="vice-input w-full rounded-2xl p-3.5 font-mono text-[11px] leading-relaxed"></textarea>
+
+          <button type="button" onclick="copyReportPrompt()" class="btn-neon-cyan w-full py-3 rounded-2xl text-xs flex items-center justify-center gap-2">
+            <span>📋</span>
+            <span>Copiar Reporte para Gemini</span>
+          </button>
+        </div>
+
+        <!-- DERECHA: IMPORTAR ANÁLISIS DUAL (PARTE A AUTOMÁTICA + PARTE B RECORDATORIOS) (6 COLS) -->
+        <div class="lg:col-span-6 vice-card rounded-3xl p-5 space-y-4 border-2" style="border-color: var(--border-strong);">
+          <div class="flex items-start justify-between gap-2">
+            <div class="space-y-1">
+              <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(255,46,147,0.18); color: var(--accent-pink);">
+                2 · IMPORTAR DIAGNÓSTICO DE GEMINI
+              </span>
+              <h3 class="font-gta text-2xl">APLICAR PARTE A &amp; GUARDAR PARTE B</h3>
+              <p class="text-xs" style="color: var(--text-secondary);">
+                Pega aquí la respuesta de Gemini (con el bloque JSON). La web aplicará automáticamente la <strong>Parte A</strong> y guardará la <strong>Parte B</strong> como recordatorios evaluables.
+              </p>
+            </div>
+
+            <button type="button" id="undo-part-a-btn" onclick="undoLastPartAActions()" class="hidden px-3 py-1.5 rounded-xl vice-elevated text-xs font-bold shrink-0 border" style="border-color: var(--accent-gold); color: var(--accent-gold);">
+              ↩ Deshacer Parte A
+            </button>
+          </div>
+
+          <textarea id="gemini-import-textarea" rows="8" placeholder='Pega aquí la respuesta completa o el bloque ```json { "packageVersion": 1, ... } ``` generado por Gemini...' class="vice-input w-full rounded-2xl p-3.5 font-mono text-xs"></textarea>
+
+          <button type="button" onclick="importGeminiDualAnalysis()" class="btn-neon-primary w-full py-3 rounded-2xl text-xs flex items-center justify-center gap-2">
+            <span>⚡</span>
+            <span>Subir Análisis y Aplicar Estructura</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. SUGERENCIAS PERSONALES (PARTE B) CON EVALUACIÓN (FUNCIONÓ / A MEDIAS / NO FUNCIONÓ) -->
+      <div class="vice-card rounded-3xl p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-gta text-2xl">SUGERENCIAS PERSONALES (PARTE B) · EVALUACIÓN</h3>
+            <p class="text-xs" style="color: var(--text-muted);">
+              Marca qué sugerencias te funcionaron y cuáles no. El próximo reporte le avisará a Gemini para que no repita lo que no te sirve.
+            </p>
+          </div>
+          <button type="button" onclick="addManualPersonalAdvice()" class="px-3 py-1.5 rounded-xl vice-elevated text-xs font-bold hover:opacity-80">
+            + Añadir recordatorio propio
+          </button>
+        </div>
+
+        <div id="personal-advice-container" class="space-y-2.5"></div>
+      </div>
+
+      <!-- 5. BITÁCORA CRONOLÓGICA DE REPORTES GUARDADOS -->
+      <div class="vice-card rounded-3xl p-5 space-y-4">
+        <div>
+          <h3 class="font-gta text-2xl">BITÁCORA CRONOLÓGICA DE ANÁLISIS</h3>
+          <p class="text-xs" style="color: var(--text-muted);">
+            Historial guardado de tus diagnósticos semanales, mensuales y trimestrales con sus métricas y errores corregidos.
+          </p>
+        </div>
+        <div id="reports-history-container" class="space-y-3"></div>
+      </div>
+
     </section>
 
     <!-- ===================================================================== -->
@@ -931,7 +1054,6 @@
         Indica la fecha, el horario en el que estás ocupado y qué surgió. El sistema detectará qué bloques de tu rutina chocan y te dará <strong>3 salidas por orden de prioridad</strong>.
       </p>
 
-      <!-- Formulario del imprevisto -->
       <div class="vice-elevated rounded-2xl p-4 space-y-3">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div>
@@ -957,7 +1079,6 @@
         </div>
       </div>
 
-      <!-- Diagnóstico de Choque Detectado -->
       <div id="rsc-clash-box" class="rounded-2xl p-3.5 border space-y-2" style="background: rgba(251,191,36,0.10); border-color: var(--accent-gold);">
         <div class="text-xs font-bold" style="color: var(--accent-gold);" id="rsc-clash-headline">
           Analizando bloques del día...
@@ -965,13 +1086,11 @@
         <div id="rsc-clash-items-list" class="space-y-1 text-xs"></div>
       </div>
 
-      <!-- Las 3 Opciones de Rescate en Orden de Prioridad -->
       <div class="space-y-2.5">
         <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--text-muted);">
           Elige una salida para aplicar al instante:
         </div>
 
-        <!-- Opción 1: Núcleo Mínimo 10-15 min -->
         <button type="button" onclick="applyRescueStrategy('minimum')" class="w-full text-left p-4 rounded-2xl vice-elevated border-2 hover:opacity-95 transition space-y-1" style="border-color: var(--accent-cyan);">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold uppercase tracking-wide" style="color: var(--accent-cyan);">
@@ -986,7 +1105,6 @@
           </p>
         </button>
 
-        <!-- Opción 2: Reubicar a hueco libre de la semana -->
         <button type="button" onclick="applyRescueStrategy('relocate')" class="w-full text-left p-4 rounded-2xl vice-elevated border hover:opacity-95 transition space-y-1" style="border-color: var(--accent-gold);">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold uppercase tracking-wide" style="color: var(--accent-gold);">
@@ -1001,7 +1119,6 @@
           </p>
         </button>
 
-        <!-- Opción 3: Dejarlo pasar sin culpa -->
         <button type="button" onclick="applyRescueStrategy('waive')" class="w-full text-left p-4 rounded-2xl vice-elevated border hover:opacity-95 transition space-y-1" style="border-color: var(--accent-pink);">
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold uppercase tracking-wide" style="color: var(--accent-pink);">
@@ -1020,7 +1137,38 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- JAVASCRIPT DEL SISTEMA (PASO 1 + PASO 2: PLANTILLA EN LOTE & RESCATE)   -->
+  <!-- MODAL 6: EDITOR DE OBJETIVO TRIMESTRAL Y MINI-OBJETIVOS (PASO 3)        -->
+  <!-- ======================================================================= -->
+  <div id="goal-editor-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="vice-card w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 border-2" style="border-color: var(--border-strong);">
+      <div class="flex items-center justify-between">
+        <h3 class="font-gta text-2xl">OBJETIVO TRIMESTRAL &amp; MINI-OBJETIVOS</h3>
+        <button type="button" onclick="closeGoalEditorModal()" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Idioma</label>
+        <select id="ge-lang-select" class="vice-input w-full rounded-xl px-3 py-2.5 text-xs font-bold"></select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Meta Trimestral (90 días)</label>
+        <input type="text" id="ge-title-input" placeholder="Ej. Sostener adquisición diaria en Inglés y entender series sin subtitulos" class="vice-input w-full rounded-xl px-3 py-2.5 text-xs font-semibold" />
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Mini-Objetivos (uno por línea)</label>
+        <textarea id="ge-minis-input" rows="4" placeholder="21 días tocando el idioma (mínimo 15m en días pesados)&#10;15 horas acumuladas de lectura en voz alta con audio&#10;Completar 30 sesiones de inmersión activa sin traducir" class="vice-input w-full rounded-xl p-3 text-xs"></textarea>
+      </div>
+
+      <button type="button" onclick="saveQuarterlyGoalFromModal()" class="btn-neon-primary w-full py-3 rounded-2xl text-sm">
+        Guardar Ruta Trimestral
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT DEL SISTEMA (PASO 1 + PASO 2 + PASO 3 COMPLETO)              -->
   <!-- ======================================================================= -->
   <script>
     const STORAGE_KEY = 'vice_langs_tracker_v1';
@@ -1032,7 +1180,7 @@
     };
 
     const DAY_NAMES_ES = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
-    const WEEK_ORDER_DOW = [1, 2, 3, 4, 5, 6, 0]; // Lunes a Domingo
+    const WEEK_ORDER_DOW = [1, 2, 3, 4, 5, 6, 0];
 
     function getTodayISO() {
       const d = new Date();
@@ -1048,6 +1196,12 @@
       const d = parseISO(iso);
       d.setDate(d.getDate() + delta);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatShortDate(iso) {
+      if (!iso || !iso.includes('-')) return iso;
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
     }
 
     function timeToMins(hhmm) {
@@ -1078,7 +1232,6 @@
       const tpl = {};
       WEEK_ORDER_DOW.forEach(dow => {
         if (dow === 0) {
-          // Domingo ligero por defecto
           tpl[dow] = {
             isLight: true,
             blocks: [
@@ -1116,7 +1269,7 @@
       }));
 
       return {
-        schemaVersion: 2,
+        schemaVersion: 3,
         theme: 'dark',
         hasDemoData: true,
         languages: [
@@ -1152,10 +1305,30 @@
         weeklyTemplate: defaultTpl,
         rescuesByDate: {},
         rescuesHistory: [],
-        // Estructuras preparadas para Pasos 3 y 4:
-        quarterlyGoals: [],
-        reports: [],
-        personalReminders: [],
+        quarterlyGoals: [
+          {
+            id: 'goal_en_q1',
+            langId: 'lang_en',
+            title: 'Consolidar adquisición diaria en Inglés (Anki + Lectura audio + Inmersión)',
+            miniObjectives: [
+              { id: 'mo_1', title: '21 días tocando el idioma (mínimo 15m en días pesados)', current: 1, target: 21, done: false },
+              { id: 'mo_2', title: '20 sesiones de lectura en voz alta con audio sincronizado', current: 0, target: 20, done: false },
+              { id: 'mo_3', title: '25 horas acumuladas de inmersión con subtítulos en inglés', current: 0, target: 25, done: false }
+            ]
+          },
+          {
+            id: 'goal_it_q1',
+            langId: 'lang_it',
+            title: 'Pulido de vocabulario culto y dicción limpia en Italiano para Freestyle',
+            miniObjectives: [
+              { id: 'mo_4', title: '12 sesiones de Shadowing / Dizione antes de batallas', current: 0, target: 12, done: false },
+              { id: 'mo_5', title: 'Incorporar 30 palabras cultas nuevas en sesiones de Freestyle', current: 0, target: 30, done: false }
+            ]
+          }
+        ],
+        reportsHistory: [],
+        personalAdvice: [],
+        lastPartASnapshot: null,
         backups: []
       };
     }
@@ -1166,6 +1339,7 @@
     let filterStatus = 'ALL';
     let filterLang = 'ALL';
     let selectedBatchDows = new Set();
+    let reportRange = 'week';
 
     function loadAppState() {
       try {
@@ -1182,6 +1356,9 @@
         }
         if (!merged.rescuesByDate) merged.rescuesByDate = {};
         if (!Array.isArray(merged.rescuesHistory)) merged.rescuesHistory = [];
+        if (!Array.isArray(merged.quarterlyGoals)) merged.quarterlyGoals = [];
+        if (!Array.isArray(merged.reportsHistory)) merged.reportsHistory = [];
+        if (!Array.isArray(merged.personalAdvice)) merged.personalAdvice = [];
         return merged;
       } catch (e) {
         return buildInitialSeedState();
@@ -1204,7 +1381,7 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         toast.classList.add('translate-y-24', 'opacity-0');
-      }, 3400);
+      }, 3600);
     }
 
     /* =========================================================================
@@ -1255,9 +1432,8 @@
         }
       });
 
-      if (tab === 'rutina') {
-        renderWeeklyTemplateView();
-      }
+      if (tab === 'rutina') renderWeeklyTemplateView();
+      if (tab === 'reportes') renderReportsTab();
     }
 
     /* =========================================================================
@@ -1285,7 +1461,6 @@
 
     function ensureDateInitializedFromTemplate(iso) {
       if (!state.itemsByDate) state.itemsByDate = {};
-      // Si el día nunca ha sido inicializado (undefined), precargamos su plantilla semanal
       if (state.itemsByDate[iso] === undefined) {
         const dow = parseISO(iso).getDay();
         const tplDay = state.weeklyTemplate?.[dow];
@@ -1313,7 +1488,6 @@
       if (!tplDay) return;
 
       const existing = getItemsForDate(selectedDate);
-      // Conservar los ítems que ya tengan progreso (done/partial/minutes > 0) o creados manualmente
       const preserved = existing.filter(it => !it.fromTemplate || it.status !== 'pending' || (it.minutes || 0) > 0);
       const preservedKeys = new Set(preserved.map(it => `${it.langId}::${it.title.toLowerCase()}`));
 
@@ -1360,6 +1534,16 @@
        ========================================================================= */
     function getSortedLanguages() {
       return [...state.languages].sort((a, b) => (a.priority || 2) - (b.priority || 2));
+    }
+
+    function findLanguageByNameOrId(nameOrId) {
+      if (!nameOrId) return null;
+      const needle = String(nameOrId).trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      return state.languages.find(l => {
+        if (l.id.toLowerCase() === needle) return true;
+        const normName = l.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        return normName === needle || normName.includes(needle) || needle.includes(normName);
+      }) || null;
     }
 
     function openLanguagesModal() {
@@ -1675,7 +1859,6 @@
     function renderWeeklyTemplateView() {
       populateLanguageDropdown('batch-lang-select');
 
-      // Renderizar píldoras seleccionables para cambios en lote
       const pillsBox = document.getElementById('batch-days-pills');
       pillsBox.innerHTML = WEEK_ORDER_DOW.map(dow => {
         const isSel = selectedBatchDows.has(dow);
@@ -1692,7 +1875,6 @@
         ? 'Ningún día seleccionado (toca los días arriba para editar en lote)'
         : `${selectedBatchDows.size} día(s) seleccionado(s): ${[...selectedBatchDows].map(d => DAY_NAMES_ES[d]).join(', ')}`;
 
-      // Renderizar tarjetas de los 7 días
       const grid = document.getElementById('weekly-template-grid');
       const langMap = Object.fromEntries(state.languages.map(l => [l.id, l]));
 
@@ -1758,7 +1940,6 @@
         `;
       }).join('');
 
-      // Renderizar historial de rescates
       const rscList = document.getElementById('rescues-history-list');
       if (!state.rescuesHistory || state.rescuesHistory.length === 0) {
         rscList.innerHTML = `<div class="text-xs py-3 px-4 rounded-xl vice-elevated" style="color: var(--text-muted);">Aún no has registrado imprevistos. Cuando uses el botón <strong>🚨 Imprevisto</strong>, quedará registrado aquí.</div>`;
@@ -1813,7 +1994,6 @@
         ensureDateInitializedFromTemplate(candidate);
         const cItems = getItemsForDate(candidate);
         const load = cItems.filter(it => it.status === 'pending').length;
-        // Preferir días no marcados como ligeros si tienen baja carga, o el de menor carga general
         const score = load + (isDateLightDay(candidate) ? 1.5 : 0);
         if (score < lowestLoad) {
           lowestLoad = score;
@@ -1836,7 +2016,7 @@
 
       const clashing = pendingItems.filter(it => {
         if (allDay) return true;
-        if (!it.slot || !it.slot.includes('-')) return true; // Sin hora fija: susceptible al imprevisto
+        if (!it.slot || !it.slot.includes('-')) return true;
         const [sStr, eStr] = it.slot.split('-').map(x => x.trim());
         const iStart = timeToMins(sStr);
         const iEnd = timeToMins(eStr);
@@ -1889,7 +2069,6 @@
       const { targetDate, allDay, startTime, endTime, clashing, relocateTarget } = currentRescueAnalysis;
       const reason = document.getElementById('rsc-reason-input').value.trim() || 'Imprevisto de último momento';
 
-      // Guardar backup del estado del día antes del rescate para permitir deshacer
       const backupItems = JSON.parse(JSON.stringify(getItemsForDate(targetDate)));
       const backupLight = isDateLightDay(targetDate);
 
@@ -1901,7 +2080,6 @@
         strategyLabel = '1º Núcleo Mínimo (15m)';
         const sortedLangs = getSortedLanguages();
         const topLang = sortedLangs[0];
-        // Eliminar los bloques pendientes chocados y dejar 1 micro-bloque mínimo de 15m
         state.itemsByDate[targetDate] = items.filter(it => !targetIds.has(it.id));
         state.itemsByDate[targetDate].unshift({
           id: `itm_min_${Date.now()}`,
@@ -1930,7 +2108,6 @@
         state.lightDays[targetDate] = true;
       } else {
         strategyLabel = '3º Pausado sin culpa (Día Ligero)';
-        // Marcar los bloques chocados como no realizados por imprevisto protegido o limpiar pendientes
         state.itemsByDate[targetDate] = items.filter(it => !targetIds.has(it.id));
         state.lightDays[targetDate] = true;
       }
@@ -1974,6 +2151,602 @@
       saveState();
       renderAll();
       showToast('Rescate deshecho. Rutina original del día restaurada.', '↩');
+    }
+
+    /* =========================================================================
+       PASO 3: OBJETIVOS TRIMESTRALES, REPORTES POR PERÍODO Y SKILL DUAL A/B
+       ========================================================================= */
+    function openGoalEditorModal() {
+      populateLanguageDropdown('ge-lang-select', getSortedLanguages()[0]?.id);
+      document.getElementById('ge-title-input').value = '';
+      document.getElementById('ge-minis-input').value = '';
+      document.getElementById('goal-editor-modal').classList.remove('hidden');
+    }
+
+    function closeGoalEditorModal() {
+      document.getElementById('goal-editor-modal').classList.add('hidden');
+    }
+
+    function saveQuarterlyGoalFromModal() {
+      const langId = document.getElementById('ge-lang-select').value;
+      const title = document.getElementById('ge-title-input').value.trim();
+      const minisRaw = document.getElementById('ge-minis-input').value
+        .split('\n')
+        .map(l => l.trim())
+        .filter(Boolean);
+
+      if (!title) {
+        showToast('Escribe la meta trimestral.', '⚠️');
+        return;
+      }
+
+      const miniObjectives = (minisRaw.length > 0 ? minisRaw : ['21 días tocando el idioma con constancia flexible']).map((m, i) => ({
+        id: `mo_${Date.now()}_${i}`,
+        title: m,
+        current: 0,
+        target: 21,
+        done: false
+      }));
+
+      upsertQuarterlyGoal(langId, title, miniObjectives);
+      saveState();
+      closeGoalEditorModal();
+      renderReportsTab();
+      showToast('🎯 Objetivo trimestral guardado.', '🎯');
+    }
+
+    function upsertQuarterlyGoal(langId, goalTitle, miniObjectives) {
+      if (!Array.isArray(state.quarterlyGoals)) state.quarterlyGoals = [];
+      const existingIdx = state.quarterlyGoals.findIndex(g => g.langId === langId);
+      const goalObj = {
+        id: existingIdx >= 0 ? state.quarterlyGoals[existingIdx].id : `goal_${Date.now()}`,
+        langId,
+        title: goalTitle,
+        miniObjectives
+      };
+      if (existingIdx >= 0) state.quarterlyGoals[existingIdx] = goalObj;
+      else state.quarterlyGoals.push(goalObj);
+    }
+
+    function incrementMiniObjective(goalId, miniId, delta) {
+      const goal = state.quarterlyGoals.find(g => g.id === goalId);
+      if (!goal) return;
+      const mini = goal.miniObjectives.find(m => m.id === miniId);
+      if (!mini) return;
+      const target = Math.max(1, Number(mini.target) || 1);
+      mini.current = Math.min(target, Math.max(0, (Number(mini.current) || 0) + delta));
+      mini.done = mini.current >= target;
+      saveState();
+      renderReportsTab();
+    }
+
+    function toggleMiniObjectiveDone(goalId, miniId) {
+      const goal = state.quarterlyGoals.find(g => g.id === goalId);
+      if (!goal) return;
+      const mini = goal.miniObjectives.find(m => m.id === miniId);
+      if (!mini) return;
+      mini.done = !mini.done;
+      if (mini.done && (mini.current || 0) < (mini.target || 1)) {
+        mini.current = mini.target || 1;
+      }
+      saveState();
+      renderReportsTab();
+    }
+
+    function deleteQuarterlyGoal(goalId) {
+      if (!confirm('¿Eliminar este objetivo trimestral?')) return;
+      state.quarterlyGoals = state.quarterlyGoals.filter(g => g.id !== goalId);
+      saveState();
+      renderReportsTab();
+    }
+
+    function setReportRange(rng) {
+      reportRange = rng;
+      const customRow = document.getElementById('rep-custom-dates-row');
+      if (rng === 'custom') {
+        customRow.classList.remove('hidden');
+        if (!document.getElementById('rep-start-input').value) {
+          document.getElementById('rep-start-input').value = addDaysISO(getTodayISO(), -6);
+        }
+        if (!document.getElementById('rep-end-input').value) {
+          document.getElementById('rep-end-input').value = getTodayISO();
+        }
+      } else {
+        customRow.classList.add('hidden');
+      }
+      renderReportsTab();
+    }
+
+    function getReportDateBounds() {
+      const today = getTodayISO();
+      if (reportRange === 'month') return { start: addDaysISO(today, -29), end: today, label: 'Mensual (Últimos 30 días)' };
+      if (reportRange === 'bimonth') return { start: addDaysISO(today, -59), end: today, label: 'Bimestral (Últimos 60 días)' };
+      if (reportRange === 'quarter') return { start: addDaysISO(today, -89), end: today, label: 'Trimestral (Últimos 90 días)' };
+      if (reportRange === 'custom') {
+        const s = document.getElementById('rep-start-input')?.value || addDaysISO(today, -6);
+        const e = document.getElementById('rep-end-input')?.value || today;
+        return { start: s <= e ? s : e, end: e >= s ? e : s, label: `Personalizado (${formatShortDate(s)} - ${formatShortDate(e)})` };
+      }
+      return { start: addDaysISO(today, -6), end: today, label: 'Semanal (Últimos 7 días)' };
+    }
+
+    function computePeriodMetrics(startISO, endISO) {
+      const sortedLangs = getSortedLanguages();
+      const langStats = {};
+      sortedLangs.forEach(l => {
+        langStats[l.id] = {
+          langId: l.id,
+          name: l.name,
+          flag: l.flag,
+          priority: l.priority,
+          minutes: 0,
+          done: 0,
+          partial: 0,
+          missed: 0,
+          pending: 0,
+          missedTitles: [],
+          partialTitles: []
+        };
+      });
+
+      let cursor = startISO;
+      let totalDays = 0;
+      let lightDaysCount = 0;
+      const rescuesInPeriod = [];
+
+      while (cursor <= endISO && totalDays < 366) {
+        totalDays++;
+        if (isDateLightDay(cursor)) lightDaysCount++;
+        if (state.rescuesByDate?.[cursor]) {
+          rescuesInPeriod.push(state.rescuesByDate[cursor]);
+        }
+
+        const dayItems = state.itemsByDate?.[cursor] || [];
+        dayItems.forEach(it => {
+          const stObj = langStats[it.langId];
+          if (!stObj) return;
+          stObj.minutes += Number(it.minutes) || 0;
+          const status = it.status || 'pending';
+          if (status === 'done') stObj.done++;
+          else if (status === 'partial') {
+            stObj.partial++;
+            stObj.partialTitles.push(`${cursor}: ${it.title}`);
+          } else if (status === 'missed') {
+            stObj.missed++;
+            stObj.missedTitles.push(`${cursor}: ${it.title}`);
+          } else {
+            stObj.pending++;
+          }
+        });
+
+        cursor = addDaysISO(cursor, 1);
+      }
+
+      const allLangList = sortedLangs.map(l => langStats[l.id]);
+      const totalMinutes = allLangList.reduce((a, x) => a + x.minutes, 0);
+      const totalDone = allLangList.reduce((a, x) => a + x.done, 0);
+      const totalPartial = allLangList.reduce((a, x) => a + x.partial, 0);
+      const totalMissed = allLangList.reduce((a, x) => a + x.missed, 0);
+      const totalEvaluated = totalDone + totalPartial + totalMissed;
+      const completionPct = totalEvaluated > 0 ? Math.round(((totalDone + totalPartial * 0.5) / totalEvaluated) * 100) : 0;
+
+      return {
+        startISO,
+        endISO,
+        totalDays,
+        lightDaysCount,
+        rescuesInPeriod,
+        byLanguage: allLangList,
+        totalMinutes,
+        totalDone,
+        totalPartial,
+        totalMissed,
+        completionPct
+      };
+    }
+
+    function refreshReportPrompt() {
+      const bounds = getReportDateBounds();
+      const metrics = computePeriodMetrics(bounds.start, bounds.end);
+      const sortedLangs = getSortedLanguages();
+
+      const langLines = metrics.byLanguage.map(ls => {
+        const hrs = (ls.minutes / 60).toFixed(1);
+        const missedTxt = ls.missedTitles.length > 0 ? `\n     * No llegó a hacerse: ${ls.missedTitles.slice(0, 6).join(' | ')}` : '';
+        const partialTxt = ls.partialTitles.length > 0 ? `\n     * A medias: ${ls.partialTitles.slice(0, 5).join(' | ')}` : '';
+        return `  - ${ls.flag} ${ls.name} (Prioridad ${ls.priority}): ${ls.minutes} min (${hrs}h) | Hechos: ${ls.done} · A medias: ${ls.partial} · No llegó: ${ls.missed}${missedTxt}${partialTxt}`;
+      }).join('\n');
+
+      const goalsLines = (state.quarterlyGoals || []).length === 0
+        ? '  - Sin objetivos trimestrales configurados todavia.'
+        : state.quarterlyGoals.map(g => {
+            const lang = sortedLangs.find(l => l.id === g.langId);
+            const minis = (g.miniObjectives || []).map(m => `${m.done ? '[OK]' : `[${m.current}/${m.target}]`} ${m.title}`).join('; ');
+            return `  - ${lang ? lang.name : 'Idioma'}: ${g.title} -> Mini-objetivos: ${minis}`;
+          }).join('\n');
+
+      const adviceLines = (state.personalAdvice || []).length === 0
+        ? '  - Ninguna sugerencia previa registrada.'
+        : state.personalAdvice.slice(0, 8).map(a => `  - [${a.evalStatus || 'Aun probando'}] ${a.text}`).join('\n');
+
+      const rescueLines = metrics.rescuesInPeriod.length === 0
+        ? '  - Ninguno en este periodo.'
+        : metrics.rescuesInPeriod.map(r => `  - ${r.date}: "${r.reason}" -> Aplicado: ${r.strategyLabel}`).join('\n');
+
+      const prevReport = state.reportsHistory?.[0];
+      const prevContext = prevReport
+        ? `\n--- CONTEXTO DEL ANALISIS ANTERIOR (${prevReport.periodLabel}) ---\nResumen: ${prevReport.summary}\nCumplimiento previo: ${prevReport.metricsSnapshot?.completionPct ?? 0}% | Minutos totales: ${prevReport.metricsSnapshot?.totalMinutes ?? 0}m\n`
+        : '';
+
+      const prompt = `Usa la skill @vice-langs-coach para auditar mi progreso de idiomas en el periodo: **${bounds.label}** (${formatShortDate(bounds.start)} al ${formatShortDate(bounds.end)}).
+${prevContext}
+--- METRICAS REALES DEL PERIODO ---
+- Cumplimiento ponderado del checklist: ${metrics.completionPct}% (Hechos: ${metrics.totalDone} | A medias: ${metrics.totalPartial} | No llego a hacerse: ${metrics.totalMissed})
+- Tiempo total invertido: ${metrics.totalMinutes} min (${(metrics.totalMinutes / 60).toFixed(1)} horas)
+- Dias ligeros / descanso planeado: ${metrics.lightDaysCount} dia(s) (no penalizar)
+
+--- DESGLOSE POR IDIOMA (ORDENADO POR PRIORIDAD) ---
+${langLines}
+
+--- IMPREVISTOS Y RESCATES APLICADOS ---
+${rescueLines}
+
+--- MAPA TRIMESTRAL Y MINI-OBJETIVOS ---
+${goalsLines}
+
+--- EVALUACION DE SUGERENCIAS PERSONALES ANTERIORES (PARTE B) ---
+${adviceLines}
+
+Recuerda:
+1. Compara este periodo con el anterior si hay datos previos.
+2. Solo propón modificaciones en **Parte A (webActions)** si realmente hacen falta; si el plan funciona bien, deja webActions vacio ([]).
+3. Separa claramente **Parte A (webActions)** y **Parte B (personalAdvice)** dentro del bloque JSON final.`;
+
+      document.getElementById('report-prompt-textarea').value = prompt;
+    }
+
+    async function copyReportPrompt() {
+      const ta = document.getElementById('report-prompt-textarea');
+      try {
+        await navigator.clipboard.writeText(ta.value);
+      } catch (e) {
+        ta.select();
+        document.execCommand('copy');
+      }
+      showToast('Reporte copiado. Pegalo en el chat con tu skill.', '📋');
+    }
+
+    function extractJsonFromText(rawText) {
+      const fenceMatch = rawText.match(/```json\s*([\s\S]*?)```/i) || rawText.match(/```\s*([\s\S]*?)```/i);
+      const candidate = fenceMatch ? fenceMatch[1].trim() : rawText.trim();
+      const firstBrace = candidate.indexOf('{');
+      const lastBrace = candidate.lastIndexOf('}');
+      if (firstBrace === -1 || lastBrace === -1 || lastBrace <= firstBrace) {
+        throw new Error('No se encontro un bloque JSON valido en el texto pegado.');
+      }
+      return JSON.parse(candidate.slice(firstBrace, lastBrace + 1));
+    }
+
+    function importGeminiDualAnalysis() {
+      const raw = document.getElementById('gemini-import-textarea').value.trim();
+      if (!raw) {
+        showToast('Pega primero la respuesta con el bloque JSON de Gemini.', '⚠️');
+        return;
+      }
+
+      try {
+        const pkg = extractJsonFromText(raw);
+        if (!pkg || typeof pkg !== 'object') throw new Error('JSON invalido');
+
+        // Guardar snapshot para permitir Deshacer Parte A
+        state.lastPartASnapshot = {
+          languages: JSON.parse(JSON.stringify(state.languages)),
+          weeklyTemplate: JSON.parse(JSON.stringify(state.weeklyTemplate)),
+          quarterlyGoals: JSON.parse(JSON.stringify(state.quarterlyGoals))
+        };
+
+        const actions = Array.isArray(pkg.webActions) ? pkg.webActions : [];
+        let appliedCount = 0;
+
+        actions.forEach(act => {
+          if (!act || !act.type) return;
+
+          if (act.type === 'set_priority') {
+            const lang = findLanguageByNameOrId(act.langName || act.langId);
+            const prio = Number(act.priority);
+            if (lang && [1, 2, 3].includes(prio)) {
+              lang.priority = prio;
+              appliedCount++;
+            }
+          } else if (act.type === 'set_quarterly_goal') {
+            const lang = findLanguageByNameOrId(act.langName || act.langId) || getSortedLanguages()[0];
+            if (lang && act.goalTitle) {
+              const minis = Array.isArray(act.miniObjectives) && act.miniObjectives.length > 0
+                ? act.miniObjectives.map((m, idx) => ({
+                    id: `mo_${Date.now()}_${idx}`,
+                    title: typeof m === 'string' ? m : (m.title || 'Mini-objetivo'),
+                    current: Number(m.current) || 0,
+                    target: Math.max(1, Number(m.targetCount || m.target) || 21),
+                    done: false
+                  }))
+                : [{ id: `mo_${Date.now()}_0`, title: '21 dias de constancia flexible', current: 0, target: 21, done: false }];
+              upsertQuarterlyGoal(lang.id, act.goalTitle, minis);
+              appliedCount++;
+            }
+          } else if (act.type === 'toggle_template_light') {
+            const dow = Number(act.dow);
+            if (dow >= 0 && dow <= 6) {
+              if (!state.weeklyTemplate[dow]) state.weeklyTemplate[dow] = { isLight: false, blocks: [] };
+              state.weeklyTemplate[dow].isLight = Boolean(act.isLight);
+              appliedCount++;
+            }
+          } else if (act.type === 'upsert_template_block') {
+            const dow = Number(act.dow);
+            const lang = findLanguageByNameOrId(act.langName || act.langId);
+            if (dow >= 0 && dow <= 6 && lang && act.title) {
+              if (!state.weeklyTemplate[dow]) state.weeklyTemplate[dow] = { isLight: false, blocks: [] };
+              const blocks = state.weeklyTemplate[dow].blocks;
+              const existing = blocks.find(b => b.langId === lang.id && b.title.toLowerCase() === act.title.toLowerCase());
+              if (existing) {
+                if (act.startTime) existing.startTime = act.startTime;
+                if (act.endTime) existing.endTime = act.endTime;
+              } else {
+                blocks.push({
+                  id: `tpl_ai_${dow}_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+                  langId: lang.id,
+                  title: act.title,
+                  startTime: act.startTime || '10:45',
+                  endTime: act.endTime || '11:00'
+                });
+              }
+              appliedCount++;
+            }
+          }
+        });
+
+        // Guardar Parte B (Sugerencias personales evaluables)
+        const adviceIncoming = Array.isArray(pkg.personalAdvice) ? pkg.personalAdvice : [];
+        let adviceAdded = 0;
+        adviceIncoming.forEach(item => {
+          const txt = typeof item === 'string' ? item : (item?.text || '');
+          if (!txt.trim()) return;
+          const dup = state.personalAdvice.some(a => a.text.toLowerCase() === txt.trim().toLowerCase());
+          if (!dup) {
+            state.personalAdvice.unshift({
+              id: `adv_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+              text: txt.trim(),
+              reason: item?.reason || '',
+              evalStatus: 'Aún probando',
+              createdAt: getTodayISO()
+            });
+            adviceAdded++;
+          }
+        });
+
+        // Guardar entrada en Bitacora Cronologica de Reportes
+        const bounds = getReportDateBounds();
+        const currentMetrics = computePeriodMetrics(bounds.start, bounds.end);
+
+        state.reportsHistory.unshift({
+          id: `rep_${Date.now()}`,
+          createdAt: getTodayISO(),
+          periodLabel: pkg.periodLabel || bounds.label,
+          summary: pkg.summary || 'Analisis importado correctamente.',
+          errorsDetected: Array.isArray(pkg.errorsDetected) ? pkg.errorsDetected.filter(Boolean) : [],
+          appliedActionsCount: appliedCount,
+          adviceAddedCount: adviceAdded,
+          metricsSnapshot: currentMetrics
+        });
+
+        document.getElementById('gemini-import-textarea').value = '';
+        saveState();
+        renderAll();
+        renderReportsTab();
+        showToast(`Importado: ${appliedCount} cambio(s) Parte A aplicados y ${adviceAdded} recordatorio(s) Parte B guardados.`, '⚡');
+      } catch (err) {
+        showToast('No se pudo leer el JSON de Gemini. Asegurate de pegar el bloque completo.', '⚠️');
+      }
+    }
+
+    function undoLastPartAActions() {
+      if (!state.lastPartASnapshot) return;
+      state.languages = state.lastPartASnapshot.languages;
+      state.weeklyTemplate = state.lastPartASnapshot.weeklyTemplate;
+      state.quarterlyGoals = state.lastPartASnapshot.quarterlyGoals;
+      state.lastPartASnapshot = null;
+      saveState();
+      renderAll();
+      renderReportsTab();
+      showToast('Cambios de la Parte A deshechos.', '↩');
+    }
+
+    function updateAdviceEvalStatus(adviceId, newStatus) {
+      const item = state.personalAdvice.find(a => a.id === adviceId);
+      if (!item) return;
+      item.evalStatus = newStatus;
+      saveState();
+      renderReportsTab();
+      renderAll();
+      showToast(`Sugerencia marcada como "${newStatus}".`, '💡');
+    }
+
+    function deletePersonalAdvice(adviceId) {
+      state.personalAdvice = state.personalAdvice.filter(a => a.id !== adviceId);
+      saveState();
+      renderReportsTab();
+      renderAll();
+    }
+
+    function addManualPersonalAdvice() {
+      const txt = prompt('Escribe un recordatorio o sugerencia personal para evaluar esta semana:');
+      if (!txt || !txt.trim()) return;
+      state.personalAdvice.unshift({
+        id: `adv_${Date.now()}`,
+        text: txt.trim(),
+        reason: 'Agregado manualmente',
+        evalStatus: 'Aún probando',
+        createdAt: getTodayISO()
+      });
+      saveState();
+      renderReportsTab();
+      renderAll();
+    }
+
+    function renderReportsTab() {
+      // 1. Botones de rango
+      ['week', 'month', 'bimonth', 'quarter', 'custom'].forEach(r => {
+        const btn = document.getElementById(`rep-rng-${r}`);
+        if (!btn) return;
+        if (reportRange === r) {
+          btn.style.background = 'linear-gradient(135deg, var(--accent-pink), var(--accent-orange))';
+          btn.style.color = '#FFFFFF';
+        } else {
+          btn.style.background = 'var(--bg-elevated)';
+          btn.style.color = 'var(--text-secondary)';
+        }
+      });
+
+      document.getElementById('undo-part-a-btn').classList.toggle('hidden', !state.lastPartASnapshot);
+
+      // 2. Renderizar Objetivos Trimestrales y Mini-Objetivos
+      const goalsBox = document.getElementById('quarterly-goals-container');
+      const langMap = Object.fromEntries(state.languages.map(l => [l.id, l]));
+
+      if (!state.quarterlyGoals || state.quarterlyGoals.length === 0) {
+        goalsBox.innerHTML = `<div class="col-span-full text-xs py-6 text-center rounded-2xl vice-elevated" style="color: var(--text-muted);">Aun no hay objetivos trimestrales. Crea uno o importa tu perfil desde la skill de Gemini.</div>`;
+      } else {
+        goalsBox.innerHTML = state.quarterlyGoals.map(g => {
+          const lang = langMap[g.langId] || { flag: '🌐', name: 'Idioma', priority: 2 };
+          const minis = g.miniObjectives || [];
+          const doneMinis = minis.filter(m => m.done).length;
+          const pct = minis.length > 0 ? Math.round((doneMinis / minis.length) * 100) : 0;
+
+          const minisHTML = minis.map(m => `
+            <div class="vice-input rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs border" style="border-color: ${m.done ? 'var(--accent-cyan)' : 'var(--border-subtle)'};">
+              <label class="flex items-center gap-2 cursor-pointer flex-1 min-w-0">
+                <input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleMiniObjectiveDone('${g.id}', '${m.id}')" class="w-4 h-4 rounded accent-cyan-400 shrink-0" />
+                <span class="${m.done ? 'line-through opacity-75' : 'font-medium'} truncate">${esc(m.title)}</span>
+              </label>
+              <div class="flex items-center gap-1 shrink-0 font-mono text-[11px]">
+                <button type="button" onclick="incrementMiniObjective('${g.id}', '${m.id}', -1)" class="w-6 h-6 rounded vice-elevated font-bold">-</button>
+                <span class="px-1.5 font-bold" style="color: var(--accent-cyan);">${m.current}/${m.target}</span>
+                <button type="button" onclick="incrementMiniObjective('${g.id}', '${m.id}', 1)" class="w-6 h-6 rounded vice-elevated font-bold">+</button>
+              </div>
+            </div>
+          `).join('');
+
+          return `
+            <div class="vice-elevated rounded-2xl p-4 space-y-3 border" style="border-color: var(--border-subtle);">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold" style="color: var(--accent-cyan);">${esc(lang.flag)} ${esc(lang.name)} · ${pct}% completado</div>
+                  <h4 class="font-bold text-sm mt-0.5">${esc(g.title)}</h4>
+                </div>
+                <button type="button" onclick="deleteQuarterlyGoal('${g.id}')" class="text-xs opacity-70 hover:opacity-100" style="color: var(--accent-pink);">✕</button>
+              </div>
+              <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--bg-input);">
+                <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: linear-gradient(90deg, var(--accent-pink), var(--accent-cyan));"></div>
+              </div>
+              <div class="space-y-1.5">${minisHTML}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. Renderizar Comparativa Antes / Despues
+      const bounds = getReportDateBounds();
+      const cur = computePeriodMetrics(bounds.start, bounds.end);
+      const prev = state.reportsHistory?.[0]?.metricsSnapshot || null;
+      const baGrid = document.getElementById('before-after-grid');
+
+      const diffPct = prev ? (cur.completionPct - (prev.completionPct || 0)) : null;
+      const diffMins = prev ? (cur.totalMinutes - (prev.totalMinutes || 0)) : null;
+      const workedAdvice = (state.personalAdvice || []).filter(a => a.evalStatus === 'Funcionó').length;
+      const totalAdvice = (state.personalAdvice || []).length;
+
+      baGrid.innerHTML = `
+        <div class="vice-elevated rounded-2xl p-4 space-y-1">
+          <div class="text-[11px] font-mono uppercase" style="color: var(--text-muted);">Cumplimiento Checklist</div>
+          <div class="font-gta text-3xl" style="color: var(--accent-cyan);">
+            ${cur.completionPct}%
+            ${diffPct !== null ? `<span class="text-sm font-mono ml-1" style="color: ${diffPct >= 0 ? 'var(--accent-cyan)' : 'var(--accent-pink)'};">(${diffPct >= 0 ? '+' : ''}${diffPct}%)</span>` : ''}
+          </div>
+          <div class="text-[11px]" style="color: var(--text-secondary);">
+            ${prev ? `Anterior: ${prev.completionPct}%` : 'Guarda tu 1er reporte para comparar'}
+          </div>
+        </div>
+
+        <div class="vice-elevated rounded-2xl p-4 space-y-1">
+          <div class="text-[11px] font-mono uppercase" style="color: var(--text-muted);">Tiempo Real Acumulado</div>
+          <div class="font-gta text-3xl" style="color: var(--accent-orange);">
+            ${cur.totalMinutes} min
+            ${diffMins !== null ? `<span class="text-sm font-mono ml-1" style="color: ${diffMins >= 0 ? 'var(--accent-cyan)' : 'var(--accent-pink)'};">(${diffMins >= 0 ? '+' : ''}${diffMins}m)</span>` : ''}
+          </div>
+          <div class="text-[11px]" style="color: var(--text-secondary);">
+            ${prev ? `Anterior: ${prev.totalMinutes} min` : `${(cur.totalMinutes / 60).toFixed(1)} horas en este rango`}
+          </div>
+        </div>
+
+        <div class="vice-elevated rounded-2xl p-4 space-y-1">
+          <div class="text-[11px] font-mono uppercase" style="color: var(--text-muted);">Sugerencias Efectivas</div>
+          <div class="font-gta text-3xl" style="color: var(--accent-gold);">
+            ${workedAdvice} / ${totalAdvice}
+          </div>
+          <div class="text-[11px]" style="color: var(--text-secondary);">
+            Marcadas como "Funcionó" en Parte B
+          </div>
+        </div>
+      `;
+
+      // 4. Renderizar Sugerencias Personales (Parte B)
+      const advContainer = document.getElementById('personal-advice-container');
+      if (!state.personalAdvice || state.personalAdvice.length === 0) {
+        advContainer.innerHTML = `<div class="text-xs py-4 px-4 rounded-2xl vice-elevated" style="color: var(--text-muted);">Aun no hay sugerencias personales guardadas. Cuando importes un diagnostico de Gemini, apareceran aqui para que las evalues.</div>`;
+      } else {
+        advContainer.innerHTML = state.personalAdvice.map(a => `
+          <div class="vice-elevated rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
+            <div class="space-y-0.5">
+              <div class="font-bold">${esc(a.text)}</div>
+              ${a.reason ? `<div class="text-[11px]" style="color: var(--text-muted);">${esc(a.reason)}</div>` : ''}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <select onchange="updateAdviceEvalStatus('${a.id}', this.value)" class="vice-input rounded-xl px-2.5 py-1.5 text-xs font-bold">
+                <option value="Aún probando" ${a.evalStatus === 'Aún probando' ? 'selected' : ''}>⏳ Aún probando</option>
+                <option value="Funcionó" ${a.evalStatus === 'Funcionó' ? 'selected' : ''}>✅ Funcionó</option>
+                <option value="A medias" ${a.evalStatus === 'A medias' ? 'selected' : ''}>◐ A medias</option>
+                <option value="No funcionó" ${a.evalStatus === 'No funcionó' ? 'selected' : ''}>❌ No funcionó</option>
+              </select>
+              <button type="button" onclick="deletePersonalAdvice('${a.id}')" class="px-2 py-1 text-xs" style="color: var(--accent-pink);">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 5. Renderizar Bitacora Cronologica de Reportes
+      const histBox = document.getElementById('reports-history-container');
+      if (!state.reportsHistory || state.reportsHistory.length === 0) {
+        histBox.innerHTML = `<div class="text-xs py-4 px-4 rounded-2xl vice-elevated" style="color: var(--text-muted);">Tu historial de analisis esta vacio. Genera tu primer reporte arriba y pega la respuesta de Gemini.</div>`;
+      } else {
+        histBox.innerHTML = state.reportsHistory.map(rep => {
+          const errs = (rep.errorsDetected || []).length > 0
+            ? `<div class="text-[11px] mt-1.5" style="color: var(--accent-pink);">⚠️ Foco a corregir: ${esc(rep.errorsDetected.join(' · '))}</div>`
+            : '';
+          return `
+            <div class="vice-elevated rounded-2xl p-4 space-y-1.5 border" style="border-color: var(--border-subtle);">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="text-xs font-mono font-bold" style="color: var(--accent-cyan);">${esc(rep.periodLabel)}</span>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded vice-input">
+                  Checklist: ${rep.metricsSnapshot?.completionPct ?? 0}% · ${rep.metricsSnapshot?.totalMinutes ?? 0}m · Parte A: ${rep.appliedActionsCount} cambios
+                </span>
+              </div>
+              <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">${esc(rep.summary)}</p>
+              ${errs}
+            </div>
+          `;
+        }).join('');
+      }
+
+      refreshReportPrompt();
     }
 
     /* =========================================================================
@@ -2504,7 +3277,7 @@
         ? `Prioridad #1: ${topLang.flag} ${topLang.name}`
         : 'Agrega un idioma';
 
-      // Banner de Rescate activo si existe en esta fecha
+      // Banner de Rescate activo
       const activeRescue = state.rescuesByDate?.[selectedDate];
       const rescueBanner = document.getElementById('rescue-active-banner');
       if (activeRescue) {
@@ -2530,6 +3303,22 @@
         lightBtn.style.color = 'var(--text-secondary)';
         document.getElementById('light-day-label').textContent = 'Activar Día Ligero';
         lightBanner.classList.add('hidden');
+      }
+
+      // Recordatorios activos (Parte B) en Hoy
+      const activeAdvice = (state.personalAdvice || []).filter(a => a.evalStatus === 'Aún probando' || a.evalStatus === 'Funcionó');
+      const hoyAdvCard = document.getElementById('hoy-personal-advice-card');
+      const hoyAdvList = document.getElementById('hoy-personal-advice-list');
+      if (activeAdvice.length > 0) {
+        hoyAdvCard.classList.remove('hidden');
+        hoyAdvList.innerHTML = activeAdvice.slice(0, 3).map(a => `
+          <div class="vice-elevated rounded-xl px-3 py-2 flex items-start gap-2">
+            <span>•</span>
+            <span>${esc(a.text)}</span>
+          </div>
+        `).join('');
+      } else {
+        hoyAdvCard.classList.add('hidden');
       }
 
       // Filtro de idiomas en barra
@@ -2562,6 +3351,7 @@
       document.getElementById('clear-demo-bar').classList.toggle('hidden', !state.hasDemoData);
       renderChecklist();
       if (activeTab === 'rutina') renderWeeklyTemplateView();
+      if (activeTab === 'reportes') renderReportsTab();
     }
 
     /* =========================================================================
