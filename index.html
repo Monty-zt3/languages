@@ -234,9 +234,9 @@
 
   <!-- HEADER PRINCIPAL -->
   <header class="sticky top-0 z-30 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg-surface) 88%, transparent); border-color: var(--border-subtle);">
-    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
       <!-- Marca / Logo GTA VI Style -->
-      <div class="flex items-center gap-3 min-w-0">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl sunset-banner flex items-center justify-center text-white font-gta text-2xl shadow-md shrink-0 border border-white/25">
           VI
         </div>
@@ -245,32 +245,47 @@
             <h1 class="font-gta text-2xl sm:text-3xl leading-none tracking-wide" style="color: var(--text-primary);">
               VICE LANGS
             </h1>
-            <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md" style="background: rgba(251,191,36,0.18); color: var(--accent-gold); border: 1px solid var(--border-subtle);">
-              PASO 3 · REPORTES &amp; IA
+            <span class="hidden sm:inline-block text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-md" style="background: rgba(34,211,238,0.16); color: var(--accent-cyan); border: 1px solid var(--border-subtle);">
+              COMMAND CENTER
             </span>
           </div>
           <p class="text-[11px] truncate" style="color: var(--text-muted);">
-            Centro de Entrenamiento &amp; Constancia de Idiomas
+            Entrenamiento &amp; Constancia de Idiomas
           </p>
         </div>
       </div>
 
       <!-- Acciones Rápidas Header -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="openRescueModal()" class="px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition" style="background: rgba(255,46,147,0.16); border-color: var(--accent-pink); color: var(--accent-pink);" title="Avisar evento de último momento que choca con tu rutina">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Estado Nube / Firebase -->
+        <button type="button" onclick="switchTab('respaldos')" id="header-sync-btn" class="px-2.5 py-2 rounded-xl vice-elevated text-[11px] font-bold flex items-center gap-1.5 hover:opacity-90 transition" title="Estado de sincronización y respaldos">
+          <span id="header-sync-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="header-sync-label" class="hidden lg:inline">Solo local</span>
+        </button>
+
+        <!-- Login Rápido Google -->
+        <button type="button" id="header-google-btn" onclick="firebaseLoginGoogle()" class="px-2.5 sm:px-3 py-2 rounded-xl vice-elevated text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition" title="Conectar con Google / Firebase">
+          <span>☁️</span>
+          <span id="header-google-label" class="hidden sm:inline">Google</span>
+        </button>
+
+        <!-- Imprevisto / Rescate -->
+        <button type="button" onclick="openRescueModal()" class="px-2.5 sm:px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 border transition" style="background: rgba(255,46,147,0.16); border-color: var(--accent-pink); color: var(--accent-pink);" title="Avisar evento de último momento que choca con tu rutina">
           <span>🚨</span>
           <span class="hidden sm:inline">Imprevisto</span>
         </button>
 
-        <button type="button" onclick="openLanguagesModal()" class="px-3 py-2 rounded-xl vice-elevated text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition">
+        <!-- Idiomas -->
+        <button type="button" onclick="openLanguagesModal()" class="px-2.5 sm:px-3 py-2 rounded-xl vice-elevated text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition">
           <span>🌐</span>
-          <span class="hidden sm:inline">Idiomas</span>
+          <span class="hidden md:inline">Idiomas</span>
           <span id="header-lang-count" class="font-mono text-[11px] px-1.5 py-0.2 rounded" style="background: rgba(34,211,238,0.18); color: var(--accent-cyan);">3</span>
         </button>
 
-        <button type="button" id="theme-toggle-btn" onclick="toggleTheme()" class="px-3 py-2 rounded-xl vice-elevated text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition" title="Alternar Modo Claro (Sunset) / Oscuro (Neon)">
+        <!-- Tema Claro / Oscuro -->
+        <button type="button" id="theme-toggle-btn" onclick="toggleTheme()" class="px-2.5 sm:px-3 py-2 rounded-xl vice-elevated text-xs font-bold flex items-center gap-1.5 hover:opacity-90 transition" title="Alternar Modo Claro (Sunset) / Oscuro (Neon)">
           <span id="theme-icon">☀️</span>
-          <span id="theme-label" class="hidden sm:inline">Sunset Claro</span>
+          <span id="theme-label" class="hidden md:inline">Sunset</span>
         </button>
       </div>
     </div>
@@ -288,8 +303,8 @@
           <span>📊</span> Reportes, Mini-Objetivos &amp; IA
         </button>
         <button type="button" onclick="switchTab('respaldos')" id="desk-tab-respaldos" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
-          <span>☁️</span> Respaldos &amp; Nube
-          <span class="text-[10px] font-mono opacity-70">(Paso 4)</span>
+          <span>☁️</span> Respaldos (5) &amp; Nube Firebase
+          <span id="nav-backups-count" class="text-[10px] font-mono px-1.5 py-0.2 rounded" style="background: rgba(255,46,147,0.18); color: var(--accent-pink);">0/5</span>
         </button>
       </div>
     </nav>
@@ -690,7 +705,6 @@
             </p>
           </div>
 
-          <!-- Selector de Período -->
           <div class="flex flex-wrap items-center gap-1.5">
             <button type="button" onclick="setReportRange('week')" id="rep-rng-week" class="rep-rng-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Semanal (7d)</button>
             <button type="button" onclick="setReportRange('month')" id="rep-rng-month" class="rep-rng-btn px-3 py-1.5 rounded-xl text-xs font-bold transition">Mensual (30d)</button>
@@ -745,7 +759,7 @@
         </div>
       </div>
 
-      <!-- 4. SUGERENCIAS PERSONALES (PARTE B) CON EVALUACIÓN (FUNCIONÓ / A MEDIAS / NO FUNCIONÓ) -->
+      <!-- 4. SUGERENCIAS PERSONALES (PARTE B) CON EVALUACIÓN -->
       <div class="vice-card rounded-3xl p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
@@ -776,28 +790,132 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- VISTA 4: RESPALDOS & NUBE (BASE ACTIVA + PASO 4 FIREBASE)             -->
+    <!-- VISTA 4: CRONOLOGÍA DE ÚLTIMOS 5 RESPALDOS + NUBE FIREBASE (PASO 4)   -->
     <!-- ===================================================================== -->
-    <section id="view-respaldos" class="hidden space-y-4">
-      <div class="vice-card rounded-3xl p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h2 class="font-gta text-3xl">RESPALDOS LOCALES &amp; SINCRONIZACIÓN</h2>
-            <p class="text-xs" style="color: var(--text-secondary);">
-              Descarga o restaura tu archivo JSON ahora mismo. En el <strong>Paso 4</strong> añadiremos la cronología de los últimos 5 respaldos y la conexión paso a paso con Firebase.
+    <section id="view-respaldos" class="hidden space-y-5">
+
+      <!-- TARJETA 1: SINCRONIZACIÓN EN LA NUBE CON FIREBASE (GOOGLE) -->
+      <div class="vice-card rounded-3xl p-5 sm:p-6 space-y-4 border-2" style="border-color: var(--border-strong);">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(34,211,238,0.16); color: var(--accent-cyan);">
+                FIREBASE AUTH + CLOUD FIRESTORE
+              </span>
+              <span id="cloud-status-pill" class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full vice-elevated">
+                🟡 Solo en este navegador
+              </span>
+            </div>
+            <h2 class="font-gta text-3xl tracking-wide">SINCRONIZACIÓN EN LA NUBE (PC ↔ MÓVIL)</h2>
+            <p class="text-xs max-w-2xl" style="color: var(--text-secondary);">
+              Inicia sesión con tu cuenta de Google para sincronizar automáticamente tus idiomas, checklist, plantilla semanal, objetivos trimestrales y reportes entre ordenador y móvil.
             </p>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button type="button" onclick="exportBackupJSON()" class="btn-neon-cyan px-4 py-2.5 rounded-xl text-xs">
-              📥 Descargar Respaldo (.json)
+
+          <!-- Botones de Sesión Firebase -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" id="fb-login-btn" onclick="firebaseLoginGoogle()" class="btn-neon-primary px-4 py-2.5 rounded-xl text-xs flex items-center gap-2">
+              <span>🚀</span>
+              <span>Iniciar sesión con Google</span>
             </button>
-            <label class="btn-neon-primary px-4 py-2.5 rounded-xl text-xs cursor-pointer">
-              📤 Importar Respaldo (.json)
-              <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
-            </label>
+
+            <div id="fb-logged-actions" class="hidden flex flex-wrap items-center gap-2">
+              <button type="button" onclick="firebaseSyncNow()" class="btn-neon-cyan px-3.5 py-2.5 rounded-xl text-xs flex items-center gap-1.5">
+                <span>🔄</span>
+                <span>Sincronizar ahora</span>
+              </button>
+              <button type="button" onclick="firebaseRecoverFromCloud()" class="px-3.5 py-2.5 rounded-xl vice-elevated text-xs font-bold hover:opacity-80">
+                ⬇️ Recuperar nube
+              </button>
+              <button type="button" onclick="firebaseLogout()" class="px-3.5 py-2.5 rounded-xl text-xs font-bold border" style="border-color: var(--accent-pink); color: var(--accent-pink);">
+                Cerrar sesión
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info de cuenta conectada o error detallado -->
+        <div id="fb-account-banner" class="vice-elevated rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div id="fb-account-text" style="color: var(--text-secondary);">
+            Estado: <strong>Modo Local Activo</strong>. Conecta tu proyecto Firebase abajo para activar la nube.
+          </div>
+          <button type="button" onclick="toggleFirebaseConfigBox()" class="text-xs font-bold underline" style="color: var(--accent-cyan);">
+            ⚙️ Configurar credenciales Firebase
+          </button>
+        </div>
+
+        <!-- Panel Plegable para pegar firebaseConfig directamente desde la web -->
+        <div id="fb-config-box" class="hidden vice-elevated rounded-2xl p-4 space-y-3 border" style="border-color: var(--border-subtle);">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider" style="color: var(--accent-gold);">
+              Pegar Objeto firebaseConfig (desde Firebase Console)
+            </span>
+            <button type="button" onclick="resetFirebaseConfig()" class="text-[11px] underline text-rose-400">
+              Restaurar por defecto
+            </button>
+          </div>
+          <p class="text-[11px]" style="color: var(--text-muted);">
+            Pega aquí el bloque <code class="font-mono">const firebaseConfig = { ... };</code> o solo el JSON <code class="font-mono">{ "apiKey": "...", ... }</code> de tu proyecto Firebase y pulsa Guardar.
+          </p>
+          <textarea id="fb-config-textarea" rows="6" placeholder='{&#10;  "apiKey": "AIzaSy...",&#10;  "authDomain": "tu-proyecto.firebaseapp.com",&#10;  "projectId": "tu-proyecto",&#10;  "storageBucket": "tu-proyecto.firebasestorage.app",&#10;  "messagingSenderId": "123456789",&#10;  "appId": "1:123456789:web:abcdef"&#10;}' class="vice-input w-full rounded-xl p-3 font-mono text-xs"></textarea>
+          <div class="flex justify-end">
+            <button type="button" onclick="saveFirebaseConfigFromUI()" class="btn-neon-cyan px-4 py-2 rounded-xl text-xs">
+              💾 Guardar Credenciales y Conectar
+            </button>
           </div>
         </div>
       </div>
+
+      <!-- TARJETA 2: EXPORTAR / IMPORTAR ARCHIVOS CON VALIDACIÓN ESTRICTA -->
+      <div class="vice-card rounded-3xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h3 class="font-gta text-2xl">ARCHIVOS DE RESPALDO (.JSON / .CSV)</h3>
+          <p class="text-xs" style="color: var(--text-secondary);">
+            Antes de importar un archivo <strong>.json</strong>, la web valida que pertenezca a <strong>VICE LANGS</strong> y guarda un punto automático en tu cronología de abajo.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 shrink-0">
+          <button type="button" onclick="exportBackupJSON()" class="btn-neon-cyan px-4 py-2.5 rounded-xl text-xs">
+            📥 Exportar .json
+          </button>
+          <button type="button" onclick="exportBackupCSV()" class="px-4 py-2.5 rounded-xl vice-elevated text-xs font-bold hover:opacity-80">
+            📊 Exportar .csv
+          </button>
+          <label class="btn-neon-primary px-4 py-2.5 rounded-xl text-xs cursor-pointer">
+            📤 Importar .json
+            <input type="file" accept=".json" onchange="importBackupJSON(event)" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <!-- TARJETA 3: CRONOLOGÍA DE LOS ÚLTIMOS 5 RESPALDOS (RESTAURAR / ELIMINAR) -->
+      <div class="vice-card rounded-3xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(255,46,147,0.18); color: var(--accent-pink);">
+                HISTORIAL MÁX. 5 PUNTOS
+              </span>
+            </div>
+            <h3 class="font-gta text-2xl sm:text-3xl mt-1">CRONOLOGÍA DE LOS ÚLTIMOS 5 RESPALDOS</h3>
+            <p class="text-xs" style="color: var(--text-secondary);">
+              Si subiste un respaldo equivocado que no correspondía, puedes <strong>Restaurar</strong> una versión anterior o <strong>Eliminar</strong> el respaldo erróneo directamente aquí.
+            </p>
+          </div>
+        </div>
+
+        <!-- Crear Snapshot Manual -->
+        <div class="vice-elevated rounded-2xl p-3.5 flex flex-col sm:flex-row gap-2">
+          <input type="text" id="backup-manual-label" placeholder="Etiqueta opcional (ej. Antes de cambiar prioridades de idiomas)..." class="vice-input flex-1 rounded-xl px-3.5 py-2 text-xs" />
+          <button type="button" onclick="createManualBackupSnapshot()" class="btn-neon-primary px-4 py-2 rounded-xl text-xs shrink-0">
+            💾 Guardar Respaldo Ahora
+          </button>
+        </div>
+
+        <!-- Lista de hasta 5 respaldos cronológicos -->
+        <div id="backup-chronology-list" class="space-y-2.5"></div>
+      </div>
+
     </section>
 
   </main>
@@ -1168,10 +1286,16 @@
   </div>
 
   <!-- ======================================================================= -->
-  <!-- JAVASCRIPT DEL SISTEMA (PASO 1 + PASO 2 + PASO 3 COMPLETO)              -->
+  <!-- JAVASCRIPT DEL SISTEMA (PASO 1 + PASO 2 + PASO 3 + PASO 4 COMPLETO)     -->
   <!-- ======================================================================= -->
   <script>
     const STORAGE_KEY = 'vice_langs_tracker_v1';
+    const BACKUPS_STORAGE_KEY = 'vice_langs_backups_v1';
+    const UPDATED_AT_KEY = 'vice_langs_updated_at_v1';
+    const FB_CUSTOM_CFG_KEY = 'vice_langs_fb_cfg_v1';
+    const MAX_BACKUPS_COUNT = 5;
+
+    let dataUpdatedAt = Number(localStorage.getItem(UPDATED_AT_KEY) || 0);
 
     const PRIORITY_META = {
       1: { label: 'Prioridad Alta', short: 'P1 · ALTA', badgeBg: 'rgba(255,46,147,0.18)', badgeColor: 'var(--accent-pink)' },
@@ -1269,7 +1393,8 @@
       }));
 
       return {
-        schemaVersion: 3,
+        app: 'vice-langs-tracker',
+        schemaVersion: 4,
         theme: 'dark',
         hasDemoData: true,
         languages: [
@@ -1328,12 +1453,12 @@
         ],
         reportsHistory: [],
         personalAdvice: [],
-        lastPartASnapshot: null,
-        backups: []
+        lastPartASnapshot: null
       };
     }
 
     let state = loadAppState();
+    let backupChronology = loadBackupChronology();
     let selectedDate = getTodayISO();
     let activeTab = 'hoy';
     let filterStatus = 'ALL';
@@ -1365,11 +1490,16 @@
       }
     }
 
-    function saveState() {
+    function saveState(triggerCloud = true, customTs = null) {
+      dataUpdatedAt = customTs ?? Math.max(Date.now(), dataUpdatedAt + 1);
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(UPDATED_AT_KEY, String(dataUpdatedAt));
       } catch (e) {
-        showToast('Error guardando en este navegador.', '⚠️');
+        showToast('Espacio local lleno. Exporta un respaldo .json.', '⚠️');
+      }
+      if (triggerCloud && window.viceCloudSync) {
+        window.viceCloudSync.schedule();
       }
     }
 
@@ -1385,6 +1515,278 @@
     }
 
     /* =========================================================================
+       PASO 4A: CRONOLOGÍA DE ÚLTIMOS 5 RESPALDOS + VALIDACIÓN ESTRICTA
+       ========================================================================= */
+    function loadBackupChronology() {
+      try {
+        const raw = localStorage.getItem(BACKUPS_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr.slice(0, MAX_BACKUPS_COUNT) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function persistBackupChronology() {
+      backupChronology = backupChronology.slice(0, MAX_BACKUPS_COUNT);
+      while (backupChronology.length > 0) {
+        try {
+          localStorage.setItem(BACKUPS_STORAGE_KEY, JSON.stringify(backupChronology));
+          break;
+        } catch (e) {
+          backupChronology.pop();
+        }
+      }
+      if (backupChronology.length === 0) {
+        try { localStorage.setItem(BACKUPS_STORAGE_KEY, '[]'); } catch (e) {}
+      }
+      updateBackupCountBadges();
+    }
+
+    function updateBackupCountBadges() {
+      const badge = document.getElementById('nav-backups-count');
+      if (badge) badge.textContent = `${backupChronology.length}/${MAX_BACKUPS_COUNT}`;
+    }
+
+    function recordBackupSnapshot(label, reason = 'manual') {
+      const totalDays = Object.keys(state.itemsByDate || {}).length;
+      const totalItems = Object.values(state.itemsByDate || {}).reduce((acc, arr) => acc + (Array.isArray(arr) ? arr.length : 0), 0);
+
+      const snap = {
+        id: 'vbk_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 5),
+        createdAt: Date.now(),
+        label: label || 'Respaldo manual',
+        reason,
+        stats: {
+          langs: (state.languages || []).length,
+          days: totalDays,
+          items: totalItems,
+          reports: (state.reportsHistory || []).length
+        },
+        payload: JSON.parse(JSON.stringify(state))
+      };
+
+      backupChronology.unshift(snap);
+      persistBackupChronology();
+      if (activeTab === 'respaldos') renderBackupChronology();
+      return snap;
+    }
+
+    function createManualBackupSnapshot() {
+      const input = document.getElementById('backup-manual-label');
+      const custom = input ? input.value.trim() : '';
+      const timeStr = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      const label = custom || `Copia manual (${formatShortDate(getTodayISO())} ${timeStr})`;
+      recordBackupSnapshot(label, 'manual');
+      if (input) input.value = '';
+      showToast('Respaldo guardado en la cronología (máx. 5).', '💾');
+    }
+
+    function restoreBackupFromChronology(backupId) {
+      const target = backupChronology.find(b => b.id === backupId);
+      if (!target || !target.payload) return;
+
+      const dtStr = new Date(target.createdAt).toLocaleString('es-ES');
+      if (!confirm(`¿Restaurar el respaldo "${target.label}" (${dtStr})?\n\nSe guardará primero una copia automática de tu estado actual antes de restaurar.`)) {
+        return;
+      }
+
+      recordBackupSnapshot(`Auto · Antes de restaurar "${target.label}"`, 'auto');
+      state = Object.assign(buildInitialSeedState(), JSON.parse(JSON.stringify(target.payload)));
+      saveState(true);
+      applyTheme(state.theme || 'dark');
+      renderAll();
+      renderBackupChronology();
+      showToast(`Respaldo restaurado: ${target.label}`, '↩');
+    }
+
+    function deleteBackupFromChronology(backupId) {
+      const target = backupChronology.find(b => b.id === backupId);
+      if (!target) return;
+      if (!confirm(`¿Eliminar permanentemente "${target.label}" de la lista de respaldos?`)) return;
+      backupChronology = backupChronology.filter(b => b.id !== backupId);
+      persistBackupChronology();
+      renderBackupChronology();
+      showToast('Respaldo eliminado de la cronología.', '🗑️');
+    }
+
+    function downloadSingleSnapshot(backupId) {
+      const target = backupChronology.find(b => b.id === backupId);
+      if (!target || !target.payload) return;
+      const exportObj = {
+        ...target.payload,
+        app: 'vice-langs-tracker',
+        snapshotLabel: target.label,
+        exportedAt: new Date(target.createdAt).toISOString()
+      };
+      const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ViceLangs_Snapshot_${formatShortDate(getTodayISO()).replace(/\//g, '-')}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Archivo .json del respaldo descargado.', '📥');
+    }
+
+    function renderBackupChronology() {
+      const container = document.getElementById('backup-chronology-list');
+      if (!container) return;
+
+      if (backupChronology.length === 0) {
+        container.innerHTML = `
+          <div class="vice-elevated rounded-2xl p-6 text-center space-y-1.5 border border-dashed" style="border-color: var(--border-subtle);">
+            <div class="text-2xl">🕒</div>
+            <div class="text-xs font-bold">Aún no hay respaldos en la cronología</div>
+            <p class="text-[11px]" style="color: var(--text-muted);">
+              Pulsa <strong>Guardar Respaldo Ahora</strong> arriba, o importa un archivo: la web guardará automáticamente tus últimos ${MAX_BACKUPS_COUNT} puntos aquí.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = backupChronology.map((bk, idx) => {
+        const dtStr = new Date(bk.createdAt).toLocaleString('es-ES', {
+          day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+        const isAuto = bk.reason === 'auto';
+        return `
+          <div class="vice-elevated rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border" style="border-color: var(--border-subtle);">
+            <div class="space-y-1 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded" style="background: ${isAuto ? 'rgba(251,191,36,0.18)' : 'rgba(34,211,238,0.18)'}; color: ${isAuto ? 'var(--accent-gold)' : 'var(--accent-cyan)'};">
+                  #${idx + 1} · ${isAuto ? 'AUTO-PREVENTIVO' : 'MANUAL'}
+                </span>
+                <span class="text-xs font-bold truncate">${esc(bk.label)}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono" style="color: var(--text-muted);">
+                <span>📅 ${esc(dtStr)}</span>
+                <span>🌐 ${bk.stats?.langs ?? 0} idiomas · 📋 ${bk.stats?.items ?? 0} ítems · 📊 ${bk.stats?.reports ?? 0} reportes</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="restoreBackupFromChronology('${bk.id}')" class="btn-neon-cyan px-3 py-1.5 rounded-xl text-xs">
+                ↩ Restaurar
+              </button>
+              <button type="button" onclick="downloadSingleSnapshot('${bk.id}')" title="Descargar este respaldo en .json" class="px-2.5 py-1.5 rounded-xl vice-input text-xs font-bold hover:opacity-80">
+                📥
+              </button>
+              <button type="button" onclick="deleteBackupFromChronology('${bk.id}')" title="Eliminar respaldo equivocado" class="px-2.5 py-1.5 rounded-xl vice-input text-xs font-bold hover:opacity-80" style="color: var(--accent-pink);">
+                🗑️
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function isValidViceLangsBackup(parsed) {
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        return { ok: false, reason: 'El archivo JSON no tiene un formato de objeto válido.' };
+      }
+      // Detectar archivos de otras webs (EDR Freestyle, Hail Mary Study, Mente Clara)
+      if (parsed.entries || parsed.subjects || parsed.dailyLogs || parsed.cuadernillos) {
+        return { ok: false, reason: 'Archivo incompatible: este JSON pertenece a otra web, no a VICE LANGS.' };
+      }
+      if (!Array.isArray(parsed.languages) || parsed.languages.length === 0) {
+        return { ok: false, reason: 'El archivo no contiene una lista válida de idiomas de VICE LANGS.' };
+      }
+      const validLangs = parsed.languages.every(l => l && typeof l.id === 'string' && typeof l.name === 'string');
+      if (!validLangs) {
+        return { ok: false, reason: 'Estructura de idiomas corrupta o incompatible.' };
+      }
+      if (typeof parsed.itemsByDate !== 'object' && typeof parsed.weeklyTemplate !== 'object') {
+        return { ok: false, reason: 'Faltan los registros diarios o plantilla de VICE LANGS.' };
+      }
+      return { ok: true };
+    }
+
+    function exportBackupJSON() {
+      const payload = {
+        ...state,
+        app: 'vice-langs-tracker',
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ViceLangs_Backup_${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo JSON exportado.', '📥');
+    }
+
+    function exportBackupCSV() {
+      const headers = ['Fecha', 'Dia', 'Dia_Ligero', 'Idioma', 'Prioridad', 'Actividad', 'Franja', 'Estado', 'Minutos'];
+      const rows = [headers.join(',')];
+      const langMap = Object.fromEntries(state.languages.map(l => [l.id, l]));
+      const csvCell = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+
+      Object.keys(state.itemsByDate || {}).sort().forEach(iso => {
+        const dowName = DAY_NAMES_ES[parseISO(iso).getDay()];
+        const isLight = isDateLightDay(iso) ? 'Si' : 'No';
+        (state.itemsByDate[iso] || []).forEach(it => {
+          const lang = langMap[it.langId] || { name: 'Idioma', priority: 2 };
+          rows.push([
+            iso,
+            dowName,
+            isLight,
+            csvCell(lang.name),
+            lang.priority,
+            csvCell(it.title),
+            csvCell(it.slot || ''),
+            it.status || 'pending',
+            Number(it.minutes) || 0
+          ].join(','));
+        });
+      });
+
+      const blob = new Blob(['\uFEFF' + rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ViceLangs_Historial_${getTodayISO()}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Historial CSV exportado.', '📊');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const validation = isValidViceLangsBackup(parsed);
+          if (!validation.ok) {
+            showToast(validation.reason, '⛔');
+            event.target.value = '';
+            return;
+          }
+
+          // Guardar respaldo preventivo automático antes de sobrescribir
+          recordBackupSnapshot(`Auto · Antes de importar "${file.name}"`, 'auto');
+
+          state = Object.assign(buildInitialSeedState(), parsed);
+          state.app = 'vice-langs-tracker';
+          saveState(true);
+          applyTheme(state.theme || 'dark');
+          renderAll();
+          renderBackupChronology();
+          showToast('Respaldo importado (copia previa guardada en cronología).', '✅');
+        } catch (err) {
+          showToast('Error al leer el JSON: archivo dañado o inválido.', '⚠️');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    /* =========================================================================
        TEMA CLARO (VICE CITY SUNSET) / OSCURO (LEONIDA NEON)
        ========================================================================= */
     function applyTheme(theme) {
@@ -1394,16 +1796,17 @@
       const label = document.getElementById('theme-label');
       if (theme === 'dark') {
         icon.textContent = '☀️';
-        label.textContent = 'Sunset Claro';
+        label.textContent = 'Sunset';
       } else {
         icon.textContent = '🌙';
-        label.textContent = 'Leonida Neon';
+        label.textContent = 'Neon';
       }
-      saveState();
+      saveState(false);
     }
 
     function toggleTheme() {
       applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+      saveState(true);
     }
 
     /* =========================================================================
@@ -1434,6 +1837,7 @@
 
       if (tab === 'rutina') renderWeeklyTemplateView();
       if (tab === 'reportes') renderReportsTab();
+      if (tab === 'respaldos') renderBackupChronology();
     }
 
     /* =========================================================================
@@ -1673,7 +2077,7 @@
     }
 
     /* =========================================================================
-       PLANTILLA SEMANAL & EDICIÓN EN LOTE ("CAMBIAR VARIOS") (PASO 2)
+       PLANTILLA SEMANAL & EDICIÓN EN LOTE ("CAMBIAR VARIOS")
        ========================================================================= */
     function toggleBatchDow(dow) {
       if (selectedBatchDows.has(dow)) selectedBatchDows.delete(dow);
@@ -1960,7 +2364,7 @@
     }
 
     /* =========================================================================
-       MODO RESCATE ANTE IMPREVISTOS DE ÚLTIMO MOMENTO (PASO 2)
+       MODO RESCATE ANTE IMPREVISTOS DE ÚLTIMO MOMENTO
        ========================================================================= */
     let currentRescueAnalysis = null;
 
@@ -2154,7 +2558,7 @@
     }
 
     /* =========================================================================
-       PASO 3: OBJETIVOS TRIMESTRALES, REPORTES POR PERÍODO Y SKILL DUAL A/B
+       OBJETIVOS TRIMESTRALES, REPORTES POR PERÍODO Y SKILL DUAL A/B
        ========================================================================= */
     function openGoalEditorModal() {
       populateLanguageDropdown('ge-lang-select', getSortedLanguages()[0]?.id);
@@ -2438,7 +2842,6 @@ Recuerda:
         const pkg = extractJsonFromText(raw);
         if (!pkg || typeof pkg !== 'object') throw new Error('JSON invalido');
 
-        // Guardar snapshot para permitir Deshacer Parte A
         state.lastPartASnapshot = {
           languages: JSON.parse(JSON.stringify(state.languages)),
           weeklyTemplate: JSON.parse(JSON.stringify(state.weeklyTemplate)),
@@ -2504,7 +2907,6 @@ Recuerda:
           }
         });
 
-        // Guardar Parte B (Sugerencias personales evaluables)
         const adviceIncoming = Array.isArray(pkg.personalAdvice) ? pkg.personalAdvice : [];
         let adviceAdded = 0;
         adviceIncoming.forEach(item => {
@@ -2523,7 +2925,6 @@ Recuerda:
           }
         });
 
-        // Guardar entrada en Bitacora Cronologica de Reportes
         const bounds = getReportDateBounds();
         const currentMetrics = computePeriodMetrics(bounds.start, bounds.end);
 
@@ -2593,7 +2994,6 @@ Recuerda:
     }
 
     function renderReportsTab() {
-      // 1. Botones de rango
       ['week', 'month', 'bimonth', 'quarter', 'custom'].forEach(r => {
         const btn = document.getElementById(`rep-rng-${r}`);
         if (!btn) return;
@@ -2608,7 +3008,6 @@ Recuerda:
 
       document.getElementById('undo-part-a-btn').classList.toggle('hidden', !state.lastPartASnapshot);
 
-      // 2. Renderizar Objetivos Trimestrales y Mini-Objetivos
       const goalsBox = document.getElementById('quarterly-goals-container');
       const langMap = Object.fromEntries(state.languages.map(l => [l.id, l]));
 
@@ -2653,7 +3052,6 @@ Recuerda:
         }).join('');
       }
 
-      // 3. Renderizar Comparativa Antes / Despues
       const bounds = getReportDateBounds();
       const cur = computePeriodMetrics(bounds.start, bounds.end);
       const prev = state.reportsHistory?.[0]?.metricsSnapshot || null;
@@ -2698,7 +3096,6 @@ Recuerda:
         </div>
       `;
 
-      // 4. Renderizar Sugerencias Personales (Parte B)
       const advContainer = document.getElementById('personal-advice-container');
       if (!state.personalAdvice || state.personalAdvice.length === 0) {
         advContainer.innerHTML = `<div class="text-xs py-4 px-4 rounded-2xl vice-elevated" style="color: var(--text-muted);">Aun no hay sugerencias personales guardadas. Cuando importes un diagnostico de Gemini, apareceran aqui para que las evalues.</div>`;
@@ -2722,7 +3119,6 @@ Recuerda:
         `).join('');
       }
 
-      // 5. Renderizar Bitacora Cronologica de Reportes
       const histBox = document.getElementById('reports-history-container');
       if (!state.reportsHistory || state.reportsHistory.length === 0) {
         histBox.innerHTML = `<div class="text-xs py-4 px-4 rounded-2xl vice-elevated" style="color: var(--text-muted);">Tu historial de analisis esta vacio. Genera tu primer reporte arriba y pega la respuesta de Gemini.</div>`;
@@ -3257,6 +3653,7 @@ Recuerda:
       document.getElementById('selected-date-input').value = selectedDate;
       document.getElementById('checklist-date-badge').textContent = `${dayName} ${formattedDate}`;
       document.getElementById('header-lang-count').textContent = state.languages.length;
+      updateBackupCountBadges();
 
       const isToday = selectedDate === getTodayISO();
       const isLight = isDateLightDay(selectedDate);
@@ -3277,7 +3674,6 @@ Recuerda:
         ? `Prioridad #1: ${topLang.flag} ${topLang.name}`
         : 'Agrega un idioma';
 
-      // Banner de Rescate activo
       const activeRescue = state.rescuesByDate?.[selectedDate];
       const rescueBanner = document.getElementById('rescue-active-banner');
       if (activeRescue) {
@@ -3288,7 +3684,6 @@ Recuerda:
         rescueBanner.classList.add('hidden');
       }
 
-      // Día Ligero UI
       const lightBtn = document.getElementById('light-day-toggle-btn');
       const lightBanner = document.getElementById('light-day-banner');
       if (isLight) {
@@ -3305,7 +3700,6 @@ Recuerda:
         lightBanner.classList.add('hidden');
       }
 
-      // Recordatorios activos (Parte B) en Hoy
       const activeAdvice = (state.personalAdvice || []).filter(a => a.evalStatus === 'Aún probando' || a.evalStatus === 'Funcionó');
       const hoyAdvCard = document.getElementById('hoy-personal-advice-card');
       const hoyAdvList = document.getElementById('hoy-personal-advice-list');
@@ -3321,14 +3715,12 @@ Recuerda:
         hoyAdvCard.classList.add('hidden');
       }
 
-      // Filtro de idiomas en barra
       const filterLangSel = document.getElementById('filter-lang-select');
       const prevFilterLang = filterLangSel.value || 'ALL';
       filterLangSel.innerHTML = `<option value="ALL">🌐 Todos los idiomas</option>` +
         sortedLangs.map(l => `<option value="${l.id}">${esc(l.flag)} ${esc(l.name)}</option>`).join('');
       filterLangSel.value = sortedLangs.some(l => l.id === prevFilterLang) ? prevFilterLang : 'ALL';
 
-      // Resumen de tiempo por idioma hoy
       const summaryBox = document.getElementById('today-language-summary');
       summaryBox.innerHTML = sortedLangs.map(lang => {
         const lItems = items.filter(i => i.langId === lang.id);
@@ -3352,44 +3744,7 @@ Recuerda:
       renderChecklist();
       if (activeTab === 'rutina') renderWeeklyTemplateView();
       if (activeTab === 'reportes') renderReportsTab();
-    }
-
-    /* =========================================================================
-       EXPORTACIÓN / IMPORTACIÓN RÁPIDA DE RESPALDO JSON (BASE PARA PASO 4)
-       ========================================================================= */
-    function exportBackupJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ViceLangs_Backup_${getTodayISO()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Respaldo JSON descargado.', '📥');
-    }
-
-    function importBackupJSON(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (!parsed || !Array.isArray(parsed.languages)) {
-            showToast('Este archivo JSON no pertenece a Vice Langs.', '⛔');
-            return;
-          }
-          state = Object.assign(buildInitialSeedState(), parsed);
-          saveState();
-          applyTheme(state.theme || 'dark');
-          renderAll();
-          showToast('Respaldo importado con éxito.', '✅');
-        } catch (err) {
-          showToast('Error al leer el archivo JSON.', '⚠️');
-        }
-        event.target.value = '';
-      };
-      reader.readAsText(file);
+      if (activeTab === 'respaldos') renderBackupChronology();
     }
 
     // Boot
@@ -3397,6 +3752,277 @@ Recuerda:
     ensureDateInitializedFromTemplate(selectedDate);
     switchTab('hoy');
     renderAll();
+    window.viceAppReady = true;
+    window.dispatchEvent(new Event('vice-app-ready'));
+  </script>
+
+  <!-- ======================================================================= -->
+  <!-- PASO 4B: SINCRONIZACIÓN EN LA NUBE CON FIREBASE (AUTH + FIRESTORE)      -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js';
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult,
+      signOut, onAuthStateChanged
+    } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js';
+    import {
+      getFirestore, doc, getDoc, setDoc
+    } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js';
+
+    // 1. Pega aquí tu firebaseConfig (o configúralo desde la pestaña "Nube" en la web)
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_PROYECTO.firebaseapp.com",
+      projectId: "TU_PROYECTO",
+      storageBucket: "TU_PROYECTO.firebasestorage.app",
+      messagingSenderId: "TU_SENDER_ID",
+      appId: "TU_APP_ID"
+    };
+
+    function getActiveFirebaseConfig() {
+      try {
+        const saved = localStorage.getItem(FB_CUSTOM_CFG_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+        }
+      } catch (e) {}
+      return DEFAULT_FIREBASE_CONFIG;
+    }
+
+    const fbConfig = getActiveFirebaseConfig();
+    const isConfigured = fbConfig && fbConfig.apiKey && !String(fbConfig.apiKey).startsWith('TU_');
+
+    let fbAuth = null;
+    let fbDb = null;
+    let fbProvider = null;
+    let currentUser = null;
+    let syncDebounce = null;
+    let lastAckAt = Number(localStorage.getItem('vice_langs_fb_ack_v1') || 0);
+
+    function setCloudUI(statusMode, detailMsg = '') {
+      const dot = document.getElementById('header-sync-dot');
+      const lbl = document.getElementById('header-sync-label');
+      const pill = document.getElementById('cloud-status-pill');
+      const accText = document.getElementById('fb-account-text');
+      const loginBtn = document.getElementById('fb-login-btn');
+      const loggedBox = document.getElementById('fb-logged-actions');
+      const headerGoogleLbl = document.getElementById('header-google-label');
+
+      const modes = {
+        unconfigured: { dotCls: 'bg-amber-400', short: 'Configurar nube', pillTxt: '⚙️ Pendiente de credenciales Firebase' },
+        local: { dotCls: 'bg-amber-400', short: 'Solo local', pillTxt: '🟡 Solo en este navegador (sin sesión)' },
+        syncing: { dotCls: 'bg-cyan-400 animate-pulse', short: 'Sincronizando…', pillTxt: '🔄 Sincronizando con Firestore…' },
+        synced: { dotCls: 'bg-emerald-400', short: 'En la nube', pillTxt: '🟢 Guardado en la nube' },
+        error: { dotCls: 'bg-rose-500', short: 'Error nube', pillTxt: '🔴 Error de sincronización' }
+      };
+
+      const cfg = modes[statusMode] || modes.local;
+      if (dot) dot.className = `w-2 h-2 rounded-full ${cfg.dotCls}`;
+      if (lbl) lbl.textContent = cfg.short;
+      if (pill) pill.textContent = cfg.pillTxt;
+
+      if (currentUser) {
+        if (loginBtn) loginBtn.classList.add('hidden');
+        if (loggedBox) loggedBox.classList.remove('hidden');
+        if (headerGoogleLbl) headerGoogleLbl.textContent = (currentUser.displayName || currentUser.email || 'Cuenta').split(' ')[0];
+        if (accText) {
+          accText.innerHTML = `Conectado como <strong>${esc(currentUser.email || currentUser.displayName || 'Usuario')}</strong> · ${esc(detailMsg || cfg.pillTxt)}`;
+        }
+      } else {
+        if (loginBtn) loginBtn.classList.remove('hidden');
+        if (loggedBox) loggedBox.classList.add('hidden');
+        if (headerGoogleLbl) headerGoogleLbl.textContent = 'Google';
+        if (accText) {
+          accText.innerHTML = detailMsg
+            ? `<span style="color: var(--accent-pink);">${esc(detailMsg)}</span>`
+            : (isConfigured
+                ? 'Firebase listo. Pulsa <strong>Iniciar sesión con Google</strong> para sincronizar tus dispositivos.'
+                : 'Firebase aún no tiene credenciales. Pulsa <strong>⚙️ Configurar credenciales Firebase</strong> a la derecha y pega tu <code class="font-mono">firebaseConfig</code>.');
+        }
+      }
+    }
+
+    function describeFbError(err) {
+      const code = err?.code || '';
+      if (code === 'auth/unauthorized-domain') {
+        return `Dominio no autorizado (${window.location.hostname}). Agrégalo en Firebase Console → Authentication → Settings → Authorized domains.`;
+      }
+      if (code === 'permission-denied') {
+        return 'Permiso denegado en Firestore. Revisa las reglas de seguridad de viceLangsUsers/{userId}.';
+      }
+      return err?.message || 'Error conectando con Firebase.';
+    }
+
+    async function pushOrPullCloud(forcePull = false) {
+      if (!currentUser || !fbDb) return false;
+      setCloudUI('syncing');
+      try {
+        const ref = doc(fbDb, 'viceLangsUsers', currentUser.uid);
+        const snap = await getDoc(ref);
+        const cloudData = snap.exists() ? snap.data() : null;
+        const cloudUpdatedAt = Number(cloudData?.updatedAt || 0);
+
+        if (cloudData && cloudData.state && (forcePull || (cloudUpdatedAt > dataUpdatedAt && dataUpdatedAt <= lastAckAt))) {
+          // La nube tiene datos más recientes: guardar respaldo local preventivo y aplicar
+          recordBackupSnapshot('Auto · Antes de descargar de Firebase', 'auto');
+          state = Object.assign(buildInitialSeedState(), cloudData.state);
+          saveState(false, cloudUpdatedAt);
+          lastAckAt = cloudUpdatedAt;
+          localStorage.setItem('vice_langs_fb_ack_v1', String(lastAckAt));
+          applyTheme(state.theme || 'dark');
+          renderAll();
+          setCloudUI('synced', `Descargado de la nube (${new Date().toLocaleTimeString()})`);
+          return true;
+        } else {
+          // Subir estado local actual a Firestore
+          const ts = dataUpdatedAt || Date.now();
+          await setDoc(ref, {
+            email: currentUser.email || '',
+            updatedAt: ts,
+            state: JSON.parse(JSON.stringify(state))
+          }, { merge: true });
+          dataUpdatedAt = ts;
+          lastAckAt = ts;
+          localStorage.setItem(UPDATED_AT_KEY, String(ts));
+          localStorage.setItem('vice_langs_fb_ack_v1', String(lastAckAt));
+          setCloudUI('synced', `Sincronizado (${new Date().toLocaleTimeString()})`);
+          return true;
+        }
+      } catch (err) {
+        console.error('[Firebase Sync Error]', err);
+        setCloudUI('error', describeFbError(err));
+        return false;
+      }
+    }
+
+    window.viceCloudSync = {
+      schedule() {
+        if (!currentUser || !fbDb) return;
+        clearTimeout(syncDebounce);
+        setCloudUI('syncing');
+        syncDebounce = setTimeout(() => pushOrPullCloud(false), 1000);
+      }
+    };
+
+    window.firebaseLoginGoogle = async function () {
+      if (!isConfigured || !fbAuth) {
+        switchTab('respaldos');
+        document.getElementById('fb-config-box').classList.remove('hidden');
+        showToast('Configura primero tus credenciales de Firebase aquí.', '⚙️');
+        return;
+      }
+      try {
+        await signInWithPopup(fbAuth, fbProvider);
+      } catch (err) {
+        if (err?.code === 'auth/popup-blocked') {
+          await signInWithRedirect(fbAuth, fbProvider);
+          return;
+        }
+        const msg = describeFbError(err);
+        setCloudUI('error', msg);
+        showToast(msg, '⚠️');
+      }
+    };
+
+    window.firebaseLogout = async function () {
+      if (!fbAuth) return;
+      clearTimeout(syncDebounce);
+      await signOut(fbAuth);
+      currentUser = null;
+      setCloudUI('local');
+      showToast('Sesión de Google cerrada.', '👋');
+    };
+
+    window.firebaseSyncNow = async function () {
+      if (!currentUser) return;
+      const ok = await pushOrPullCloud(false);
+      if (ok) showToast('Sincronizado con Firebase Firestore.', '☁️');
+    };
+
+    window.firebaseRecoverFromCloud = async function () {
+      if (!currentUser) return;
+      const ok = await pushOrPullCloud(true);
+      if (ok) showToast('Datos recuperados desde la nube (copia previa guardada).', '⬇️');
+    };
+
+    window.toggleFirebaseConfigBox = function () {
+      const box = document.getElementById('fb-config-box');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) {
+        const cur = getActiveFirebaseConfig();
+        if (cur && !String(cur.apiKey).startsWith('TU_')) {
+          document.getElementById('fb-config-textarea').value = JSON.stringify(cur, null, 2);
+        }
+      }
+    };
+
+    window.saveFirebaseConfigFromUI = function () {
+      const raw = document.getElementById('fb-config-textarea').value.trim();
+      if (!raw) {
+        showToast('Pega el objeto firebaseConfig primero.', '⚠️');
+        return;
+      }
+      try {
+        // Extraer objeto aunque venga con "const firebaseConfig = ...;"
+        const first = raw.indexOf('{');
+        const last = raw.lastIndexOf('}');
+        if (first === -1 || last === -1) throw new Error('Sin llaves');
+        let objStr = raw.slice(first, last + 1);
+        // Normalizar claves sin comillas si las pegaron estilo JS literal
+        objStr = objStr.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+        const parsed = JSON.parse(objStr);
+        if (!parsed.apiKey || !parsed.projectId) {
+          throw new Error('Faltan apiKey o projectId');
+        }
+        localStorage.setItem(FB_CUSTOM_CFG_KEY, JSON.stringify(parsed));
+        showToast('Credenciales guardadas. Recargando para conectar...', '☁️');
+        setTimeout(() => window.location.reload(), 900);
+      } catch (e) {
+        showToast('Formato inválido. Copia el bloque { apiKey: "...", projectId: "..." }.', '⚠️');
+      }
+    };
+
+    window.resetFirebaseConfig = function () {
+      localStorage.removeItem(FB_CUSTOM_CFG_KEY);
+      showToast('Credenciales locales borradas. Recargando...', '🗑️');
+      setTimeout(() => window.location.reload(), 700);
+    };
+
+    function initFirebaseModule() {
+      if (!isConfigured) {
+        setCloudUI('unconfigured');
+        return;
+      }
+      try {
+        const appName = 'viceLangsFirebaseApp';
+        const fbApp = getApps().some(a => a.name === appName)
+          ? getApp(appName)
+          : initializeApp(fbConfig, appName);
+        fbAuth = getAuth(fbApp);
+        fbDb = getFirestore(fbApp);
+        fbProvider = new GoogleAuthProvider();
+        fbProvider.setCustomParameters({ prompt: 'select_account' });
+
+        getRedirectResult(fbAuth).catch(() => {});
+
+        onAuthStateChanged(fbAuth, async (user) => {
+          currentUser = user || null;
+          if (currentUser) {
+            setCloudUI('syncing');
+            await pushOrPullCloud(false);
+          } else {
+            setCloudUI('local');
+          }
+        });
+      } catch (err) {
+        console.error('[Firebase Init Error]', err);
+        setCloudUI('error', describeFbError(err));
+      }
+    }
+
+    if (window.viceAppReady) initFirebaseModule();
+    else window.addEventListener('vice-app-ready', initFirebaseModule, { once: true });
   </script>
 </body>
 </html>
