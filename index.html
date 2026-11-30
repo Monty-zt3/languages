@@ -217,6 +217,56 @@
       }
     }
 
+
+    /* =========================================================================
+       CALENDARIO PROPORCIONAL (08:30 -> 01:00) & ESTADOS VISUALES
+       ========================================================================= */
+    .cal-grid-lines {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        var(--border-subtle) 0px,
+        var(--border-subtle) 1px,
+        transparent 1px,
+        transparent 60px
+      );
+    }
+
+    .cal-stripe-alert {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 46, 147, 0.24),
+        rgba(255, 46, 147, 0.24) 8px,
+        rgba(251, 191, 36, 0.16) 8px,
+        rgba(251, 191, 36, 0.16) 16px
+      );
+      border: 1px dashed var(--accent-pink);
+    }
+
+    .cal-occupied-block {
+      background: repeating-linear-gradient(
+        135deg,
+        rgba(148, 163, 184, 0.14),
+        rgba(148, 163, 184, 0.14) 7px,
+        rgba(100, 116, 139, 0.06) 7px,
+        rgba(100, 116, 139, 0.06) 14px
+      );
+      border: 1px dashed rgba(148, 163, 184, 0.45);
+      color: var(--text-secondary);
+    }
+
+    .state-pill.active-cancelled {
+      background: rgba(148, 163, 184, 0.22);
+      border-color: #94A3B8;
+      color: #CBD5E1;
+      text-decoration: line-through;
+    }
+    [data-theme="light"] .state-pill.active-cancelled {
+      background: #E2E8F0;
+      border-color: #64748B;
+      color: #334155;
+      text-decoration: line-through;
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(236, 72, 153, 0.35); border-radius: 9999px; }
@@ -292,9 +342,12 @@
 
     <!-- NAVEGACIÓN DE PESTAÑAS (ESCRITORIO) -->
     <nav class="hidden md:block border-t" style="border-color: var(--border-subtle);">
-      <div class="max-w-6xl mx-auto px-4 flex items-center gap-2 py-1.5">
-        <button type="button" onclick="switchTab('hoy')" id="desk-tab-hoy" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
+      <div class="max-w-6xl mx-auto px-4 flex items-center gap-1.5 py-1.5 overflow-x-auto">
+        <button type="button" onclick="switchTab('hoy')" id="desk-tab-hoy" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shrink-0">
           <span>✅</span> Hoy · Checklist &amp; Cronómetro
+        </button>
+        <button type="button" onclick="switchTab('calendario')" id="desk-tab-calendario" class="nav-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 shrink-0">
+          <span>📅</span> Calendario
         </button>
         <button type="button" onclick="switchTab('rutina')" id="desk-tab-rutina" class="nav-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2">
           <span>🗓️</span> Plantilla Semanal &amp; Modo Rescate
@@ -451,6 +504,7 @@
               <button type="button" onclick="setStatusFilter('done')" id="filter-st-done" class="filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition">✓ Hechos</button>
               <button type="button" onclick="setStatusFilter('partial')" id="filter-st-partial" class="filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition">◐ A medias</button>
               <button type="button" onclick="setStatusFilter('missed')" id="filter-st-missed" class="filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition">✕ No llegó</button>
+              <button type="button" onclick="setStatusFilter('cancelled')" id="filter-st-cancelled" class="filter-chip px-2.5 py-1 rounded-lg text-[11px] font-bold transition">🚫 Cancelado</button>
 
               <select id="filter-lang-select" onchange="setLangFilter(this.value)" class="ml-auto vice-input rounded-lg px-2.5 py-1 text-[11px] font-bold">
                 <option value="ALL">🌐 Todos los idiomas</option>
@@ -548,6 +602,68 @@
         </div>
       </div>
     </section>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 1B: CALENDARIO PROPORCIONAL (08:30 -> 01:00 DÍA SIGUIENTE)       -->
+    <!-- ===================================================================== -->
+    <section id="view-calendario" class="hidden space-y-4">
+      <div class="vice-card rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-xl p-1 vice-elevated">
+            <button type="button" onclick="setCalendarViewMode('day')" id="cal-mode-day" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
+              Día
+            </button>
+            <button type="button" onclick="setCalendarViewMode('week')" id="cal-mode-week" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
+              Semana
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="shiftCalendarPeriod(-1)" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold hover:opacity-80" title="Anterior">‹</button>
+            <span id="cal-period-label" class="px-2.5 py-1.5 rounded-xl vice-elevated text-xs font-mono font-bold">--</span>
+            <button type="button" onclick="shiftCalendarPeriod(1)" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold hover:opacity-80" title="Siguiente">›</button>
+            <button type="button" onclick="jumpCalendarToToday()" class="px-3 py-1.5 rounded-xl vice-elevated text-xs font-bold hover:opacity-80">Hoy</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="cal-planned-vs-done" class="text-xs font-mono font-bold px-3 py-1.5 rounded-xl vice-elevated" style="color: var(--accent-cyan);">
+            Planeado 0m · Hecho 0m
+          </span>
+
+          <button type="button" onclick="toggleCalendarOccupied()" id="cal-occupied-toggle-btn" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition">
+            ⛔ Ocupados: ON
+          </button>
+
+          <button type="button" onclick="openSundayImportModal()" class="btn-neon-primary px-3.5 py-2 rounded-xl text-xs flex items-center gap-1.5">
+            <span>📥</span>
+            <span>Importar Semana del Domingo</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Leyenda compacta de colores por idioma y estado -->
+      <div class="vice-card rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="font-mono uppercase opacity-75">Idiomas:</span>
+          <span class="inline-flex items-center gap-1.5 font-bold"><span class="w-2.5 h-2.5 rounded-full" style="background:#FF2E93;"></span>P1 Italiano</span>
+          <span class="inline-flex items-center gap-1.5 font-bold"><span class="w-2.5 h-2.5 rounded-full" style="background:#22D3EE;"></span>P2 Inglés</span>
+          <span class="inline-flex items-center gap-1.5 font-bold"><span class="w-2.5 h-2.5 rounded-full" style="background:#FF8A3D;"></span>P3 Español</span>
+          <span class="inline-flex items-center gap-1.5 font-bold"><span class="w-2.5 h-2.5 rounded-full" style="background:#A855F7;"></span>P4+</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2.5 font-mono" style="color: var(--text-muted);">
+          <span>■ Hecho</span>
+          <span>◫ Pendiente</span>
+          <span>┄ A medias</span>
+          <span>! No llegó</span>
+          <span class="line-through">Cancelado</span>
+        </div>
+      </div>
+
+      <!-- Contenedor de la línea temporal proporcional (08:30 -> 01:00) -->
+      <div id="calendar-timeline-container" class="vice-card rounded-3xl p-3 sm:p-4 overflow-x-auto"></div>
+    </section>
+
 
     <!-- ===================================================================== -->
     <!-- VISTA 2: PLANTILLA SEMANAL EN LOTE & MODO RESCATE (PASO 2)             -->
@@ -924,10 +1040,14 @@
   <!-- BARRA DE NAVEGACIÓN INFERIOR EN MÓVIL (PULGAR FIRST)                    -->
   <!-- ======================================================================= -->
   <nav class="md:hidden fixed bottom-0 left-0 right-0 z-30 border-t backdrop-blur-lg" style="background-color: color-mix(in srgb, var(--bg-surface) 94%, transparent); border-color: var(--border-subtle); padding-bottom: env(safe-area-inset-bottom, 0px);">
-    <div class="grid grid-cols-4 h-16">
+    <div class="grid grid-cols-5 h-16">
       <button type="button" onclick="switchTab('hoy')" id="mob-tab-hoy" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold">
         <span class="text-lg leading-none">✅</span>
         <span>Hoy</span>
+      </button>
+      <button type="button" onclick="switchTab('calendario')" id="mob-tab-calendario" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold">
+        <span class="text-lg leading-none">📅</span>
+        <span>Calendario</span>
       </button>
       <button type="button" onclick="switchTab('rutina')" id="mob-tab-rutina" class="mob-nav-btn flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold">
         <span class="text-lg leading-none">🗓️</span>
@@ -1058,11 +1178,12 @@
 
       <div>
         <label class="block text-xs font-bold mb-1.5" style="color: var(--text-secondary);">Estado</label>
-        <div class="grid grid-cols-4 gap-1.5">
-          <button type="button" id="ie-st-pending" onclick="setItemEditorStatus('pending')" class="state-pill text-[11px]">⏳ Pend.</button>
-          <button type="button" id="ie-st-done" onclick="setItemEditorStatus('done')" class="state-pill text-[11px]">✓ Hecho</button>
-          <button type="button" id="ie-st-partial" onclick="setItemEditorStatus('partial')" class="state-pill text-[11px]">◐ Medias</button>
-          <button type="button" id="ie-st-missed" onclick="setItemEditorStatus('missed')" class="state-pill text-[11px]">✕ No llegó</button>
+        <div class="grid grid-cols-5 gap-1">
+          <button type="button" id="ie-st-pending" onclick="setItemEditorStatus('pending')" class="state-pill text-[10px] px-1.5">⏳ Pend.</button>
+          <button type="button" id="ie-st-done" onclick="setItemEditorStatus('done')" class="state-pill text-[10px] px-1.5">✓ Hecho</button>
+          <button type="button" id="ie-st-partial" onclick="setItemEditorStatus('partial')" class="state-pill text-[10px] px-1.5">◐ Medias</button>
+          <button type="button" id="ie-st-missed" onclick="setItemEditorStatus('missed')" class="state-pill text-[10px] px-1.5">✕ No llegó</button>
+          <button type="button" id="ie-st-cancelled" onclick="setItemEditorStatus('cancelled')" class="state-pill text-[10px] px-1.5">🚫 Canc.</button>
         </div>
       </div>
 
@@ -1285,6 +1406,194 @@
     </div>
   </div>
 
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 7: ACCIÓN RÁPIDA SOBRE BLOQUE DE IDIOMA EN CALENDARIO            -->
+  <!-- ======================================================================= -->
+  <div id="cal-lang-block-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="vice-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 border-2" style="border-color: var(--border-strong);">
+      <div class="flex items-center justify-between">
+        <div>
+          <span id="clb-date-badge" class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(34,211,238,0.16); color: var(--accent-cyan);">
+            BLOQUE EN ESTA FECHA
+          </span>
+          <h3 class="font-gta text-2xl mt-1">AJUSTAR BLOQUE DE IDIOMA</h3>
+        </div>
+        <button type="button" onclick="closeCalLangBlockModal()" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <input type="hidden" id="clb-date" value="" />
+      <input type="hidden" id="clb-item-id" value="" />
+
+      <div>
+        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Título del bloque</label>
+        <input type="text" id="clb-title-input" class="vice-input w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Inicio (HH:MM)</label>
+          <input type="time" id="clb-start-input" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Fin (HH:MM)</label>
+          <input type="time" id="clb-end-input" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs font-bold" />
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-bold mb-1.5" style="color: var(--text-secondary);">Estado en esta fecha</label>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <button type="button" id="clb-st-done" onclick="setCalBlockModalStatus('done')" class="state-pill text-[11px]">✓ Hecho</button>
+          <button type="button" id="clb-st-partial" onclick="setCalBlockModalStatus('partial')" class="state-pill text-[11px]">◐ A medias</button>
+          <button type="button" id="clb-st-missed" onclick="setCalBlockModalStatus('missed')" class="state-pill text-[11px]">✕ No llegó</button>
+          <button type="button" id="clb-st-cancelled" onclick="setCalBlockModalStatus('cancelled')" class="state-pill text-[11px]">🚫 Cancelado</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+        <button type="button" onclick="launchStopwatchFromCalBlock()" class="btn-neon-cyan py-3 rounded-2xl text-xs flex items-center justify-center gap-1.5">
+          <span>⏱️</span>
+          <span>Iniciar Cronómetro Libre</span>
+        </button>
+        <button type="button" onclick="saveCalLangBlockChanges()" class="btn-neon-primary py-3 rounded-2xl text-xs">
+          Guardar en esta fecha
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 8: BLOQUE OCUPADO FLEXIBLE EN CALENDARIO                        -->
+  <!-- ======================================================================= -->
+  <div id="cal-occupied-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="vice-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 border-2" style="border-color: var(--border-strong);">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(148,163,184,0.22); color: var(--text-secondary);">
+            FRANJA OCUPADA · SOLO ESTA FECHA
+          </span>
+          <h3 id="cocc-modal-title" class="font-gta text-2xl mt-1">EDITAR BLOQUE OCUPADO</h3>
+        </div>
+        <button type="button" onclick="closeCalOccupiedModal()" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <input type="hidden" id="cocc-date" value="" />
+      <input type="hidden" id="cocc-id" value="" />
+
+      <div>
+        <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Motivo / Actividad ocupada</label>
+        <input type="text" id="cocc-title-input" placeholder="Ej. Calistenia, Biblioteca, Cena..." class="vice-input w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold" />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Inicio</label>
+          <input type="time" id="cocc-start-input" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold mb-1" style="color: var(--text-secondary);">Fin</label>
+          <input type="time" id="cocc-end-input" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs font-bold" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <button type="button" id="cocc-free-btn" onclick="freeOccupiedBlockForDate()" class="px-3.5 py-2.5 rounded-xl border text-xs font-bold" style="border-color: var(--accent-cyan); color: var(--accent-cyan);">
+          🕊️ Liberar espacio (solo esta fecha)
+        </button>
+        <button type="button" onclick="saveCalOccupiedBlock()" class="btn-neon-primary px-4 py-2.5 rounded-xl text-xs">
+          Guardar horario
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 9: MENÚ DIRECTO AL TOCAR UNA FRANJA HORARIA VACÍA EN CALENDARIO -->
+  <!-- ======================================================================= -->
+  <div id="cal-empty-slot-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="vice-card w-full sm:max-w-md rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 border-2" style="border-color: var(--border-strong);">
+      <div class="flex items-center justify-between">
+        <div>
+          <span id="ces-slot-badge" class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(34,211,238,0.16); color: var(--accent-cyan);">
+            FRANJA LIBRE
+          </span>
+          <h3 class="font-gta text-2xl mt-1">¿QUÉ QUIERES HACER EN ESTA FRANJA?</h3>
+        </div>
+        <button type="button" onclick="closeCalEmptySlotModal()" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <input type="hidden" id="ces-date" value="" />
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Hora inicio</label>
+          <input type="time" id="ces-start-input" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold mb-1" style="color: var(--text-secondary);">Hora fin</label>
+          <input type="time" id="ces-end-input" class="vice-input w-full rounded-xl px-3 py-2 font-mono text-xs font-bold" />
+        </div>
+      </div>
+
+      <div id="ces-lang-form" class="vice-elevated rounded-2xl p-3.5 space-y-2.5 border" style="border-color: var(--border-subtle);">
+        <div class="text-xs font-bold" style="color: var(--accent-cyan);">(1) + Añadir bloque de idioma aquí (solo en esta fecha)</div>
+        <select id="ces-lang-select" class="vice-input w-full rounded-xl px-3 py-2 text-xs font-bold"></select>
+        <input type="text" id="ces-title-input" placeholder="Ej. Freestyle ES/IT, Anki, Shadowing, Cinema VO..." class="vice-input w-full rounded-xl px-3 py-2 text-xs font-semibold" />
+        <button type="button" onclick="createLanguageBlockFromEmptySlot()" class="btn-neon-cyan w-full py-2.5 rounded-xl text-xs">
+          + Añadir bloque de idioma aquí
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <button type="button" onclick="markEmptySlotAsOccupied()" class="px-3.5 py-3 rounded-xl vice-elevated text-xs font-bold hover:opacity-90 flex items-center justify-center gap-1.5">
+          <span>⛔</span>
+          <span>Marcar franja ocupada</span>
+        </button>
+        <button type="button" onclick="triggerRescueFromEmptySlot()" class="px-3.5 py-3 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5" style="background: rgba(255,46,147,0.16); border-color: var(--accent-pink); color: var(--accent-pink);">
+          <span>🚨</span>
+          <span>Avisar imprevisto</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 10: IMPORTADOR PLAN SEMANAL DEL DOMINGO (.JSON O PEGAR TEXTO)     -->
+  <!-- ======================================================================= -->
+  <div id="sunday-import-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="vice-card w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl p-5 sm:p-6 space-y-4 max-h-[92vh] overflow-y-auto border-2" style="border-color: var(--border-strong);">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded" style="background: rgba(255,46,147,0.18); color: var(--accent-pink);">
+            DOMINGO · CARGA SEMANAL
+          </span>
+          <h3 class="font-gta text-2xl sm:text-3xl mt-1">IMPORTAR SEMANA DEL DOMINGO</h3>
+        </div>
+        <button type="button" onclick="closeSundayImportModal()" class="w-9 h-9 rounded-xl vice-elevated flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <p class="text-xs" style="color: var(--text-secondary);">
+        Sube un archivo <strong>.json</strong> o pega directamente el JSON con <code class="font-mono">days</code> (<code class="font-mono">YYYY-MM-DD</code>) o <code class="font-mono">daysByDow</code> (<code class="font-mono">1..0</code>), incluyendo <code class="font-mono">languageBlocks</code>, <code class="font-mono">occupiedBlocks</code> e <code class="font-mono">isLightDay</code>. Se guardará un respaldo automático en la cronología antes de aplicar.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <label class="btn-neon-cyan px-4 py-2 rounded-xl text-xs cursor-pointer">
+          📂 Cargar archivo .json
+          <input type="file" accept=".json" onchange="handleSundayJsonFile(event)" class="hidden" />
+        </label>
+        <button type="button" onclick="fillSampleSundayJson()" class="px-3 py-2 rounded-xl vice-elevated text-xs font-bold hover:opacity-80">
+          ✨ Insertar ejemplo JSON
+        </button>
+      </div>
+
+      <textarea id="sunday-json-textarea" rows="10" placeholder='{&#10;  "daysByDow": {&#10;    "1": {&#10;      "isLightDay": false,&#10;      "occupiedBlocks": [{ "title": "Calistenia", "startTime": "09:00", "endTime": "10:00" }],&#10;      "languageBlocks": [{ "language": "Italiano", "title": "Freestyle ES/IT", "startTime": "18:30", "endTime": "19:30" }]&#10;    }&#10;  }&#10;}' class="vice-input w-full rounded-2xl p-3.5 font-mono text-xs"></textarea>
+
+      <button type="button" onclick="applySundayWeekPlan()" class="btn-neon-primary w-full py-3.5 rounded-2xl text-sm">
+        ⚡ Guardar Respaldo y Aplicar Semana
+      </button>
+    </div>
+  </div>
+
   <!-- ======================================================================= -->
   <!-- JAVASCRIPT DEL SISTEMA (PASO 1 + PASO 2 + PASO 3 + PASO 4 COMPLETO)     -->
   <!-- ======================================================================= -->
@@ -1352,6 +1661,19 @@
         .replace(/'/g, '&#39;');
     }
 
+    function buildDefaultOccupiedForDow(dow) {
+      const base = [
+        { id: `occ_${dow}_des`, title: 'Desayuno', startTime: '10:00', endTime: '10:40' },
+        { id: `occ_${dow}_bib`, title: 'Biblioteca', startTime: '11:00', endTime: '13:30' },
+        { id: `occ_${dow}_alm`, title: 'Almuerzo', startTime: '14:00', endTime: '14:50' },
+        { id: `occ_${dow}_cen`, title: 'Cena', startTime: '21:15', endTime: '22:00' }
+      ];
+      if (dow === 1 || dow === 3 || dow === 5) {
+        base.unshift({ id: `occ_${dow}_cal`, title: 'Calistenia', startTime: '09:00', endTime: '10:00' });
+      }
+      return base;
+    }
+
     function buildDefaultWeeklyTemplate() {
       const tpl = {};
       WEEK_ORDER_DOW.forEach(dow => {
@@ -1360,6 +1682,11 @@
             isLight: true,
             blocks: [
               { id: `tpl_${dow}_1`, langId: 'lang_en', title: 'Repaso ligero Anki (10-15m)', startTime: '11:00', endTime: '11:15' }
+            ],
+            occupied: [
+              { id: `occ_${dow}_des`, title: 'Desayuno', startTime: '10:00', endTime: '10:40' },
+              { id: `occ_${dow}_alm`, title: 'Almuerzo', startTime: '14:00', endTime: '14:50' },
+              { id: `occ_${dow}_cen`, title: 'Cena', startTime: '21:15', endTime: '22:00' }
             ]
           };
         } else {
@@ -1371,7 +1698,11 @@
           if (dow === 2 || dow === 4 || dow === 6) {
             blocks.push({ id: `tpl_${dow}_4`, langId: 'lang_es', title: 'Contenido cultural colto / Freestyle', startTime: '15:30', endTime: '16:15' });
           }
-          tpl[dow] = { isLight: false, blocks };
+          tpl[dow] = {
+            isLight: false,
+            blocks,
+            occupied: buildDefaultOccupiedForDow(dow)
+          };
         }
       });
       return tpl;
@@ -1428,6 +1759,8 @@
         },
         lightDays: {},
         weeklyTemplate: defaultTpl,
+        occupiedByDate: {},
+        alertStripesByDate: {},
         rescuesByDate: {},
         rescuesHistory: [],
         quarterlyGoals: [
@@ -1479,6 +1812,8 @@
         if (!merged.weeklyTemplate || Object.keys(merged.weeklyTemplate).length === 0) {
           merged.weeklyTemplate = buildDefaultWeeklyTemplate();
         }
+        if (!merged.occupiedByDate) merged.occupiedByDate = {};
+        if (!merged.alertStripesByDate) merged.alertStripesByDate = {};
         if (!merged.rescuesByDate) merged.rescuesByDate = {};
         if (!Array.isArray(merged.rescuesHistory)) merged.rescuesHistory = [];
         if (!Array.isArray(merged.quarterlyGoals)) merged.quarterlyGoals = [];
@@ -1814,7 +2149,7 @@
        ========================================================================= */
     function switchTab(tab) {
       activeTab = tab;
-      ['hoy', 'rutina', 'reportes', 'respaldos'].forEach(t => {
+      ['hoy', 'calendario', 'rutina', 'reportes', 'respaldos'].forEach(t => {
         const view = document.getElementById(`view-${t}`);
         if (view) view.classList.toggle('hidden', t !== tab);
 
@@ -1835,6 +2170,7 @@
         }
       });
 
+      if (tab === 'calendario') renderCalendarView();
       if (tab === 'rutina') renderWeeklyTemplateView();
       if (tab === 'reportes') renderReportsTab();
       if (tab === 'respaldos') renderBackupChronology();
@@ -2731,6 +3067,7 @@
       const totalDone = allLangList.reduce((a, x) => a + x.done, 0);
       const totalPartial = allLangList.reduce((a, x) => a + x.partial, 0);
       const totalMissed = allLangList.reduce((a, x) => a + x.missed, 0);
+      // Se excluyen los ítems 'cancelled' del denominador para no penalizar cancelaciones externas
       const totalEvaluated = totalDone + totalPartial + totalMissed;
       const completionPct = totalEvaluated > 0 ? Math.round(((totalDone + totalPartial * 0.5) / totalEvaluated) * 100) : 0;
 
@@ -3224,7 +3561,7 @@ Recuerda:
 
     function setItemEditorStatus(st) {
       itemEditorStatus = st;
-      ['pending', 'done', 'partial', 'missed'].forEach(k => {
+      ['pending', 'done', 'partial', 'missed', 'cancelled'].forEach(k => {
         const btn = document.getElementById(`ie-st-${k}`);
         if (!btn) return;
         btn.className = 'state-pill text-[11px]';
@@ -3232,6 +3569,7 @@ Recuerda:
           if (k === 'done') btn.classList.add('active-done');
           else if (k === 'partial') btn.classList.add('active-partial');
           else if (k === 'missed') btn.classList.add('active-missed');
+          else if (k === 'cancelled') btn.classList.add('active-cancelled');
           else btn.style.borderColor = 'var(--accent-cyan)';
         } else {
           btn.style.borderColor = 'var(--border-subtle)';
@@ -3535,7 +3873,7 @@ Recuerda:
       const allItems = getItemsForDate(selectedDate);
       const sortedLangs = getSortedLanguages();
 
-      ['ALL', 'pending', 'done', 'partial', 'missed'].forEach(st => {
+      ['ALL', 'pending', 'done', 'partial', 'missed', 'cancelled'].forEach(st => {
         const btn = document.getElementById(`filter-st-${st}`);
         if (!btn) return;
         if (filterStatus === st) {
@@ -3605,7 +3943,10 @@ Recuerda:
                       ◐ A medias
                     </button>
                     <button type="button" onclick="setItemStatus('${item.id}', 'missed')" class="state-pill ${st === 'missed' ? 'active-missed' : ''}">
-                      ✕ No llegó a hacerse
+                      ✕ No llegó
+                    </button>
+                    <button type="button" onclick="setItemStatus('${item.id}', 'cancelled')" class="state-pill ${st === 'cancelled' ? 'active-cancelled' : ''}">
+                      🚫 Cancelado
                     </button>
                   </div>
                 </div>
@@ -3746,6 +4087,761 @@ Recuerda:
       if (activeTab === 'reportes') renderReportsTab();
       if (activeTab === 'respaldos') renderBackupChronology();
     }
+
+
+    /* =========================================================================
+       CALENDARIO PROPORCIONAL (08:30 -> 01:00 DÍA SIGUIENTE) & BLOQUES OCUPADOS
+       ========================================================================= */
+    const CAL_START_MINS = 8 * 60 + 30;  // 08:30 -> 510
+    const CAL_END_MINS   = 25 * 60;       // 01:00 día siguiente -> 1500 (24:00-25:00)
+    const CAL_TOTAL_MINS = CAL_END_MINS - CAL_START_MINS; // 990 mins
+    const CAL_PX_PER_MIN = 1.05; // 63px por hora
+
+    let calendarViewMode = window.innerWidth < 768 ? 'day' : 'week';
+    let showOccupiedInCalendar = true;
+    let calBlockModalStatus = 'pending';
+
+    function isOfficialLanguagePractice(title = '') {
+      const t = String(title).toLowerCase();
+      return (
+        t.includes('freestyle') ||
+        t.includes('battle in piazza') ||
+        t.includes('comitato') ||
+        (t.includes('italiano') && (t.includes('cinema') || t.includes('salida') || t.includes('uscita'))) ||
+        (t.includes('cinema') && t.includes('it'))
+      );
+    }
+
+    function getLanguageColorHex(lang) {
+      const prio = Number(lang?.priority) || 2;
+      if (prio === 1) return '#FF2E93'; // Magenta/Rosa P1
+      if (prio === 2) return '#22D3EE'; // Ciano P2
+      if (prio === 3) return '#FF8A3D'; // Naranja P3
+      return '#A855F7'; // Morado P4+
+    }
+
+    function ensureOccupiedForDate(iso) {
+      if (!state.occupiedByDate) state.occupiedByDate = {};
+      if (!Array.isArray(state.occupiedByDate[iso])) {
+        const dow = parseISO(iso).getDay();
+        const tplOcc = state.weeklyTemplate?.[dow]?.occupied || buildDefaultOccupiedForDow(dow);
+        state.occupiedByDate[iso] = tplOcc.map((o, i) => ({
+          id: `occ_${iso}_${i}_${Math.random().toString(36).slice(2, 5)}`,
+          title: o.title,
+          startTime: o.startTime,
+          endTime: o.endTime
+        }));
+        saveState(false);
+      }
+      return state.occupiedByDate[iso];
+    }
+
+    function getAlertStripesForDate(iso) {
+      if (!state.alertStripesByDate) state.alertStripesByDate = {};
+      return Array.isArray(state.alertStripesByDate[iso]) ? state.alertStripesByDate[iso] : [];
+    }
+
+    function setCalendarViewMode(mode) {
+      calendarViewMode = mode;
+      renderCalendarView();
+    }
+
+    function shiftCalendarPeriod(delta) {
+      const step = calendarViewMode === 'week' ? delta * 7 : delta;
+      selectedDate = addDaysISO(selectedDate, step);
+      ensureDateInitializedFromTemplate(selectedDate);
+      ensureOccupiedForDate(selectedDate);
+      renderAll();
+    }
+
+    function jumpCalendarToToday() {
+      selectedDate = getTodayISO();
+      ensureDateInitializedFromTemplate(selectedDate);
+      ensureOccupiedForDate(selectedDate);
+      renderAll();
+    }
+
+    function toggleCalendarOccupied() {
+      showOccupiedInCalendar = !showOccupiedInCalendar;
+      renderCalendarView();
+    }
+
+    function parseCalTimeMins(hhmm) {
+      if (!hhmm || !hhmm.includes(':')) return null;
+      const [h, m] = hhmm.split(':').map(Number);
+      if (Number.isNaN(h) || Number.isNaN(m)) return null;
+      let total = h * 60 + m;
+      // 00:00 a 01:00 se trata como 24:00 a 25:00 del día siguiente
+      if (h >= 0 && h <= 1 && total < CAL_START_MINS) {
+        total += 24 * 60;
+      }
+      return total;
+    }
+
+    function formatMinsToHHMM(totalMins) {
+      const norm = ((totalMins % (24 * 60)) + (24 * 60)) % (24 * 60);
+      const h = Math.floor(norm / 60);
+      const m = Math.floor(norm % 60);
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function extractBlockRangeMins(item) {
+      if (item.slot && item.slot.includes('-')) {
+        const [sRaw, eRaw] = item.slot.split('-').map(x => x.trim());
+        const s = parseCalTimeMins(sRaw);
+        const e = parseCalTimeMins(eRaw);
+        if (s !== null && e !== null) {
+          const endVal = e <= s ? e + 24 * 60 : e;
+          return { start: s, end: Math.max(s + 15, endVal) };
+        }
+      }
+      const dur = Math.max(15, Number(item.minutes) || 25);
+      return { start: 17 * 60, end: 17 * 60 + dur };
+    }
+
+    function layoutOverlappingEvents(events) {
+      const sorted = [...events].sort((a, b) => a.start - b.start || a.end - b.end);
+      const columnsEnd = [];
+      const placed = [];
+
+      sorted.forEach(ev => {
+        let colIdx = columnsEnd.findIndex(endMin => endMin <= ev.start);
+        if (colIdx === -1) {
+          colIdx = columnsEnd.length;
+          columnsEnd.push(ev.end);
+        } else {
+          columnsEnd[colIdx] = ev.end;
+        }
+        placed.push({ ...ev, col: colIdx });
+      });
+
+      placed.forEach(ev => {
+        const overlapping = placed.filter(other => Math.max(ev.start, other.start) < Math.min(ev.end, other.end));
+        const maxCol = Math.max(...overlapping.map(o => o.col), ev.col);
+        ev.colCount = maxCol + 1;
+      });
+
+      return placed;
+    }
+
+    function getWeekDatesMonSun(anchorISO) {
+      const d = parseISO(anchorISO);
+      const day = d.getDay();
+      const diffToMon = day === 0 ? -6 : 1 - day;
+      const monday = addDaysISO(anchorISO, diffToMon);
+      return Array.from({ length: 7 }, (_, i) => addDaysISO(monday, i));
+    }
+
+    function renderCalendarView() {
+      const container = document.getElementById('calendar-timeline-container');
+      if (!container) return;
+
+      const dayBtn = document.getElementById('cal-mode-day');
+      const weekBtn = document.getElementById('cal-mode-week');
+      if (dayBtn && weekBtn) {
+        if (calendarViewMode === 'day') {
+          dayBtn.style.background = 'linear-gradient(135deg, var(--accent-pink), var(--accent-orange))';
+          dayBtn.style.color = '#FFFFFF';
+          weekBtn.style.background = 'transparent';
+          weekBtn.style.color = 'var(--text-secondary)';
+        } else {
+          weekBtn.style.background = 'linear-gradient(135deg, var(--accent-pink), var(--accent-orange))';
+          weekBtn.style.color = '#FFFFFF';
+          dayBtn.style.background = 'transparent';
+          dayBtn.style.color = 'var(--text-secondary)';
+        }
+      }
+
+      const occBtn = document.getElementById('cal-occupied-toggle-btn');
+      if (occBtn) {
+        occBtn.textContent = showOccupiedInCalendar ? '⛔ Ocupados: ON' : '⛔ Ocupados: OFF';
+        occBtn.style.background = showOccupiedInCalendar ? 'rgba(34,211,238,0.16)' : 'var(--bg-elevated)';
+        occBtn.style.borderColor = showOccupiedInCalendar ? 'var(--accent-cyan)' : 'var(--border-subtle)';
+        occBtn.style.color = showOccupiedInCalendar ? 'var(--accent-cyan)' : 'var(--text-muted)';
+      }
+
+      const datesToShow = calendarViewMode === 'week' ? getWeekDatesMonSun(selectedDate) : [selectedDate];
+      const periodLabelEl = document.getElementById('cal-period-label');
+      if (periodLabelEl) {
+        if (datesToShow.length === 1) {
+          const d0 = datesToShow[0];
+          periodLabelEl.textContent = `${DAY_NAMES_ES[parseISO(d0).getDay()]} ${formatShortDate(d0)}`;
+        } else {
+          periodLabelEl.textContent = `${formatShortDate(datesToShow[0])} – ${formatShortDate(datesToShow[6])}`;
+        }
+      }
+
+      let plannedMins = 0;
+      let doneMins = 0;
+      datesToShow.forEach(iso => {
+        ensureDateInitializedFromTemplate(iso);
+        const dayItems = getItemsForDate(iso);
+        dayItems.forEach(it => {
+          if (it.status === 'cancelled') return;
+          const rng = extractBlockRangeMins(it);
+          const dur = Number(it.minutes) > 0 ? Number(it.minutes) : Math.max(15, rng.end - rng.start);
+          plannedMins += dur;
+          if (it.status === 'done') {
+            doneMins += Number(it.minutes) > 0 ? Number(it.minutes) : dur;
+          } else if (it.status === 'partial') {
+            doneMins += Math.round((Number(it.minutes) > 0 ? Number(it.minutes) : dur) * 0.5);
+          }
+        });
+      });
+
+      const pvsEl = document.getElementById('cal-planned-vs-done');
+      if (pvsEl) {
+        pvsEl.textContent = `Planeado ${plannedMins}m · Hecho ${doneMins}m`;
+      }
+
+      const totalHeightPx = Math.round(CAL_TOTAL_MINS * CAL_PX_PER_MIN);
+      const langMap = Object.fromEntries(state.languages.map(l => [l.id, l]));
+      const todayISO = getTodayISO();
+
+      const hourTicks = [];
+      for (let m = CAL_START_MINS; m <= CAL_END_MINS; m += 60) {
+        hourTicks.push(m);
+      }
+
+      const timeAxisHTML = hourTicks.map(m => {
+        const topPx = (m - CAL_START_MINS) * CAL_PX_PER_MIN;
+        const label = formatMinsToHHMM(m);
+        const suffix = m >= 24 * 60 ? ' (+1d)' : '';
+        return `<div style="position:absolute; top:${topPx - 8}px; right:8px; font-size:10px; font-family:'JetBrains Mono',monospace; color:var(--text-muted);">${label}${suffix}</div>`;
+      }).join('');
+
+      const now = new Date();
+      let nowMins = now.getHours() * 60 + now.getMinutes();
+      if (now.getHours() >= 0 && now.getHours() <= 1 && nowMins < CAL_START_MINS) {
+        nowMins += 24 * 60;
+      }
+      const nowTopPx = (nowMins >= CAL_START_MINS && nowMins <= CAL_END_MINS)
+        ? (nowMins - CAL_START_MINS) * CAL_PX_PER_MIN
+        : null;
+
+      const colsMinWidth = calendarViewMode === 'week' ? 'min-w-[820px]' : 'min-w-full';
+      const gridColsStyle = calendarViewMode === 'week'
+        ? 'grid-template-columns: 64px repeat(7, minmax(105px, 1fr));'
+        : 'grid-template-columns: 60px minmax(240px, 1fr);';
+
+      const headersHTML = datesToShow.map(iso => {
+        const dow = parseISO(iso).getDay();
+        const isToday = iso === todayISO;
+        const isLight = isDateLightDay(iso);
+        return `
+          <div class="px-2 py-2 border-b text-center" style="border-color: var(--border-subtle); background: ${isToday ? 'rgba(255,46,147,0.12)' : 'var(--bg-elevated)'};">
+            <div class="text-[11px] font-bold" style="color: ${isToday ? 'var(--accent-pink)' : 'var(--text-primary)'};">${DAY_NAMES_ES[dow].slice(0, 3).toUpperCase()} ${iso.slice(8, 10)}/${iso.slice(5, 7)}</div>
+            <div class="text-[10px] font-mono" style="color: ${isLight ? 'var(--accent-cyan)' : 'var(--text-muted)'};">${isToday ? '● HOY' : (isLight ? '🌴 Ligero' : 'Estándar')}</div>
+          </div>
+        `;
+      }).join('');
+
+      const dayColumnsHTML = datesToShow.map(iso => {
+        ensureDateInitializedFromTemplate(iso);
+        const dayItems = getItemsForDate(iso);
+        const occItems = showOccupiedInCalendar ? ensureOccupiedForDate(iso) : [];
+        const alertStripes = getAlertStripesForDate(iso);
+
+        const rawEvents = [];
+
+        dayItems.forEach(it => {
+          const rng = extractBlockRangeMins(it);
+          const clampedStart = Math.max(CAL_START_MINS, Math.min(CAL_END_MINS - 15, rng.start));
+          const clampedEnd = Math.max(clampedStart + 18, Math.min(CAL_END_MINS, rng.end));
+          const lang = langMap[it.langId] || { name: 'Idioma', flag: '🌐', priority: 2 };
+          const isOfficial = isOfficialLanguagePractice(it.title);
+          rawEvents.push({
+            kind: 'lang',
+            id: it.id,
+            date: iso,
+            title: it.title,
+            langName: lang.name,
+            langFlag: lang.flag,
+            color: getLanguageColorHex(lang),
+            status: it.status || 'pending',
+            isOfficial,
+            start: clampedStart,
+            end: clampedEnd,
+            timeLabel: `${formatMinsToHHMM(rng.start)}–${formatMinsToHHMM(rng.end)}`
+          });
+        });
+
+        occItems.forEach(oc => {
+          const s = parseCalTimeMins(oc.startTime);
+          const e = parseCalTimeMins(oc.endTime);
+          if (s === null || e === null) return;
+          const endVal = e <= s ? e + 24 * 60 : e;
+          const clampedStart = Math.max(CAL_START_MINS, Math.min(CAL_END_MINS - 15, s));
+          const clampedEnd = Math.max(clampedStart + 18, Math.min(CAL_END_MINS, endVal));
+          rawEvents.push({
+            kind: 'occupied',
+            id: oc.id,
+            date: iso,
+            title: oc.title || 'Ocupado',
+            start: clampedStart,
+            end: clampedEnd,
+            timeLabel: `${oc.startTime}–${oc.endTime}`
+          });
+        });
+
+        alertStripes.forEach(al => {
+          const s = parseCalTimeMins(al.startTime) ?? 18 * 60;
+          const e = parseCalTimeMins(al.endTime) ?? 21 * 60;
+          const endVal = e <= s ? e + 24 * 60 : e;
+          const clampedStart = Math.max(CAL_START_MINS, Math.min(CAL_END_MINS - 15, s));
+          const clampedEnd = Math.max(clampedStart + 20, Math.min(CAL_END_MINS, endVal));
+          rawEvents.push({
+            kind: 'alert',
+            id: al.id,
+            date: iso,
+            title: `🚨 ${al.reason || 'Imprevisto'}`,
+            start: clampedStart,
+            end: clampedEnd,
+            timeLabel: `${al.startTime}–${al.endTime}`
+          });
+        });
+
+        const laidOut = layoutOverlappingEvents(rawEvents);
+
+        const eventsHTML = laidOut.map(ev => {
+          const topPx = (ev.start - CAL_START_MINS) * CAL_PX_PER_MIN;
+          const heightPx = Math.max(22, (ev.end - ev.start) * CAL_PX_PER_MIN);
+          const widthPct = 100 / ev.colCount;
+          const leftPct = ev.col * widthPct;
+
+          if (ev.kind === 'alert') {
+            return `
+              <div onclick="event.stopPropagation(); openRescueModal();" title="${esc(ev.title)} (${esc(ev.timeLabel)})" class="cal-stripe-alert rounded-lg px-1.5 py-1 text-[10px] font-bold overflow-hidden cursor-pointer z-10" style="position:absolute; top:${topPx}px; height:${heightPx}px; left:calc(${leftPct}% + 2px); width:calc(${widthPct}% - 4px); color:var(--text-primary);">
+                <div class="truncate">${esc(ev.title)}</div>
+                <div class="font-mono text-[9px] opacity-80">${esc(ev.timeLabel)}</div>
+              </div>
+            `;
+          }
+
+          if (ev.kind === 'occupied') {
+            return `
+              <div onclick="event.stopPropagation(); openCalOccupiedModal('${iso}', '${ev.id}');" title="Ocupado: ${esc(ev.title)} (${esc(ev.timeLabel)})" class="cal-occupied-block rounded-lg px-1.5 py-1 text-[10px] font-semibold overflow-hidden cursor-pointer hover:opacity-90 z-10" style="position:absolute; top:${topPx}px; height:${heightPx}px; left:calc(${leftPct}% + 2px); width:calc(${widthPct}% - 4px);">
+                <div class="truncate">⛔ ${esc(ev.title)}</div>
+                <div class="font-mono text-[9px] opacity-75">${esc(ev.timeLabel)}</div>
+              </div>
+            `;
+          }
+
+          const st = ev.status;
+          let bgStyle = `background: color-mix(in srgb, ${ev.color} 20%, var(--bg-surface));`;
+          let borderStyle = `1.5px solid ${ev.color}`;
+
+          if (st === 'done') {
+            bgStyle = `background: color-mix(in srgb, ${ev.color} 82%, #0c0a18); color: #FFFFFF;`;
+            borderStyle = `1.5px solid ${ev.color}`;
+          } else if (st === 'partial') {
+            bgStyle = `background: color-mix(in srgb, ${ev.color} 26%, var(--bg-surface));`;
+            borderStyle = `1.5px dashed ${ev.color}`;
+          } else if (st === 'missed') {
+            bgStyle = `background: rgba(255, 46, 147, 0.24);`;
+            borderStyle = `2px solid #FF2E93`;
+          } else if (st === 'cancelled') {
+            bgStyle = `background: rgba(148, 163, 184, 0.16); opacity: 0.65;`;
+            borderStyle = `1px solid #94A3B8`;
+          }
+
+          return `
+            <div onclick="event.stopPropagation(); openCalLangBlockModal('${iso}', '${ev.id}');" title="${esc(ev.langFlag)} ${esc(ev.langName)}: ${esc(ev.title)} (${esc(ev.timeLabel)})" class="z-20 rounded-lg px-1.5 py-1 text-[10px] overflow-hidden cursor-pointer hover:brightness-110 transition shadow-xs" style="position:absolute; top:${topPx}px; height:${heightPx}px; left:calc(${leftPct}% + 2px); width:calc(${widthPct}% - 4px); ${bgStyle} border:${borderStyle};">
+              <div class="font-bold truncate ${st === 'cancelled' ? 'line-through' : ''}">
+                ${esc(ev.langFlag)} ${esc(ev.title)}${ev.isOfficial ? ' 🎯' : ''}
+              </div>
+              <div class="font-mono text-[9px] opacity-85 truncate">
+                ${esc(ev.timeLabel)} ${st === 'done' ? '· ✓' : (st === 'partial' ? '· ◐' : (st === 'missed' ? '· ✕' : (st === 'cancelled' ? '· 🚫' : '')))}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const liveLineHTML = (iso === todayISO && nowTopPx !== null)
+          ? `<div style="position:absolute; top:${nowTopPx}px; left:0; right:0; height:2px; background:var(--accent-pink); box-shadow:0 0 10px var(--accent-pink); z-index:30; pointer-events:none;">
+               <span style="position:absolute; left:2px; top:-8px; font-size:9px; font-family:'JetBrains Mono',monospace; font-weight:800; background:var(--accent-pink); color:#fff; padding:0 4px; border-radius:4px;">${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}</span>
+             </div>`
+          : '';
+
+        return `
+          <div onclick="handleEmptyCalendarSlotClick('${iso}', event)" data-cal-date="${iso}" class="relative border-l cursor-pointer hover:bg-white/[0.02]" style="height:${totalHeightPx}px; border-color:var(--border-subtle);">
+            ${liveLineHTML}
+            ${eventsHTML}
+          </div>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="${colsMinWidth}">
+          <div class="grid" style="${gridColsStyle}">
+            <div class="border-b" style="border-color:var(--border-subtle); background:var(--bg-elevated);"></div>
+            ${headersHTML}
+          </div>
+          <div class="grid cal-grid-lines" style="${gridColsStyle} height:${totalHeightPx}px;">
+            <div class="relative select-none" style="height:${totalHeightPx}px;">
+              ${timeAxisHTML}
+            </div>
+            ${dayColumnsHTML}
+          </div>
+        </div>
+      `;
+    }
+
+    function handleEmptyCalendarSlotClick(iso, event) {
+      const colEl = event.currentTarget;
+      const rect = colEl.getBoundingClientRect();
+      const relY = Math.max(0, event.clientY - rect.top);
+      const rawMins = CAL_START_MINS + relY / CAL_PX_PER_MIN;
+      const snappedStart = Math.round(rawMins / 15) * 15;
+      const snappedEnd = snappedStart + 30;
+
+      document.getElementById('ces-date').value = iso;
+      document.getElementById('ces-slot-badge').textContent = `${DAY_NAMES_ES[parseISO(iso).getDay()].toUpperCase()} · ${formatShortDate(iso)}`;
+      document.getElementById('ces-start-input').value = formatMinsToHHMM(snappedStart);
+      document.getElementById('ces-end-input').value = formatMinsToHHMM(snappedEnd);
+      populateLanguageDropdown('ces-lang-select', getSortedLanguages()[0]?.id);
+      document.getElementById('ces-title-input').value = '';
+      document.getElementById('cal-empty-slot-modal').classList.remove('hidden');
+    }
+
+    function closeCalEmptySlotModal() {
+      document.getElementById('cal-empty-slot-modal').classList.add('hidden');
+    }
+
+    function createLanguageBlockFromEmptySlot() {
+      const iso = document.getElementById('ces-date').value;
+      const startTime = document.getElementById('ces-start-input').value || '18:00';
+      const endTime = document.getElementById('ces-end-input').value || '18:30';
+      const langId = document.getElementById('ces-lang-select').value;
+      const title = document.getElementById('ces-title-input').value.trim() || 'Práctica de idioma';
+      const dur = calcSlotDurationMins(startTime, endTime);
+
+      const items = getItemsForDate(iso);
+      items.push({
+        id: 'itm_cal_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        langId,
+        title,
+        slot: `${startTime} - ${endTime}`,
+        status: 'pending',
+        minutes: dur,
+        fromTemplate: false,
+        isDemo: false
+      });
+
+      saveState();
+      closeCalEmptySlotModal();
+      renderAll();
+      showToast(`Bloque "${title}" añadido solo el ${formatShortDate(iso)}.`, '📅');
+    }
+
+    function markEmptySlotAsOccupied() {
+      const iso = document.getElementById('ces-date').value;
+      const startTime = document.getElementById('ces-start-input').value || '12:00';
+      const endTime = document.getElementById('ces-end-input').value || '13:00';
+      const occList = ensureOccupiedForDate(iso);
+      const newId = 'occ_custom_' + Date.now();
+      occList.push({
+        id: newId,
+        title: 'Ocupado',
+        startTime,
+        endTime
+      });
+      saveState();
+      closeCalEmptySlotModal();
+      renderCalendarView();
+      openCalOccupiedModal(iso, newId);
+    }
+
+    function triggerRescueFromEmptySlot() {
+      const iso = document.getElementById('ces-date').value || selectedDate;
+      const startTime = document.getElementById('ces-start-input').value || '18:00';
+      const endTime = document.getElementById('ces-end-input').value || '22:00';
+      closeCalEmptySlotModal();
+      openRescueModal();
+      document.getElementById('rsc-date-input').value = iso;
+      document.getElementById('rsc-start-input').value = startTime;
+      document.getElementById('rsc-end-input').value = endTime;
+      analyzeRescueClash();
+    }
+
+    const _origApplyRescueStrategy = applyRescueStrategy;
+    applyRescueStrategy = function(strategy) {
+      if (!currentRescueAnalysis) analyzeRescueClash();
+      const { targetDate, allDay, startTime, endTime } = currentRescueAnalysis;
+      const reason = document.getElementById('rsc-reason-input').value.trim() || 'Imprevisto de último momento';
+      if (!state.alertStripesByDate) state.alertStripesByDate = {};
+      if (!Array.isArray(state.alertStripesByDate[targetDate])) state.alertStripesByDate[targetDate] = [];
+      state.alertStripesByDate[targetDate].push({
+        id: 'al_' + Date.now(),
+        reason,
+        startTime: allDay ? '09:00' : (startTime || '18:00'),
+        endTime: allDay ? '23:00' : (endTime || '22:00')
+      });
+      _origApplyRescueStrategy(strategy);
+    };
+
+    function openCalLangBlockModal(iso, itemId) {
+      const item = getItemsForDate(iso).find(i => i.id === itemId);
+      if (!item) return;
+      const rng = extractBlockRangeMins(item);
+      document.getElementById('clb-date').value = iso;
+      document.getElementById('clb-item-id').value = itemId;
+      document.getElementById('clb-date-badge').textContent = `${DAY_NAMES_ES[parseISO(iso).getDay()].toUpperCase()} · ${formatShortDate(iso)}`;
+      document.getElementById('clb-title-input').value = item.title || '';
+      document.getElementById('clb-start-input').value = formatMinsToHHMM(rng.start);
+      document.getElementById('clb-end-input').value = formatMinsToHHMM(rng.end);
+      setCalBlockModalStatus(item.status || 'pending');
+      document.getElementById('cal-lang-block-modal').classList.remove('hidden');
+    }
+
+    function closeCalLangBlockModal() {
+      document.getElementById('cal-lang-block-modal').classList.add('hidden');
+    }
+
+    function setCalBlockModalStatus(st) {
+      calBlockModalStatus = st;
+      ['done', 'partial', 'missed', 'cancelled'].forEach(k => {
+        const btn = document.getElementById(`clb-st-${k}`);
+        if (!btn) return;
+        btn.className = 'state-pill text-[11px]';
+        if (k === st) {
+          if (k === 'done') btn.classList.add('active-done');
+          else if (k === 'partial') btn.classList.add('active-partial');
+          else if (k === 'missed') btn.classList.add('active-missed');
+          else if (k === 'cancelled') btn.classList.add('active-cancelled');
+        }
+      });
+    }
+
+    function saveCalLangBlockChanges() {
+      const iso = document.getElementById('clb-date').value;
+      const itemId = document.getElementById('clb-item-id').value;
+      const item = getItemsForDate(iso).find(i => i.id === itemId);
+      if (!item) return;
+
+      const title = document.getElementById('clb-title-input').value.trim() || item.title;
+      const startTime = document.getElementById('clb-start-input').value;
+      const endTime = document.getElementById('clb-end-input').value;
+
+      item.title = title;
+      if (startTime && endTime) {
+        item.slot = `${startTime} - ${endTime}`;
+        item.minutes = calcSlotDurationMins(startTime, endTime);
+      }
+      item.status = calBlockModalStatus;
+      item.fromTemplate = false;
+
+      saveState();
+      closeCalLangBlockModal();
+      renderAll();
+      showToast('Bloque actualizado solo en esta fecha.', '📅');
+    }
+
+    function launchStopwatchFromCalBlock() {
+      closeCalLangBlockModal();
+      switchTab('hoy');
+      if (!swRunning) toggleStopwatch();
+    }
+
+    function openCalOccupiedModal(iso, occId) {
+      const occList = ensureOccupiedForDate(iso);
+      const occ = occList.find(o => o.id === occId);
+      if (!occ) return;
+      document.getElementById('cocc-date').value = iso;
+      document.getElementById('cocc-id').value = occId;
+      document.getElementById('cocc-modal-title').textContent = `OCUPADO · ${formatShortDate(iso)}`;
+      document.getElementById('cocc-title-input').value = occ.title || 'Ocupado';
+      document.getElementById('cocc-start-input').value = occ.startTime || '09:00';
+      document.getElementById('cocc-end-input').value = occ.endTime || '10:00';
+      document.getElementById('cal-occupied-modal').classList.remove('hidden');
+    }
+
+    function closeCalOccupiedModal() {
+      document.getElementById('cal-occupied-modal').classList.add('hidden');
+    }
+
+    function saveCalOccupiedBlock() {
+      const iso = document.getElementById('cocc-date').value;
+      const occId = document.getElementById('cocc-id').value;
+      const occList = ensureOccupiedForDate(iso);
+      const occ = occList.find(o => o.id === occId);
+      if (!occ) return;
+      occ.title = document.getElementById('cocc-title-input').value.trim() || 'Ocupado';
+      occ.startTime = document.getElementById('cocc-start-input').value || occ.startTime;
+      occ.endTime = document.getElementById('cocc-end-input').value || occ.endTime;
+      saveState();
+      closeCalOccupiedModal();
+      renderCalendarView();
+      showToast('Horario ocupado actualizado en esta fecha.', '⛔');
+    }
+
+    function freeOccupiedBlockForDate() {
+      const iso = document.getElementById('cocc-date').value;
+      const occId = document.getElementById('cocc-id').value;
+      const occList = ensureOccupiedForDate(iso);
+      state.occupiedByDate[iso] = occList.filter(o => o.id !== occId);
+      saveState();
+      closeCalOccupiedModal();
+      renderCalendarView();
+      showToast('Espacio liberado solo para esta fecha.', '🕊️');
+    }
+
+    function openSundayImportModal() {
+      document.getElementById('sunday-import-modal').classList.remove('hidden');
+    }
+
+    function closeSundayImportModal() {
+      document.getElementById('sunday-import-modal').classList.add('hidden');
+    }
+
+    function handleSundayJsonFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('sunday-json-textarea').value = e.target.result || '';
+        showToast(`Archivo "${file.name}" cargado en el editor.`, '📂');
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function fillSampleSundayJson() {
+      const sample = {
+        daysByDow: {
+          "1": {
+            isLightDay: false,
+            occupiedBlocks: [
+              { title: "Calistenia", startTime: "09:00", endTime: "10:00" },
+              { title: "Biblioteca", startTime: "11:00", endTime: "13:30" }
+            ],
+            languageBlocks: [
+              { language: "Italiano", title: "Léxico culto + Shadowing", startTime: "18:00", endTime: "18:45" },
+              { language: "Inglés", title: "Anki + Lectura con audio", startTime: "20:15", endTime: "21:00" }
+            ]
+          },
+          "3": {
+            isLightDay: false,
+            occupiedBlocks: [
+              { title: "Calistenia", startTime: "09:00", endTime: "10:00" },
+              { title: "Biblioteca", startTime: "11:00", endTime: "13:30" }
+            ],
+            languageBlocks: [
+              { language: "Italiano", title: "Battle in Piazza", startTime: "21:30", endTime: "00:30" }
+            ]
+          }
+        }
+      };
+      document.getElementById('sunday-json-textarea').value = JSON.stringify(sample, null, 2);
+    }
+
+    function applySundayWeekPlan() {
+      const raw = document.getElementById('sunday-json-textarea').value.trim();
+      if (!raw) {
+        showToast('Sube un archivo .json o pega el JSON del plan semanal.', '⚠️');
+        return;
+      }
+
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') throw new Error('JSON inválido');
+
+        recordBackupSnapshot(`Auto · Antes de Importar Semana del Domingo (${formatShortDate(getTodayISO())})`, 'auto');
+
+        if (!state.lightDays) state.lightDays = {};
+        if (!state.occupiedByDate) state.occupiedByDate = {};
+        if (!state.itemsByDate) state.itemsByDate = {};
+
+        const applyDayEntry = (isoDate, entry) => {
+          if (!entry || typeof entry !== 'object') return;
+          if (typeof entry.isLightDay === 'boolean') {
+            state.lightDays[isoDate] = entry.isLightDay;
+          }
+          if (Array.isArray(entry.occupiedBlocks)) {
+            state.occupiedByDate[isoDate] = entry.occupiedBlocks.map((oc, i) => ({
+              id: `occ_sun_${isoDate}_${i}_${Math.random().toString(36).slice(2, 5)}`,
+              title: oc.title || 'Ocupado',
+              startTime: oc.startTime || '09:00',
+              endTime: oc.endTime || '10:00'
+            }));
+          }
+          if (Array.isArray(entry.languageBlocks)) {
+            state.itemsByDate[isoDate] = entry.languageBlocks.map((lb, i) => {
+              const foundLang = findLanguageByNameOrId(lb.language || lb.lang || lb.langId) || getSortedLanguages()[0];
+              const s = lb.startTime || '18:00';
+              const e = lb.endTime || '18:30';
+              return {
+                id: `itm_sun_${isoDate}_${i}_${Math.random().toString(36).slice(2, 5)}`,
+                langId: foundLang.id,
+                title: lb.title || 'Práctica de idioma',
+                slot: `${s} - ${e}`,
+                status: 'pending',
+                minutes: calcSlotDurationMins(s, e),
+                fromTemplate: false,
+                isDemo: false
+              };
+            });
+          }
+        };
+
+        if (parsed.days && typeof parsed.days === 'object') {
+          Object.entries(parsed.days).forEach(([iso, entry]) => {
+            if (/^\d{4}-\d{2}-\d{2}$/.test(iso)) {
+              applyDayEntry(iso, entry);
+            }
+          });
+        }
+
+        if (parsed.daysByDow && typeof parsed.daysByDow === 'object') {
+          const weekDates = getWeekDatesMonSun(selectedDate);
+          Object.entries(parsed.daysByDow).forEach(([dowKey, entry]) => {
+            const targetDow = Number(dowKey);
+            const matchDate = weekDates.find(dStr => parseISO(dStr).getDay() === targetDow);
+            if (matchDate) {
+              applyDayEntry(matchDate, entry);
+            }
+            if (state.weeklyTemplate[targetDow]) {
+              if (typeof entry.isLightDay === 'boolean') state.weeklyTemplate[targetDow].isLight = entry.isLightDay;
+              if (Array.isArray(entry.occupiedBlocks)) {
+                state.weeklyTemplate[targetDow].occupied = entry.occupiedBlocks.map((oc, i) => ({
+                  id: `occ_tpl_${targetDow}_${i}_${Date.now()}`,
+                  title: oc.title || 'Ocupado',
+                  startTime: oc.startTime || '09:00',
+                  endTime: oc.endTime || '10:00'
+                }));
+              }
+              if (Array.isArray(entry.languageBlocks)) {
+                state.weeklyTemplate[targetDow].blocks = entry.languageBlocks.map((lb, i) => {
+                  const foundLang = findLanguageByNameOrId(lb.language || lb.lang || lb.langId) || getSortedLanguages()[0];
+                  return {
+                    id: `tpl_sun_${targetDow}_${i}_${Date.now()}`,
+                    langId: foundLang.id,
+                    title: lb.title || 'Práctica de idioma',
+                    startTime: lb.startTime || '18:00',
+                    endTime: lb.endTime || '18:30'
+                  };
+                });
+              }
+            }
+          });
+        }
+
+        saveState();
+        closeSundayImportModal();
+        renderAll();
+        showToast('Semana importada y respaldo previo guardado en cronología.', '📥');
+      } catch (err) {
+        showToast('JSON inválido. Revisa la sintaxis antes de importar.', '⚠️');
+      }
+    }
+
+    const _origRenderAll = renderAll;
+    renderAll = function() {
+      _origRenderAll();
+      if (activeTab === 'calendario') {
+        renderCalendarView();
+      }
+    };
 
     // Boot
     applyTheme(state.theme || 'dark');
